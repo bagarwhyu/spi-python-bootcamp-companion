@@ -1,0 +1,299 @@
+
+===== SLIDE 1 (slide1.xml) =====
+Computational Thinking & Basic Python
+HOLIDAY NEW YEAR BOOTCAMP
+PYTHON  /  MEETING 01 OF 08
+[images: image1.png]
+[NOTES] The course builds one Student Grade Tracker project. Computational Thinking & Basic Python.
+
+===== SLIDE 2 (slide2.xml) =====
+CORE LESSON
+Welcome: Think before you code
+PYTHON   /   MEETING 01 OF 08     03/20
+Imagine a teacher has three student scores and must decide who has passed. How can a computer help? By the end of this meeting, you will describe the problem, plan a solution and write your first Python script.
+[images: image2.png]
+[NOTES] Teaching notes / Imagine a teacher has three student scores and must decide who has passed. How can a computer help? By the end of this meeting, you will describe the problem, plan a solution and write your first Python script. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 1.
+
+===== SLIDE 3 (slide3.xml) =====
+CORE LESSON
+Learning objectives
+PYTHON   /   MEETING 01 OF 08     04/20
+• Apply decomposition, pattern recognition, abstraction and algorithm design to a real problem.
+• Draw a flowchart with the appropriate symbols and decision branches.
+• Run a Python file; create variables, display values and identify their types.
+• Explain the difference between a comment and a string.
+[images: image2.png]
+[NOTES] Teaching notes / - Apply decomposition, pattern recognition, abstraction and algorithm design to a real problem. / - Draw a flowchart with the appropriate symbols and decision branches. / - Run a Python file; create variables, display values and identify their types. / - Explain the difference between a comment and a string. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 2.
+
+===== SLIDE 4 (slide4.xml) =====
+CORE LESSON
+The problem: a teacher's grade tracker
+PYTHON   /   MEETING 01 OF 08     05/20
+The teacher receives names and scores: Andi (85), Budi (70), Citra (75). The teacher wants to show each student's name, score and pass status. What information do we need? What steps repeat? What should happen if the score is exactly 75?
+[images: image2.png]
+[NOTES] Teaching notes / The teacher receives names and scores: Andi (85), Budi (70), Citra (75). The teacher wants to show each student's name, score and pass status. What information do we need? What steps repeat? What should happen if the score is exactly 75? / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 3.
+
+===== SLIDE 5 (slide5.xml) =====
+CORE LESSON
+Computational thinking
+PYTHON   /   MEETING 01 OF 08     06/20
+Computational thinking helps us design a solution before writing code.
+01
+Decomposition
+Break a larger problem into smaller tasks.
+02
+Pattern recognition
+Find repeated steps and similarities.
+03
+Abstraction
+Select the details that matter to the goal.
+04
+Algorithm
+Write precise, ordered steps.
+[images: image2.png]
+[NOTES] Teaching notes / Computational thinking is a way to formulate problems and design solutions that can be carried out systematically. Four useful practices: break the problem apart, find recurring patterns, focus on relevant details, and design precise steps. They can be revisited as the solution improves. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 4.
+
+===== SLIDE 6 (slide6.xml) =====
+CORE LESSON
+Decomposition: break the problem down
+PYTHON   /   MEETING 01 OF 08     07/20
+Split the tracker into smaller tasks:
+1. Collect a name and a score.
+2. Check that the score is valid (0–100).
+3. Determine pass or retry using 75.
+4. Display the result.
+Think: Which task could be solved or tested first?
+[images: image2.png]
+[NOTES] Teaching notes / Split the tracker into smaller tasks: / 1. Collect a name and a score. / 2. Check that the score is valid (0–100). / 3. Determine pass or retry using 75. / 4. Display the result. / **Think:** Which task could be solved or tested first? / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 5.
+
+===== SLIDE 7 (slide7.xml) =====
+CORE LESSON
+Pattern recognition: find what repeats
+PYTHON   /   MEETING 01 OF 08     08/20
+Name
+Score
+Repeated operation
+Andi
+85
+Compare score to 75
+Budi
+70
+Compare score to 75
+Citra
+75
+Compare score to 75
+A shared rule works for all three students. Later, a loop repeats the rule automatically.
+[images: image2.png]
+[NOTES] Teaching notes / | Name | Score | Repeated operation | / |---|---:|---| / | Andi | 85 | Compare score to 75 | / | Budi | 70 | Compare score to 75 | / | Citra | 75 | Compare score to 75 | / A shared rule works for all three students. Later, a loop repeats the rule automatically. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 6.
+
+===== SLIDE 8 (slide8.xml) =====
+CORE LESSON
+Abstraction: keep relevant details
+PYTHON   /   MEETING 01 OF 08     09/20
+What does the grade tracker need to calculate pass or retry?
+Keep
+Student name
+Score
+Pass / retry rule
+Ignore for this task
+Favorite color
+Shoe size
+Unrelated personal details
+Ask: Would attendance become relevant if our goal changed?
+[images: image2.png]
+[NOTES] Teaching notes / For this task, name and score are relevant. Favorite color and shoe size do not determine pass status. Abstraction depends on the goal: if the task changed to calculate attendance, attendance would become relevant. **Ask:** Is age necessary for the grade calculation? / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 7.
+
+===== SLIDE 9 (slide9.xml) =====
+CORE LESSON
+Algorithm: write an ordered solution
+PYTHON   /   MEETING 01 OF 08     10/20
+For an already valid score:
+1. Start.
+2. Receive the student's score.
+3. If score is at least 75, output “Pass”.
+4. Otherwise, output “Retry”.
+5. End.
+Test the steps with scores 74, 75 and 76. An algorithm must have clear operations and a stopping point.
+[images: image2.png]
+[NOTES] Teaching notes / For an already valid score: / 1. Start. / 2. Receive the student's score. / 3. If score is at least 75, output “Pass”. / 4. Otherwise, output “Retry”. / 5. End. / Test the steps with scores 74, 75 and 76. An algorithm must have clear operations and a stopping point. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 8.
+
+===== SLIDE 10 (slide10.xml) =====
+CORE LESSON
+Flowchart symbols
+PYTHON   /   MEETING 01 OF 08     11/20
+Start / End
+Terminator
+Start or finish a process
+Input / Output
+Input or output
+Receive score or display result
+Process
+Action
+total = total + score
+Decision
+Condition
+score ≥ 75?
+Arrow
+Direction of control
+[images: image2.png]
+[NOTES] Teaching notes / | Shape to draw in PowerPoint | Meaning | Example | / |---|---|---| / | Oval / terminator | Start or end | Start | / | Parallelogram | Input or output | Input score | / | Rectangle | Process | total = total + score | / | Diamond | Decision | score ≥ 75? | / | Arrow | Direction of control | Yes / No | / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 9.
+
+===== SLIDE 11 (slide11.xml) =====
+CORE LESSON
+Flowchart: pass or retry
+PYTHON   /   MEETING 01 OF 08     12/20
+Start
+Input valid score
+Score ≥ 75?
+Display Pass
+Display Retry
+End
+Yes
+No
+Trace score 74 and score 75. Which route does each take?
+[images: image2.png]
+[NOTES] Teaching notes / Draw actual PowerPoint shapes, not a row of rounded rectangles. The decision has two labeled arrows. Both output branches reconnect to End. / ```mermaid / flowchart TD / S([Start]) --> I[/Input valid score/] / I --> D{Score ≥ 75?} / D -- Yes --> P[/Display Pass/] / D -- No --> R[/Display Retry/] / P --> E([End]) / R --> E / ``` / **Predict:** Trace the No branch for 74 and the Yes branch for 75. Score validation is added in Meeting 05. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 10.
+
+===== SLIDE 12 (slide12.xml) =====
+CORE LESSON
+Set up your coding environment
+PYTHON   /   MEETING 01 OF 08     13/20
+Python is a general-purpose programming language.
+Verify Python 3 in the terminal with python --version
+(or python3 --version on macOS/Linux; Windows may also use py -3 --version).
+Open a working folder in VS Code, install the Python extension if needed, select the interpreter, create hello.py, then run python hello.py using the same interpreter command.
+If the command fails, ask the instructor to check the installation rather than typing terminal commands in Python.
+[images: image2.png]
+[NOTES] Teaching notes / Python is a general-purpose programming language. Verify Python 3 in the terminal with `python --version` (or `python3 --version` on macOS/Linux; Windows may also use `py -3 --version`). Open a working folder in VS Code, install the Python extension if needed, select the interpreter, create hello.py, then run `python hello.py` using the same interpreter command. If the command fails, ask the instructor to check the installation rather than typing terminal commands in Python. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 11.
+
+===== SLIDE 13 (slide13.xml) =====
+CODE LAB
+Your first program
+PYTHON   /   MEETING 01 OF 08     14/20
+PYTHON CODE
+print("Welcome to Python Bootcamp")
+print("Hello, SPI!")
+EXPECTED RESULT / EXPLANATION
+Output:
+Welcome to Python Bootcamp
+Hello, SPI!
+Quotes mark a string; parentheses contain the argument sent to print.
+Try changing SPI to your own name.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / print("Welcome to Python Bootcamp") / print("Hello, SPI!") / ``` / Output: / ```text / Welcome to Python Bootcamp / Hello, SPI! / ``` / Quotes mark a string; parentheses contain the argument sent to print. Try changing SPI to your own name. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 12.
+
+===== SLIDE 14 (slide14.xml) =====
+PRACTICE
+Variables and assignment
+PYTHON   /   MEETING 01 OF 08     15/20
+A variable is a name that refers to a value. The assignment operator = binds a name to a value.
+PYTHON CODE
+name = "Andi"
+score = 85
+print("Student:", name)
+print("Score:", score)
+EXPECTED RESULT / EXPLANATION
+Output:
+Student: Andi
+Score: 85
+Change score to 75 and predict the output.
+A variable name cannot start with a digit or contain spaces; names are case-sensitive.
+[images: image2.png]
+[NOTES] Teaching notes / A variable is a name that refers to a value. The assignment operator `=` binds a name to a value. / ```python / name = "Andi" / score = 85 / print("Student:", name) / print("Score:", score) / ``` / Output: Student: Andi; Score: 85 (on separate lines). Change score to 75 and predict the output. A variable name cannot start with a digit or contain spaces; names are case-sensitive. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 13.
+
+===== SLIDE 15 (slide15.xml) =====
+CODE LAB
+Basic types
+PYTHON   /   MEETING 01 OF 08     16/20
+PYTHON CODE
+age = 17
+height = 158.5
+name = "Andi"
+is_active = True
+print(type(age))
+print(type(height))
+print(type(name))
+print(type(is_active))
+EXPECTED RESULT / EXPLANATION
+Output:
+<class 'int'>
+<class 'float'>
+<class 'str'>
+<class 'bool’>
+Integers are whole numbers
+Floats represent floating-point numbers (which can have fractional parts)
+Strings are text.
+Booleans describe True/False. Use capital T and F.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / age = 17 / height = 158.5 / name = "Andi" / is_active = True / print(type(age)) / print(type(height)) / print(type(name)) / print(type(is_active)) / ``` / Output: <class 'int'>, <class 'float'>, <class 'str'>, <class 'bool'> on separate lines. Integers are whole numbers, floats represent floating-point numbers (which can have fractional parts), strings are text, booleans describe True/False. Use capital T and F. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 14.
+
+===== SLIDE 16 (slide16.xml) =====
+CODE LAB
+Preview collection types
+PYTHON   /   MEETING 01 OF 08     17/20
+A collection groups data. A list holds an ordered sequence, a tuple a fixed sequence of references, a set unique items, and a dictionary key–value pairs.
+PYTHON CODE
+scores = [85, 70, 75]
+point = (3, 4)
+clubs = {"music", "sports"}
+student = {"name": "Andi", "score": 85}
+print(scores)
+print(student)
+EXPECTED RESULT / EXPLANATION
+Output:
+[85, 70, 75]
+{'name': 'Andi', 'score': 85}.
+We will learn these structures in Meeting 02.
+“Primitive” and “non-
+primitive” are teaching labels, not an official Python type division.
+[images: image2.png]
+[NOTES] Teaching notes / A collection groups data. A list holds an ordered sequence, a tuple a fixed sequence of references, a set unique items, and a dictionary key–value pairs. / ```python / scores = [85, 70, 75] / point = (3, 4) / clubs = {"music", "sports"} / student = {"name": "Andi", "score": 85} / print(scores) / print(student) / ``` / Output: [85, 70, 75] and {'name': 'Andi', 'score': 85}. We will learn these structures in Meeting 02. “Primitive” and “non-primitive” are teaching labels, not an official Python type division. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 15.
+
+===== SLIDE 17 (slide17.xml) =====
+CODE LAB
+Comments and multi-line text
+PYTHON   /   MEETING 01 OF 08     18/20
+PYTHON CODE
+# Store the student's score.
+score = 85
+# Display the score.
+print(score)
+message = """Welcome to Python.
+Let us learn together."""
+print(message)
+EXPECTED RESULT / EXPLANATION
+Output:
+85
+“””Welcome to Python.
+Let us learn together”””.
+A line comment begins with # outside a string.
+For multi-line comments, use # on each line.
+Triple quotes create a string that may span lines; they are not a special comment syntax.
+A triple-quoted string used as the first statement in a module, function or class can be a docstring. Docstrings will return in Meeting 04.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / # Store the student's score. / score = 85 / # Display the score. / print(score) / message = """Welcome to Python. / Let us learn together.""" / print(message) / ``` / Output: 85, then the two message lines. A line comment begins with # outside a string. For multi-line comments, use # on each line. Triple quotes create a string that may span lines; they are not a special comment syntax. A triple-quoted string used as the first statement in a module, function or class can be a docstring. Docstrings will return in Meeting 04. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 16.
+
+===== SLIDE 18 (slide18.xml) =====
+PRACTICE
+Guided lab: student profile
+PYTHON   /   MEETING 01 OF 08     19/20
+Create student_profile.py.
+Use name, score, age, height and is_active, print meaningful labels and inspect four types. Add two # comments.
+Start by creating just name and score, then add one detail at a time.
+Demonstrate running the program without error.
+[images: image2.png]
+[NOTES] Teaching notes / Create student_profile.py. Use name, score, age, height and is_active, print meaningful labels and inspect four types. Add two # comments. Start by creating just name and score, then add one detail at a time. Demonstrate running the program without error. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 17.
+
+===== SLIDE 19 (slide19.xml) =====
+PRACTICE
+Independent assignment and exit check
+PYTHON   /   MEETING 01 OF 08     20/20
+Day 1 (10 points):
+Submit a flowchart with the correct Yes/No routes (4)
+a student profile script containing at least five values across four basic types (4)
+two meaningful comments and a correct output demonstration (2).
+Test the flowchart by hand for 74 and 75.
+Exit ticket:
+Explain which CT practice removes irrelevant information and predict print("85") versus print(85) — both display 85, but the values have different types.
+[images: image2.png]
+[NOTES] Teaching notes / **Day 1 (10 points):** Submit a flowchart with the correct Yes/No routes (4), a student profile script containing at least five values across four basic types (4), two meaningful comments and a correct output demonstration (2). Test the flowchart by hand for 74 and 75. **Exit ticket:** Explain which CT practice removes irrelevant information and predict print("85") versus print(85) — both display 85, but the values have different types. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 18.

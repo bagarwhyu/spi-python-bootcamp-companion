@@ -1,0 +1,352 @@
+
+===== SLIDE 1 (slide1.xml) =====
+Tipe Data & Manipulasi Data
+BOOTCAMP LIBUR TAHUN BARU
+PYTHON  /  PERTEMUAN 02/08
+[images: image1.png]
+[NOTES] Kursus ini membangun satu proyek Student Grade Tracker. Tipe Data & Manipulasi Data.
+
+===== SLIDE 2 (slide2.xml) =====
+MATERI INTI
+Pengingat dan tujuan
+PYTHON   /   PERTEMUAN 02 DARI 08     02/18
+Pertemuan lalu, satu siswa menggunakan variabel terpisah. Hari ini kita membutuhkan tiga siswa. Manipulasi string dan angka, konversi tipe, bekerja dengan koleksi, dan bedakan reassignment dari perubahan in-place.
+[images: image2.png]
+[NOTES] Catatan mengajar / Pertemuan lalu, satu siswa menggunakan variabel terpisah. Hari ini kita membutuhkan tiga siswa. Manipulasi string dan angka, konversi tipe, bekerja dengan koleksi, dan bedakan reassignment dari perubahan in-place. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 1.
+
+===== SLIDE 3 (slide3.xml) =====
+LAB KODE
+Normalisasi string
+PYTHON   /   PERTEMUAN 02 DARI 08     03/18
+String adalah urutan karakter. Method adalah operasi yang dipanggil pada sebuah value menggunakan titik.
+KODE PYTHON
+name = "  andi saputra  "
+clean = name.strip()
+print(repr(name))
+print(repr(clean))
+print(clean.title())
+HASIL / PENJELASAN
+Output:
+'  andi saputra  '
+'andi saputra'
+Andi Saputra
+repr menampilkan spasi di sekelilingnya.
+strip menghapus whitespace di luar
+title mengubah kapitalisasi untuk contoh sederhana ini.
+name asli tetap tidak berubah.
+[images: image2.png]
+[NOTES] Catatan mengajar / String adalah urutan karakter. Method adalah operasi yang dipanggil pada sebuah value menggunakan titik. / ```python / name = "  andi saputra  " / clean = name.strip() / print(repr(name)) / print(repr(clean)) / print(clean.title()) / ``` / Output: / ```text / '  andi saputra  ' / 'andi saputra' / Andi Saputra / ``` / repr menampilkan spasi di sekelilingnya. strip menghapus whitespace di luar; title mengubah kapitalisasi untuk contoh sederhana ini. name asli tetap tidak berubah. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 2.
+
+===== SLIDE 4 (slide4.xml) =====
+LAB KODE
+Method string lainnya
+PYTHON   /   PERTEMUAN 02 DARI 08     04/18
+KODE PYTHON
+name = "Andi Saputra"
+print(name.upper())
+print(name.lower())
+print(name.replace("Andi", "Budi"))
+print(name.find("Saputra"))
+print(name.count("a"))
+print("Saputra" in name)
+HASIL / PENJELASAN
+Output:
+ANDI SAPUTRA;
+andi saputra;
+Budi Saputra;
+5;
+2;
+True.
+find mengembalikan -1 jika tidak ditemukan; pencarian bersifat case-sensitive.
+Coba: Cari "saputra" dan jelaskan hasilnya.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / name = "Andi Saputra" / print(name.upper()) / print(name.lower()) / print(name.replace("Andi", "Budi")) / print(name.find("Saputra")) / print(name.count("a")) / print("Saputra" in name) / ``` / Output: ANDI SAPUTRA; andi saputra; Budi Saputra; 5; 2; True (satu per baris). find mengembalikan -1 jika tidak ditemukan; pencarian bersifat case-sensitive. **Coba:** Cari "saputra" dan jelaskan hasilnya. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 3.
+
+===== SLIDE 5 (slide5.xml) =====
+LAB KODE
+Operator numerik
+PYTHON   /   PERTEMUAN 02 DARI 08     05/18
+KODE PYTHON
+a = 7
+b = 2
+print(a + b, a - b, a * b)
+print(a / b, a // b, a % b, a ** b)
+HASIL / PENJELASAN
+Output:
+9, 5, 14
+3.5, 3, 1, 49.
+“/" membagi
+“//" membulatkan hasil bagi ke bawah
+“%" memberi sisa bagi
+“**” memangkatkan.
+Untuk bilangan bulat positif, contoh ini menggambarkan hasil bagi bulat dan sisa bagi.
+Perkalian/pembagian mengikat lebih kuat daripada penjumlahan; tanda kurung memperjelas maksud.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / a = 7 / b = 2 / print(a + b, a - b, a * b) / print(a / b, a // b, a % b, a ** b) / ``` / Output: 9 5 14; 3.5 3 1 49. / membagi, // membulatkan hasil bagi ke bawah, % memberi sisa bagi, ** memangkatkan. Untuk bilangan bulat positif, contoh ini menggambarkan hasil bagi bulat dan sisa bagi. Perkalian/pembagian mengikat lebih kuat daripada penjumlahan; tanda kurung memperjelas maksud. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 4.
+
+===== SLIDE 6 (slide6.xml) =====
+LAB KODE
+Ekspresi Boolean
+PYTHON   /   PERTEMUAN 02 DARI 08     06/18
+KODE PYTHON
+score = 75
+age = 17
+print(score >= 75)
+print(score >= 75 and age >= 16)
+print(score < 75 or age < 16)
+print(not (score >= 75))
+HASIL / PENJELASAN
+Output:
+True
+True
+False
+False
+Perbandingan menghasilkan Boolean.
+and mensyaratkan kedua kondisi
+or membutuhkan minimal satu
+not membalik nilai kebenaran
+Gunakan == untuk kesamaan; = untuk assignment.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / score = 75 / age = 17 / print(score >= 75) / print(score >= 75 and age >= 16) / print(score < 75 or age < 16) / print(not (score >= 75)) / ``` / Output: True, True, False, False. Perbandingan menghasilkan Boolean. and mensyaratkan kedua kondisi; or membutuhkan minimal satu; not membalik nilai kebenaran. Gunakan == untuk kesamaan; = untuk assignment. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 5.
+
+===== SLIDE 7 (slide7.xml) =====
+LAB KODE
+Konversi tipe
+PYTHON   /   PERTEMUAN 02 DARI 08     07/18
+KODE PYTHON
+score_text = "85"
+score = int(score_text)
+print(score + 5)
+print(float("75.5"))
+print("Score: " + str(score))
+HASIL / PENJELASAN
+Output:
+90
+75.5
+Score: 85.
+Teks berisi angka tidak otomatis menjadi angka.
+int("hello") memunculkan ValueError; pelajaran berikutnya menangani hal ini.
+Jangan pernah menyamakan bool("False") dengan konversi kata False: string yang tidak kosong bernilai truthy.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / score_text = "85" / score = int(score_text) / print(score + 5) / print(float("75.5")) / print("Score: " + str(score)) / ``` / Output: 90; 75.5; Score: 85. Teks berisi angka tidak otomatis menjadi angka. int("hello") memunculkan ValueError; pelajaran berikutnya menangani hal ini. Jangan pernah menyamakan bool("False") dengan konversi kata False: string yang tidak kosong bernilai truthy. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 6.
+
+===== SLIDE 8 (slide8.xml) =====
+LAB KODE
+List dan pengindeksan
+PYTHON   /   PERTEMUAN 02 DARI 08     08/18
+KODE PYTHON
+scores = [85, 70, 75]
+print(scores[0])
+print(scores[-1])
+print(scores[0:2])
+print(len(scores))
+HASIL / PENJELASAN
+Output:
+85
+75
+[85, 70]
+3
+Indeks 0 adalah item pertama; -1 adalah yang terakhir.
+Batas akhir slice tidak disertakan.
+List bersifat berurutan dan mutable.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / scores = [85, 70, 75] / print(scores[0]) / print(scores[-1]) / print(scores[0:2]) / print(len(scores)) / ``` / Output: 85; 75; [85, 70]; 3. Indeks 0 adalah item pertama; -1 adalah yang terakhir. Batas akhir slice tidak disertakan. List bersifat berurutan dan mutable. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 7.
+
+===== SLIDE 9 (slide9.xml) =====
+LAB KODE
+Mengubah list
+PYTHON   /   PERTEMUAN 02 DARI 08     09/18
+KODE PYTHON
+scores = [85, 70, 75]
+scores[1] = 72
+scores.append(90)
+print(scores)
+removed = scores.pop()
+print(removed, scores)
+scores.sort()
+print(scores)
+HASIL / PENJELASAN
+Output:
+[85, 72, 75, 90]
+90 [85, 72, 75]
+[72, 75, 85].
+pop mengembalikan item yang dihapus.
+remove(value) menghapus value pertama yang cocok dan memunculkan ValueError jika tidak ada.
+sort mengubah list secara in-place.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / scores = [85, 70, 75] / scores[1] = 72 / scores.append(90) / print(scores) / removed = scores.pop() / print(removed, scores) / scores.sort() / print(scores) / ``` / Output: [85, 72, 75, 90]; 90 [85, 72, 75]; [72, 75, 85]. pop mengembalikan item yang dihapus. remove(value) menghapus value pertama yang cocok dan memunculkan ValueError jika tidak ada. sort mengubah list secara in-place. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 8.
+
+===== SLIDE 10 (slide10.xml) =====
+LAB KODE
+Meringkas list
+PYTHON   /   PERTEMUAN 02 DARI 08     10/18
+KODE PYTHON
+scores = [85, 70, 75]
+total = sum(scores)
+average = total / len(scores)
+print("Total:", total)
+print("Average:", round(average, 2))
+HASIL / PENJELASAN
+Output:
+Total: 230
+Average: 76.67.
+Contoh ini mengasumsikan minimal ada satu nilai.
+Di Pertemuan 03, pelajari cara mengantisipasi list kosong dan menghitung menggunakan loop.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / scores = [85, 70, 75] / total = sum(scores) / average = total / len(scores) / print("Total:", total) / print("Average:", round(average, 2)) / ``` / Output: Total: 230; Average: 76.67. Contoh ini mengasumsikan minimal ada satu nilai. Di Pertemuan 03, pelajari cara mengantisipasi list kosong dan menghitung menggunakan loop. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 9.
+
+===== SLIDE 11 (slide11.xml) =====
+LAB KODE
+Tuple: urutan tetap
+PYTHON   /   PERTEMUAN 02 DARI 08     11/18
+KODE PYTHON
+coordinates = (3, 4)
+print(coordinates[0])
+print(len(coordinates))
+HASIL / PENJELASAN
+Output:
+3
+2
+Slot pada tuple tidak dapat di-assign ulang
+tuple tetap dapat berisi objek mutable.
+Pilih tuple untuk sekelompok nilai yang tetap.
+Tuple satu item memerlukan koma: (3,).
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / coordinates = (3, 4) / print(coordinates[0]) / print(len(coordinates)) / ``` / Output: 3; 2. Slot pada tuple tidak dapat di-assign ulang; tuple tetap dapat berisi objek mutable. Pilih tuple untuk sekelompok nilai yang tetap. Tuple satu item memerlukan koma: (3,). / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 10.
+
+===== SLIDE 12 (slide12.xml) =====
+LAB KODE
+Set: item unik
+PYTHON   /   PERTEMUAN 02 DARI 08     12/18
+KODE PYTHON
+clubs = {"music", "sports", "music"}
+print(len(clubs))
+clubs.add("coding")
+clubs.discard("sports")
+print("coding" in clubs)
+HASIL / PENJELASAN
+Output:
+2
+True.
+Set memiliki anggota unik, tanpa pengindeksan posisi dan tanpa jaminan urutan tampilan.
+Gunakan set() untuk set kosong
+{} membuat dictionary kosong.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / clubs = {"music", "sports", "music"} / print(len(clubs)) / clubs.add("coding") / clubs.discard("sports") / print("coding" in clubs) / ``` / Output: 2; True. Set memiliki anggota unik, tanpa pengindeksan posisi dan tanpa jaminan urutan tampilan. Gunakan set() untuk set kosong; {} membuat dictionary kosong. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 11.
+
+===== SLIDE 13 (slide13.xml) =====
+LAB KODE
+Dictionary: key yang bermakna
+PYTHON   /   PERTEMUAN 02 DARI 08     13/18
+KODE PYTHON
+student = {"name": "Andi", "score": 85}
+print(student["name"])
+student["score"] = 88
+student["city"] = "Malang"
+print(student.get("age", "Unknown"))
+print(student["score"])
+HASIL / PENJELASAN
+Output:
+Andi
+Unknown
+88
+Key mengidentifikasi value.
+Akses key wajib menggunakan kurung siku; gunakan get untuk key opsional dengan nilai default yang sesuai.
+Jangan otomatis menganggap nilai yang hilang sebagai nol.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / student = {"name": "Andi", "score": 85} / print(student["name"]) / student["score"] = 88 / student["city"] = "Malang" / print(student.get("age", "Unknown")) / print(student["score"]) / ``` / Output: Andi; Unknown; 88. Key mengidentifikasi value. Akses key wajib menggunakan kurung siku; gunakan get untuk key opsional dengan nilai default yang sesuai. Jangan otomatis menganggap nilai yang hilang sebagai nol. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 12.
+
+===== SLIDE 14 (slide14.xml) =====
+LAB KODE
+Mutable versus immutable
+PYTHON   /   PERTEMUAN 02 DARI 08     14/18
+KODE PYTHON
+name = "andi"
+other_name = name
+name = name.upper()
+scores = [85, 70]
+other_scores = scores
+scores.append(75)
+print(other_name, name)
+print(other_scores)
+HASIL / PENJELASAN
+Output:
+andi ANDI
+[85, 70, 75]
+Reassignment mengubah value yang dirujuk oleh sebuah nama; mutasi in-place mengubah objek itu sendiri.
+Dua nama dapat merujuk ke satu list.
+String, integer, float, dan tuple bersifat immutable; list, dictionary, dan set bersifat mutable.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / name = "andi" / other_name = name / name = name.upper() / scores = [85, 70] / other_scores = scores / scores.append(75) / print(other_name, name) / print(other_scores) / ``` / Output: andi ANDI; [85, 70, 75]. Reassignment mengubah value yang dirujuk oleh sebuah nama; mutasi in-place mengubah objek itu sendiri. Dua nama dapat merujuk ke satu list. String, integer, float, dan tuple bersifat immutable; list, dictionary, dan set bersifat mutable. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 13.
+
+===== SLIDE 15 (slide15.xml) =====
+LAB KODE
+List of dictionaries
+PYTHON   /   PERTEMUAN 02 DARI 08     15/18
+KODE PYTHON
+students = [
+{"name": "Andi", "score": 85},
+{"name": "Budi", "score": 70},
+{"name": "Citra", "score": 75}
+]
+students[1]["score"] = 72
+print(students[1]["name"])
+print(students[1]["score"])
+HASIL / PENJELASAN
+Output:
+Budi
+72
+Pertama pilih posisi list, lalu key dictionary.
+Inilah model data tracker sebelum OOP.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / students = [ / {"name": "Andi", "score": 85}, / {"name": "Budi", "score": 70}, / {"name": "Citra", "score": 75} / ] / students[1]["score"] = 72 / print(students[1]["name"]) / print(students[1]["score"]) / ``` / Output: Budi; 72. Pertama pilih posisi list, lalu key dictionary. Inilah model data tracker sebelum OOP. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 14.
+
+===== SLIDE 16 (slide16.xml) =====
+MATERI INTI
+Pilih struktur yang tepat
+PYTHON   /   PERTEMUAN 02 DARI 08     16/18
+Kebutuhan
+Pilihan
+Alasan
+Urutan nilai yang dapat diedit
+list
+urutan dan mutasi
+Pasangan koordinat tetap
+tuple
+slot tetap
+Nama klub yang unik
+set
+keunikan
+Field bernama milik seorang siswa
+dict
+key yang bermakna
+Banyak record siswa
+list of dicts
+kumpulan record yang berurutan
+[images: image2.png]
+[NOTES] Catatan mengajar / | Kebutuhan | Pilihan | Alasan | / |---|---|---| / | Urutan nilai yang dapat diedit | list | urutan dan mutasi | / | Pasangan koordinat tetap | tuple | slot tetap | / | Nama klub yang unik | set | keunikan | / | Field bernama milik seorang siswa | dict | key yang bermakna | / | Banyak record siswa | list of dicts | kumpulan record yang berurutan | / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 15.
+
+===== SLIDE 17 (slide17.xml) =====
+LATIHAN
+Lab terpandu
+PYTHON   /   PERTEMUAN 02 DARI 08     17/18
+Buat student_data.py menggunakan tiga record.
+Bersihkan satu nama, perbarui satu nilai, tambahkan satu record lagi, lalu ambil nama pertama dan terakhir.
+Hitung rata-rata dari list nilai sederhana yang tidak kosong.
+Prediksi setiap hasil sebelum kamu menjalankannya. Nanti sebuah loop akan menghitung langsung dari record.
+[images: image2.png]
+[NOTES] Catatan mengajar / Buat student_data.py menggunakan tiga record. Bersihkan satu nama, perbarui satu nilai, tambahkan satu record lagi, lalu ambil nama pertama dan terakhir. Hitung rata-rata dari list nilai sederhana yang tidak kosong. Prediksi setiap hasil sebelum kamu menjalankannya. Nanti sebuah loop akan menghitung langsung dari record. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 16.
+
+===== SLIDE 18 (slide18.xml) =====
+LATIHAN
+Tugas Hari 2 dan exit check
+PYTHON   /   PERTEMUAN 02 DARI 08     18/18
+10 poin:
+Normalisasi nama yang berantakan menggunakan strip dan title (2);
+buat, perbarui, dan tambahkan record dalam list of dictionaries (4);
+tampilkan siswa pertama dan terakhir serta hitung rata-rata dari list nilai terpisah (3);
+jelaskan mengapa method string tidak memutasi aslinya (1).
+Kumpulkan script dan output.
+Exit ticket (tiket keluar): Struktur mana yang menyimpan nama klub unik dan mengapa?
+[images: image2.png]
+[NOTES] Catatan mengajar / **10 poin:** Normalisasi nama yang berantakan menggunakan strip dan title (2); buat, perbarui, dan tambahkan record dalam list of dictionaries (4); tampilkan siswa pertama dan terakhir serta hitung rata-rata dari list nilai terpisah (3); jelaskan mengapa method string tidak memutasi aslinya (1). Kumpulkan script dan output. **Exit ticket (tiket keluar):** Struktur mana yang menyimpan nama klub unik dan mengapa? / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 17.

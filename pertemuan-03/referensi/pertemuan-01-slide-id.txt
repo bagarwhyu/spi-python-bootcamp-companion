@@ -1,0 +1,299 @@
+
+===== SLIDE 1 (slide1.xml) =====
+Computational Thinking & Dasar Python
+BOOTCAMP LIBUR TAHUN BARU
+PYTHON  /  PERTEMUAN 01/08
+[images: image1.png]
+[NOTES] Kursus ini membangun satu proyek Student Grade Tracker. Computational Thinking & Dasar Python.
+
+===== SLIDE 2 (slide2.xml) =====
+MATERI INTI
+Selamat datang: Berpikir sebelum coding
+PYTHON   /   PERTEMUAN 01 DARI 08     03/20
+Bayangkan seorang guru punya skor tiga siswa dan harus menentukan siapa yang lulus. Bagaimana komputer bisa membantu? Di akhir pertemuan ini, kamu akan mendeskripsikan masalah, merencanakan solusi, dan menulis script Python pertamamu.
+[images: image2.png]
+[NOTES] Catatan mengajar / Bayangkan seorang guru punya skor tiga siswa dan harus menentukan siapa yang lulus. Bagaimana komputer bisa membantu? Di akhir pertemuan ini, kamu akan mendeskripsikan masalah, merencanakan solusi, dan menulis script Python pertamamu. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 1.
+
+===== SLIDE 3 (slide3.xml) =====
+MATERI INTI
+Tujuan pembelajaran
+PYTHON   /   PERTEMUAN 01 DARI 08     04/20
+• Menerapkan dekomposisi, pengenalan pola, abstraksi, dan perancangan algoritma pada masalah nyata.
+• Menggambar flowchart dengan simbol dan cabang keputusan yang tepat.
+• Menjalankan file Python; membuat variabel, menampilkan nilai, dan mengidentifikasi tipenya.
+• Menjelaskan perbedaan antara komentar dan string.
+[images: image2.png]
+[NOTES] Catatan mengajar / - Menerapkan dekomposisi, pengenalan pola, abstraksi, dan perancangan algoritma pada masalah nyata. / - Menggambar flowchart dengan simbol dan cabang keputusan yang tepat. / - Menjalankan file Python; membuat variabel, menampilkan nilai, dan mengidentifikasi tipenya. / - Menjelaskan perbedaan antara komentar dan string. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 2.
+
+===== SLIDE 4 (slide4.xml) =====
+MATERI INTI
+Masalahnya: grade tracker milik guru
+PYTHON   /   PERTEMUAN 01 DARI 08     05/20
+Guru menerima nama dan skor: Andi (85), Budi (70), Citra (75). Guru ingin menampilkan nama, skor, dan status kelulusan setiap siswa. Informasi apa yang kita perlukan? Langkah apa yang berulang? Apa yang harus terjadi jika skornya tepat 75?
+[images: image2.png]
+[NOTES] Catatan mengajar / Guru menerima nama dan skor: Andi (85), Budi (70), Citra (75). Guru ingin menampilkan nama, skor, dan status kelulusan setiap siswa. Informasi apa yang kita perlukan? Langkah apa yang berulang? Apa yang harus terjadi jika skornya tepat 75? / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 3.
+
+===== SLIDE 5 (slide5.xml) =====
+MATERI INTI
+Computational thinking
+PYTHON   /   PERTEMUAN 01 DARI 08     06/20
+Computational thinking membantu kita merancang solusi sebelum menulis kode.
+01
+Dekomposisi
+Pecah masalah besar menjadi tugas-tugas yang lebih kecil.
+02
+Pengenalan pola
+Temukan langkah yang berulang dan kesamaannya.
+03
+Abstraksi
+Pilih detail yang penting bagi tujuan.
+04
+Algoritma
+Tulis langkah-langkah yang tepat dan berurutan.
+[images: image2.png]
+[NOTES] Catatan mengajar / Computational thinking adalah cara merumuskan masalah dan merancang solusi yang dapat dijalankan secara sistematis. Empat praktik yang berguna: memecah masalah, menemukan pola yang berulang, fokus pada detail yang relevan, dan merancang langkah yang tepat. Praktik ini bisa ditinjau ulang seiring solusi diperbaiki. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 4.
+
+===== SLIDE 6 (slide6.xml) =====
+MATERI INTI
+Dekomposisi: pecah masalahnya
+PYTHON   /   PERTEMUAN 01 DARI 08     07/20
+Pecah tracker menjadi tugas-tugas yang lebih kecil:
+1. Kumpulkan nama dan skor.
+2. Periksa bahwa skor valid (0–100).
+3. Tentukan lulus atau ulang memakai 75.
+4. Tampilkan hasilnya.
+Pikirkan: Tugas mana yang bisa diselesaikan atau diuji lebih dulu?
+[images: image2.png]
+[NOTES] Catatan mengajar / Pecah tracker menjadi tugas-tugas yang lebih kecil: / 1. Kumpulkan nama dan skor. / 2. Periksa bahwa skor valid (0–100). / 3. Tentukan lulus atau ulang memakai 75. / 4. Tampilkan hasilnya. / **Pikirkan:** Tugas mana yang bisa diselesaikan atau diuji lebih dulu? / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 5.
+
+===== SLIDE 7 (slide7.xml) =====
+MATERI INTI
+Pengenalan pola: temukan yang berulang
+PYTHON   /   PERTEMUAN 01 DARI 08     08/20
+Nama
+Skor
+Operasi berulang
+Andi
+85
+Bandingkan skor dengan 75
+Budi
+70
+Bandingkan skor dengan 75
+Citra
+75
+Bandingkan skor dengan 75
+Satu aturan bersama berlaku untuk ketiga siswa. Nanti, sebuah loop mengulang aturan itu secara otomatis.
+[images: image2.png]
+[NOTES] Catatan mengajar / | Nama | Skor | Operasi berulang | / |---|---:|---| / | Andi | 85 | Bandingkan skor dengan 75 | / | Budi | 70 | Bandingkan skor dengan 75 | / | Citra | 75 | Bandingkan skor dengan 75 | / Satu aturan bersama berlaku untuk ketiga siswa. Nanti, sebuah loop mengulang aturan itu secara otomatis. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 6.
+
+===== SLIDE 8 (slide8.xml) =====
+MATERI INTI
+Abstraksi: simpan detail yang relevan
+PYTHON   /   PERTEMUAN 01 DARI 08     09/20
+Apa yang dibutuhkan grade tracker untuk menentukan lulus atau ulang?
+Simpan
+Nama siswa
+Skor
+Aturan lulus / ulang
+Abaikan untuk tugas ini
+Warna favorit
+Ukuran sepatu
+Detail pribadi yang tidak terkait
+Tanya: Apakah kehadiran jadi relevan jika tujuan kita berubah?
+[images: image2.png]
+[NOTES] Catatan mengajar / Untuk tugas ini, nama dan skor relevan. Warna favorit dan ukuran sepatu tidak menentukan status kelulusan. Abstraksi bergantung pada tujuan: jika tugasnya berubah menjadi menghitung kehadiran, kehadiran akan menjadi relevan. **Tanya:** Apakah usia diperlukan untuk perhitungan nilai? / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 7.
+
+===== SLIDE 9 (slide9.xml) =====
+MATERI INTI
+Algoritma: tulis solusi yang berurutan
+PYTHON   /   PERTEMUAN 01 DARI 08     10/20
+Untuk skor yang sudah valid:
+1. Mulai.
+2. Terima skor siswa.
+3. Jika skor minimal 75, tampilkan “Pass”.
+4. Jika tidak, tampilkan “Retry”.
+5. Selesai.
+Uji langkah-langkah ini dengan skor 74, 75, dan 76. Algoritma harus punya operasi yang jelas dan titik berhenti.
+[images: image2.png]
+[NOTES] Catatan mengajar / Untuk skor yang sudah valid: / 1. Mulai. / 2. Terima skor siswa. / 3. Jika skor minimal 75, tampilkan “Pass”. / 4. Jika tidak, tampilkan “Retry”. / 5. Selesai. / Uji langkah-langkah ini dengan skor 74, 75, dan 76. Algoritma harus punya operasi yang jelas dan titik berhenti. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 8.
+
+===== SLIDE 10 (slide10.xml) =====
+MATERI INTI
+Simbol flowchart
+PYTHON   /   PERTEMUAN 01 DARI 08     11/20
+Mulai / Selesai
+Terminator
+Memulai atau mengakhiri proses
+Input / Output
+Input atau output
+Terima skor atau tampilkan hasil
+Proses
+Aksi
+total = total + score
+Keputusan
+Kondisi
+score ≥ 75?
+Panah
+Arah alur kontrol
+[images: image2.png]
+[NOTES] Catatan mengajar / | Bentuk yang digambar di PowerPoint | Arti | Contoh | / |---|---|---| / | Oval / terminator | Mulai atau selesai | Mulai | / | Jajar genjang | Input atau output | Input skor | / | Persegi panjang | Proses | total = total + score | / | Belah ketupat | Keputusan | score ≥ 75? | / | Panah | Arah alur kontrol | Ya / Tidak | / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 9.
+
+===== SLIDE 11 (slide11.xml) =====
+MATERI INTI
+Flowchart: lulus atau ulang
+PYTHON   /   PERTEMUAN 01 DARI 08     12/20
+Mulai
+Input skor valid
+Skor ≥ 75?
+Tampilkan Pass
+Tampilkan Retry
+Selesai
+Ya
+Tidak
+Telusuri skor 74 dan skor 75. Rute mana yang diambil masing-masing?
+[images: image2.png]
+[NOTES] Catatan mengajar / Gambar bentuk PowerPoint yang sebenarnya, bukan deretan persegi panjang bersudut bulat. Keputusan memiliki dua panah berlabel. Kedua cabang output tersambung kembali ke Selesai. / ```mermaid / flowchart TD / S([Start]) --> I[/Input valid score/] / I --> D{Score ≥ 75?} / D -- Yes --> P[/Display Pass/] / D -- No --> R[/Display Retry/] / P --> E([End]) / R --> E / ``` / **Prediksi:** Telusuri cabang Tidak untuk 74 dan cabang Ya untuk 75. Validasi skor ditambahkan di Pertemuan 05. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 10.
+
+===== SLIDE 12 (slide12.xml) =====
+MATERI INTI
+Siapkan lingkungan coding-mu
+PYTHON   /   PERTEMUAN 01 DARI 08     13/20
+Python adalah bahasa pemrograman serbaguna.
+Cek Python 3 di terminal dengan python --version
+(atau python3 --version di macOS/Linux; Windows juga bisa memakai py -3 --version).
+Buka folder kerja di VS Code, pasang ekstensi Python bila perlu, pilih interpreter, buat hello.py, lalu jalankan python hello.py dengan perintah interpreter yang sama.
+Jika perintah gagal, minta instruktur memeriksa instalasi, jangan mengetik perintah terminal di dalam Python.
+[images: image2.png]
+[NOTES] Catatan mengajar / Python adalah bahasa pemrograman serbaguna. Cek Python 3 di terminal dengan `python --version` (atau `python3 --version` di macOS/Linux; Windows juga bisa memakai `py -3 --version`). Buka folder kerja di VS Code, pasang ekstensi Python bila perlu, pilih interpreter, buat hello.py, lalu jalankan `python hello.py` dengan perintah interpreter yang sama. Jika perintah gagal, minta instruktur memeriksa instalasi, jangan mengetik perintah terminal di dalam Python. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 11.
+
+===== SLIDE 13 (slide13.xml) =====
+LAB KODE
+Program pertamamu
+PYTHON   /   PERTEMUAN 01 DARI 08     14/20
+KODE PYTHON
+print("Welcome to Python Bootcamp")
+print("Hello, SPI!")
+HASIL / PENJELASAN
+Output:
+Welcome to Python Bootcamp
+Hello, SPI!
+Tanda kutip menandai string; tanda kurung berisi argumen yang dikirim ke print.
+Coba ganti SPI dengan namamu sendiri.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / print("Welcome to Python Bootcamp") / print("Hello, SPI!") / ``` / Output: / ```text / Welcome to Python Bootcamp / Hello, SPI! / ``` / Tanda kutip menandai string; tanda kurung berisi argumen yang dikirim ke print. Coba ganti SPI dengan namamu sendiri. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 12.
+
+===== SLIDE 14 (slide14.xml) =====
+LATIHAN
+Variabel dan assignment
+PYTHON   /   PERTEMUAN 01 DARI 08     15/20
+Variabel adalah nama yang merujuk ke sebuah nilai. Operator assignment = mengikat nama ke sebuah nilai.
+KODE PYTHON
+name = "Andi"
+score = 85
+print("Student:", name)
+print("Score:", score)
+HASIL / PENJELASAN
+Output:
+Student: Andi
+Score: 85
+Ubah score menjadi 75 dan prediksi output-nya.
+Nama variabel tidak boleh diawali angka atau mengandung spasi; nama bersifat case-sensitive.
+[images: image2.png]
+[NOTES] Catatan mengajar / Variabel adalah nama yang merujuk ke sebuah nilai. Operator assignment `=` mengikat nama ke sebuah nilai. / ```python / name = "Andi" / score = 85 / print("Student:", name) / print("Score:", score) / ``` / Output: Student: Andi; Score: 85 (di baris terpisah). Ubah score menjadi 75 dan prediksi output-nya. Nama variabel tidak boleh diawali angka atau mengandung spasi; nama bersifat case-sensitive. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 13.
+
+===== SLIDE 15 (slide15.xml) =====
+LAB KODE
+Tipe dasar
+PYTHON   /   PERTEMUAN 01 DARI 08     16/20
+KODE PYTHON
+age = 17
+height = 158.5
+name = "Andi"
+is_active = True
+print(type(age))
+print(type(height))
+print(type(name))
+print(type(is_active))
+HASIL / PENJELASAN
+Output:
+<class 'int'>
+<class 'float'>
+<class 'str'>
+<class 'bool’>
+Integer adalah bilangan bulat
+Float merepresentasikan bilangan floating-point (yang dapat memiliki bagian pecahan)
+String adalah teks.
+Boolean menyatakan True/False. Gunakan huruf kapital T dan F.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / age = 17 / height = 158.5 / name = "Andi" / is_active = True / print(type(age)) / print(type(height)) / print(type(name)) / print(type(is_active)) / ``` / Output: <class 'int'>, <class 'float'>, <class 'str'>, <class 'bool'> di baris terpisah. Integer adalah bilangan bulat, float merepresentasikan bilangan floating-point (yang dapat memiliki bagian pecahan), string adalah teks, boolean menyatakan True/False. Gunakan huruf kapital T dan F. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 14.
+
+===== SLIDE 16 (slide16.xml) =====
+LAB KODE
+Sekilas tipe koleksi
+PYTHON   /   PERTEMUAN 01 DARI 08     17/20
+Koleksi mengelompokkan data. List menyimpan urutan yang berurutan, tuple urutan referensi yang tetap, set item yang unik, dan dictionary pasangan kunci–nilai.
+KODE PYTHON
+scores = [85, 70, 75]
+point = (3, 4)
+clubs = {"music", "sports"}
+student = {"name": "Andi", "score": 85}
+print(scores)
+print(student)
+HASIL / PENJELASAN
+Output:
+[85, 70, 75]
+{'name': 'Andi', 'score': 85}.
+Kita akan mempelajari struktur ini di Pertemuan 02.
+“Primitif” dan “non-
+primitif” adalah label pengajaran, bukan pembagian tipe resmi Python.
+[images: image2.png]
+[NOTES] Catatan mengajar / Koleksi mengelompokkan data. List menyimpan urutan yang berurutan, tuple urutan referensi yang tetap, set item yang unik, dan dictionary pasangan kunci–nilai. / ```python / scores = [85, 70, 75] / point = (3, 4) / clubs = {"music", "sports"} / student = {"name": "Andi", "score": 85} / print(scores) / print(student) / ``` / Output: [85, 70, 75] dan {'name': 'Andi', 'score': 85}. Kita akan mempelajari struktur ini di Pertemuan 02. “Primitif” dan “non-primitif” adalah label pengajaran, bukan pembagian tipe resmi Python. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 15.
+
+===== SLIDE 17 (slide17.xml) =====
+LAB KODE
+Komentar dan teks multi-baris
+PYTHON   /   PERTEMUAN 01 DARI 08     18/20
+KODE PYTHON
+# Store the student's score.
+score = 85
+# Display the score.
+print(score)
+message = """Welcome to Python.
+Let us learn together."""
+print(message)
+HASIL / PENJELASAN
+Output:
+85
+“””Welcome to Python.
+Let us learn together”””.
+Komentar baris diawali # di luar string.
+Untuk komentar multi-baris, gunakan # di setiap baris.
+Tanda kutip tiga membuat string yang bisa terdiri dari beberapa baris; itu bukan sintaks komentar khusus.
+String bertanda kutip tiga yang menjadi pernyataan pertama dalam modul, fungsi, atau class dapat menjadi docstring. Docstring akan dibahas lagi di Pertemuan 04.
+[images: image2.png]
+[NOTES] Catatan mengajar / ```python / # Store the student's score. / score = 85 / # Display the score. / print(score) / message = """Welcome to Python. / Let us learn together.""" / print(message) / ``` / Output: 85, lalu dua baris pesan. Komentar baris diawali # di luar string. Untuk komentar multi-baris, gunakan # di setiap baris. Tanda kutip tiga membuat string yang bisa terdiri dari beberapa baris; itu bukan sintaks komentar khusus. String bertanda kutip tiga yang menjadi pernyataan pertama dalam modul, fungsi, atau class dapat menjadi docstring. Docstring akan dibahas lagi di Pertemuan 04. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 16.
+
+===== SLIDE 18 (slide18.xml) =====
+LATIHAN
+Lab terpandu: profil siswa
+PYTHON   /   PERTEMUAN 01 DARI 08     19/20
+Buat student_profile.py.
+Gunakan name, score, age, height, dan is_active, cetak label yang bermakna, dan periksa empat tipe. Tambahkan dua komentar #.
+Mulai dengan membuat name dan score saja, lalu tambahkan satu detail demi satu.
+Tunjukkan program berjalan tanpa error.
+[images: image2.png]
+[NOTES] Catatan mengajar / Buat student_profile.py. Gunakan name, score, age, height, dan is_active, cetak label yang bermakna, dan periksa empat tipe. Tambahkan dua komentar #. Mulai dengan membuat name dan score saja, lalu tambahkan satu detail demi satu. Tunjukkan program berjalan tanpa error. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 17.
+
+===== SLIDE 19 (slide19.xml) =====
+LATIHAN
+Tugas mandiri dan cek akhir
+PYTHON   /   PERTEMUAN 01 DARI 08     20/20
+Hari 1 (10 poin):
+Kumpulkan flowchart dengan rute Ya/Tidak yang benar (4)
+script profil siswa berisi minimal lima nilai dari empat tipe dasar (4)
+dua komentar yang bermakna dan demonstrasi output yang benar (2).
+Uji flowchart secara manual untuk 74 dan 75.
+Exit ticket (tiket keluar):
+Jelaskan praktik CT mana yang membuang informasi yang tidak relevan dan prediksi print("85") versus print(85) — keduanya menampilkan 85, tetapi nilainya bertipe berbeda.
+[images: image2.png]
+[NOTES] Catatan mengajar / **Hari 1 (10 poin):** Kumpulkan flowchart dengan rute Ya/Tidak yang benar (4), script profil siswa berisi minimal lima nilai dari empat tipe dasar (4), dua komentar yang bermakna dan demonstrasi output yang benar (2). Uji flowchart secara manual untuk 74 dan 75. **Exit ticket (tiket keluar):** Jelaskan praktik CT mana yang membuang informasi yang tidak relevan dan prediksi print("85") versus print(85) — keduanya menampilkan 85, tetapi nilainya bertipe berbeda. / Sumber: SPI Python Bootcamp Revised Content Draft, Meeting 01, unit 18.

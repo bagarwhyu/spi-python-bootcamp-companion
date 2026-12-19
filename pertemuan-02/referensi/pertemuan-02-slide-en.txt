@@ -1,0 +1,352 @@
+
+===== SLIDE 1 (slide1.xml) =====
+Data Types & Data Manipulation
+HOLIDAY NEW YEAR BOOTCAMP
+PYTHON  /  MEETING 02 OF 08
+[images: image1.png]
+[NOTES] The course builds one Student Grade Tracker project. Data Types & Data Manipulation.
+
+===== SLIDE 2 (slide2.xml) =====
+CORE LESSON
+Recall and objectives
+PYTHON   /   MEETING 02 OF 08     02/18
+Last time one student used separate variables. Today we need three students. Manipulate strings and numbers, convert types, work with collections, and distinguish reassignment from in-place change.
+[images: image2.png]
+[NOTES] Teaching notes / Last time one student used separate variables. Today we need three students. Manipulate strings and numbers, convert types, work with collections, and distinguish reassignment from in-place change. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 1.
+
+===== SLIDE 3 (slide3.xml) =====
+CODE LAB
+String normalization
+PYTHON   /   MEETING 02 OF 08     03/18
+Strings are sequences of characters. A method is an operation called on a value using a dot.
+PYTHON CODE
+name = "  andi saputra  "
+clean = name.strip()
+print(repr(name))
+print(repr(clean))
+print(clean.title())
+EXPECTED RESULT / EXPLANATION
+Output:
+'  andi saputra  '
+'andi saputra'
+Andi Saputra
+repr makes the surrounding spaces visible.
+strip removes outer whitespace
+title changes capitalization for this simple example.
+The original name remains unchanged.
+[images: image2.png]
+[NOTES] Teaching notes / Strings are sequences of characters. A method is an operation called on a value using a dot. / ```python / name = "  andi saputra  " / clean = name.strip() / print(repr(name)) / print(repr(clean)) / print(clean.title()) / ``` / Output: / ```text / '  andi saputra  ' / 'andi saputra' / Andi Saputra / ``` / repr makes the surrounding spaces visible. strip removes outer whitespace; title changes capitalization for this simple example. The original name remains unchanged. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 2.
+
+===== SLIDE 4 (slide4.xml) =====
+CODE LAB
+More string methods
+PYTHON   /   MEETING 02 OF 08     04/18
+PYTHON CODE
+name = "Andi Saputra"
+print(name.upper())
+print(name.lower())
+print(name.replace("Andi", "Budi"))
+print(name.find("Saputra"))
+print(name.count("a"))
+print("Saputra" in name)
+EXPECTED RESULT / EXPLANATION
+Output:
+ANDI SAPUTRA;
+andi saputra;
+Budi Saputra;
+5;
+2;
+True.
+find returns -1 when not found; search is case-sensitive.
+Try: Search for "saputra" and explain the result.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / name = "Andi Saputra" / print(name.upper()) / print(name.lower()) / print(name.replace("Andi", "Budi")) / print(name.find("Saputra")) / print(name.count("a")) / print("Saputra" in name) / ``` / Output: ANDI SAPUTRA; andi saputra; Budi Saputra; 5; 2; True (one per line). find returns -1 when not found; search is case-sensitive. **Try:** Search for "saputra" and explain the result. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 3.
+
+===== SLIDE 5 (slide5.xml) =====
+CODE LAB
+Numeric operators
+PYTHON   /   MEETING 02 OF 08     05/18
+PYTHON CODE
+a = 7
+b = 2
+print(a + b, a - b, a * b)
+print(a / b, a // b, a % b, a ** b)
+EXPECTED RESULT / EXPLANATION
+Output:
+9, 5, 14
+3.5, 3, 1, 49.
+“/" divides
+“//" floors the quotient
+“%" gives the remainder
+“**” raises to a power.
+For positive integers this example illustrates whole quotient and remainder.
+Multiplication/division bind more tightly than addition; parentheses make intent clear.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / a = 7 / b = 2 / print(a + b, a - b, a * b) / print(a / b, a // b, a % b, a ** b) / ``` / Output: 9 5 14; 3.5 3 1 49. / divides, // floors the quotient, % gives the remainder, ** raises to a power. For positive integers this example illustrates whole quotient and remainder. Multiplication/division bind more tightly than addition; parentheses make intent clear. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 4.
+
+===== SLIDE 6 (slide6.xml) =====
+CODE LAB
+Boolean expressions
+PYTHON   /   MEETING 02 OF 08     06/18
+PYTHON CODE
+score = 75
+age = 17
+print(score >= 75)
+print(score >= 75 and age >= 16)
+print(score < 75 or age < 16)
+print(not (score >= 75))
+EXPECTED RESULT / EXPLANATION
+Output:
+True
+True
+False
+False
+Comparison produces a Boolean.
+and requires both conditions
+or needs at least one
+not reverses the truth value
+Use == for equality; = assigns.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / score = 75 / age = 17 / print(score >= 75) / print(score >= 75 and age >= 16) / print(score < 75 or age < 16) / print(not (score >= 75)) / ``` / Output: True, True, False, False. Comparison produces a Boolean. and requires both conditions; or needs at least one; not reverses the truth value. Use == for equality; = assigns. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 5.
+
+===== SLIDE 7 (slide7.xml) =====
+CODE LAB
+Type conversion
+PYTHON   /   MEETING 02 OF 08     07/18
+PYTHON CODE
+score_text = "85"
+score = int(score_text)
+print(score + 5)
+print(float("75.5"))
+print("Score: " + str(score))
+EXPECTED RESULT / EXPLANATION
+Output:
+90
+75.5
+Score: 85.
+Numeric text is not automatically a number.
+int("hello") raises ValueError; later lessons handle this.
+Never confuse bool("False") with conversion of the word False: a nonempty string is truthy.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / score_text = "85" / score = int(score_text) / print(score + 5) / print(float("75.5")) / print("Score: " + str(score)) / ``` / Output: 90; 75.5; Score: 85. Numeric text is not automatically a number. int("hello") raises ValueError; later lessons handle this. Never confuse bool("False") with conversion of the word False: a nonempty string is truthy. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 6.
+
+===== SLIDE 8 (slide8.xml) =====
+CODE LAB
+Lists and indexing
+PYTHON   /   MEETING 02 OF 08     08/18
+PYTHON CODE
+scores = [85, 70, 75]
+print(scores[0])
+print(scores[-1])
+print(scores[0:2])
+print(len(scores))
+EXPECTED RESULT / EXPLANATION
+Output:
+85
+75
+[85, 70]
+3
+Index 0 is the first item; -1 is the last.
+Slice stop is excluded.
+A list is ordered and mutable.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / scores = [85, 70, 75] / print(scores[0]) / print(scores[-1]) / print(scores[0:2]) / print(len(scores)) / ``` / Output: 85; 75; [85, 70]; 3. Index 0 is the first item; -1 is the last. Slice stop is excluded. A list is ordered and mutable. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 7.
+
+===== SLIDE 9 (slide9.xml) =====
+CODE LAB
+Change a list
+PYTHON   /   MEETING 02 OF 08     09/18
+PYTHON CODE
+scores = [85, 70, 75]
+scores[1] = 72
+scores.append(90)
+print(scores)
+removed = scores.pop()
+print(removed, scores)
+scores.sort()
+print(scores)
+EXPECTED RESULT / EXPLANATION
+Output:
+[85, 72, 75, 90]
+90 [85, 72, 75]
+[72, 75, 85].
+pop returns the removed item.
+remove(value) removes the first matching value and raises ValueError if absent.
+sort changes the list in place.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / scores = [85, 70, 75] / scores[1] = 72 / scores.append(90) / print(scores) / removed = scores.pop() / print(removed, scores) / scores.sort() / print(scores) / ``` / Output: [85, 72, 75, 90]; 90 [85, 72, 75]; [72, 75, 85]. pop returns the removed item. remove(value) removes the first matching value and raises ValueError if absent. sort changes the list in place. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 8.
+
+===== SLIDE 10 (slide10.xml) =====
+CODE LAB
+Summarize a list
+PYTHON   /   MEETING 02 OF 08     10/18
+PYTHON CODE
+scores = [85, 70, 75]
+total = sum(scores)
+average = total / len(scores)
+print("Total:", total)
+print("Average:", round(average, 2))
+EXPECTED RESULT / EXPLANATION
+Output:
+Total: 230
+Average: 76.67.
+The example assumes at least one score.
+In Meeting 03, learn to guard against empty lists and calculate using loops.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / scores = [85, 70, 75] / total = sum(scores) / average = total / len(scores) / print("Total:", total) / print("Average:", round(average, 2)) / ``` / Output: Total: 230; Average: 76.67. The example assumes at least one score. In Meeting 03, learn to guard against empty lists and calculate using loops. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 9.
+
+===== SLIDE 11 (slide11.xml) =====
+CODE LAB
+Tuples: fixed sequences
+PYTHON   /   MEETING 02 OF 08     11/18
+PYTHON CODE
+coordinates = (3, 4)
+print(coordinates[0])
+print(len(coordinates))
+EXPECTED RESULT / EXPLANATION
+Output:
+3
+2
+A tuple's slots cannot be reassigned
+it can still contain mutable objects.
+Choose a tuple for a fixed group of values.
+A one-item tuple needs a comma: (3,).
+[images: image2.png]
+[NOTES] Teaching notes / ```python / coordinates = (3, 4) / print(coordinates[0]) / print(len(coordinates)) / ``` / Output: 3; 2. A tuple's slots cannot be reassigned; it can still contain mutable objects. Choose a tuple for a fixed group of values. A one-item tuple needs a comma: (3,). / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 10.
+
+===== SLIDE 12 (slide12.xml) =====
+CODE LAB
+Sets: unique items
+PYTHON   /   MEETING 02 OF 08     12/18
+PYTHON CODE
+clubs = {"music", "sports", "music"}
+print(len(clubs))
+clubs.add("coding")
+clubs.discard("sports")
+print("coding" in clubs)
+EXPECTED RESULT / EXPLANATION
+Output:
+2
+True.
+A set has unique members, no positional indexing and no guaranteed display order.
+Use set() for an empty set
+{} creates an empty dictionary.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / clubs = {"music", "sports", "music"} / print(len(clubs)) / clubs.add("coding") / clubs.discard("sports") / print("coding" in clubs) / ``` / Output: 2; True. A set has unique members, no positional indexing and no guaranteed display order. Use set() for an empty set; {} creates an empty dictionary. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 11.
+
+===== SLIDE 13 (slide13.xml) =====
+CODE LAB
+Dictionaries: meaningful keys
+PYTHON   /   MEETING 02 OF 08     13/18
+PYTHON CODE
+student = {"name": "Andi", "score": 85}
+print(student["name"])
+student["score"] = 88
+student["city"] = "Malang"
+print(student.get("age", "Unknown"))
+print(student["score"])
+EXPECTED RESULT / EXPLANATION
+Output:
+Andi
+Unknown
+88
+Keys identify values.
+Access a required key using brackets; use get for an optional key and an appropriate default.
+Do not treat a missing score as zero automatically.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / student = {"name": "Andi", "score": 85} / print(student["name"]) / student["score"] = 88 / student["city"] = "Malang" / print(student.get("age", "Unknown")) / print(student["score"]) / ``` / Output: Andi; Unknown; 88. Keys identify values. Access a required key using brackets; use get for an optional key and an appropriate default. Do not treat a missing score as zero automatically. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 12.
+
+===== SLIDE 14 (slide14.xml) =====
+CODE LAB
+Mutable versus immutable
+PYTHON   /   MEETING 02 OF 08     14/18
+PYTHON CODE
+name = "andi"
+other_name = name
+name = name.upper()
+scores = [85, 70]
+other_scores = scores
+scores.append(75)
+print(other_name, name)
+print(other_scores)
+EXPECTED RESULT / EXPLANATION
+Output:
+andi ANDI
+[85, 70, 75]
+Reassignment changes which value a name refers to; in-place mutation changes the object itself.
+Two names can refer to one list.
+Strings, integers, floats and tuples are immutable; lists, dictionaries and sets are mutable.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / name = "andi" / other_name = name / name = name.upper() / scores = [85, 70] / other_scores = scores / scores.append(75) / print(other_name, name) / print(other_scores) / ``` / Output: andi ANDI; [85, 70, 75]. Reassignment changes which value a name refers to; in-place mutation changes the object itself. Two names can refer to one list. Strings, integers, floats and tuples are immutable; lists, dictionaries and sets are mutable. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 13.
+
+===== SLIDE 15 (slide15.xml) =====
+CODE LAB
+A list of dictionaries
+PYTHON   /   MEETING 02 OF 08     15/18
+PYTHON CODE
+students = [
+{"name": "Andi", "score": 85},
+{"name": "Budi", "score": 70},
+{"name": "Citra", "score": 75}
+]
+students[1]["score"] = 72
+print(students[1]["name"])
+print(students[1]["score"])
+EXPECTED RESULT / EXPLANATION
+Output:
+Budi
+72
+First choose the list position, then the dictionary key.
+This is the tracker data model before OOP.
+[images: image2.png]
+[NOTES] Teaching notes / ```python / students = [ / {"name": "Andi", "score": 85}, / {"name": "Budi", "score": 70}, / {"name": "Citra", "score": 75} / ] / students[1]["score"] = 72 / print(students[1]["name"]) / print(students[1]["score"]) / ``` / Output: Budi; 72. First choose the list position, then the dictionary key. This is the tracker data model before OOP. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 14.
+
+===== SLIDE 16 (slide16.xml) =====
+CORE LESSON
+Choose the right structure
+PYTHON   /   MEETING 02 OF 08     16/18
+Need
+Choose
+Reason
+Editable sequence of scores
+list
+order and mutation
+Fixed coordinate pair
+tuple
+fixed slots
+Unique club names
+set
+uniqueness
+A student's named fields
+dict
+meaningful keys
+Multiple student records
+list of dicts
+ordered collection of records
+[images: image2.png]
+[NOTES] Teaching notes / | Need | Choose | Reason | / |---|---|---| / | Editable sequence of scores | list | order and mutation | / | Fixed coordinate pair | tuple | fixed slots | / | Unique club names | set | uniqueness | / | A student's named fields | dict | meaningful keys | / | Multiple student records | list of dicts | ordered collection of records | / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 15.
+
+===== SLIDE 17 (slide17.xml) =====
+PRACTICE
+Guided lab
+PYTHON   /   MEETING 02 OF 08     17/18
+Build student_data.py using three records.
+Clean one name, update one score, append another record, then extract the first and last names.
+Calculate the average of a simple nonempty list of scores.
+Predict each result before running. Later a loop will calculate from the records directly.
+[images: image2.png]
+[NOTES] Teaching notes / Build student_data.py using three records. Clean one name, update one score, append another record, then extract the first and last names. Calculate the average of a simple nonempty list of scores. Predict each result before running. Later a loop will calculate from the records directly. / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 16.
+
+===== SLIDE 18 (slide18.xml) =====
+PRACTICE
+Day 2 assignment and exit check
+PYTHON   /   MEETING 02 OF 08     18/18
+10 points:
+Normalize a messy name using strip and title (2);
+create, update and append records in a list of dictionaries (4);
+show first and last student and compute an average from a separate score list (3);
+explain why a string method did not mutate the original (1).
+Submit script and output.
+Exit ticket: Which structure stores unique club names and why?
+[images: image2.png]
+[NOTES] Teaching notes / **10 points:** Normalize a messy name using strip and title (2); create, update and append records in a list of dictionaries (4); show first and last student and compute an average from a separate score list (3); explain why a string method did not mutate the original (1). Submit script and output. **Exit ticket:** Which structure stores unique club names and why? / Source: SPI Python Bootcamp Revised Content Draft, Meeting 02, unit 17.

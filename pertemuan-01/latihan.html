@@ -1,0 +1,2475 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* KONFIGURASI MENTOR (lihat sheets/SETUP.md)
+   SHEETS_URL   : URL Web App Google Apps Script yang berakhiran /exec. Kosong = mode lokal, tidak ada yang dikirim.
+   SHEETS_TOKEN : opsional, harus sama dengan KELAS_TOKEN di sheets/Code.gs. Token ini terbaca siapa pun yang membuka file. */
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxLOhXaXyrx4pJpvMhq22LFKp_WEkIx4_2M10dPuz-tW87Kme85Khzpdm8Q0LqFxS3G/exec';
+const SHEETS_TOKEN = '';
+</script>
+<title>Latihan · Pertemuan 01 · Computational Thinking &amp; Dasar Python | SPI Python Bootcamp</title>
+<link rel="icon" href="data:,">
+<!-- GSAP 3.15.1 (di-pin + SRI), defer. Gagal dimuat = halaman tetap berfungsi tanpa animasi. -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js" integrity="sha384-fynVx3iMchteqKcx/rkUAX8fWugxllTPhisYGTDw03tf1trspBGOvlurai60MD4A" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js" integrity="sha384-++5sT9DVSABtc1XZtcb93Mq1PG0sp9qyiFZKq393rPM85QHjGHCtFM3Yr2f1QOk0" crossorigin="anonymous"></script>
+<style>
+/*
+  Identitas visual mengikuti template PPT SPI (Sekolah Programming Indonesia), bukan gaya bawaan:
+  - Warna: navy #08264D untuk judul, bar atas/bawah; navy #162A40 untuk blok kode (sama seperti slide LAB KODE);
+    biru #1C559C sebagai SATU aksen (label kategori, tombol utama, jalur flowchart menyala, cincin fokus);
+    biru pucat #D6E0EC / #EEF4FC untuk panel penjelasan dan garis, persis panel "Expected result" di slide.
+    Hijau untuk "pas", kuning-cokelat lembut untuk "belum pas", selalu disertai teks.
+  - Font: Inter karena itu font slide SPI (brand), bukan default. Dimuat tanpa memblokir render; offline jatuh ke system-ui.
+    Kode memakai mono sistem seperti blok kode di slide.
+  - Motif identitas: label kategori kapital biru di atas judul navy tebal dengan garis tipis di bawahnya, footer navy
+    berlogo dengan "Python / Pertemuan 01 dari 08", dan sudut kiri bawah melengkung di Mode Kelas (dari latar slide).
+  - Radius kecil (2-4px) karena panel slide SPI bersudut tegas. Tanpa bayangan, kecuali kartu Mode Kuis (lihat bawah).
+  - Gradien hanya di sampul (meniru latar sampul slide SPI yang bergaris diagonal), tidak di tempat lain.
+  - Suasana santai (permintaan mentor): tanpa skor, tanpa timer. "Belum pas" memakai kuning-cokelat lembut,
+    bukan merah, selalu dengan teks yang mengajak mencoba lagi.
+  - Mode Kuis: satu soal per kartu. Kartu itu satu-satunya elemen berbayang, karena ia yang mengambang di atas
+    halaman dan menjadi fokus; elemen lain tetap datar.
+  - Gerak (dial MOTION sedang): hanya sebagai jawaban atas aksi peserta. Geser kartu (arah navigasi),
+    centang tergambar + kilau kecil navy-biru (jawaban pas), kartu "bernapas" lalu umpan balik muncul (belum pas),
+    titik bergerak selama kode berjalan, output muncul seperti diketik, centang bagian menyala saat bagian beres,
+    perayaan singkat di penutup. Semua < 1 detik, tidak menghalangi klik, mati total saat prefers-reduced-motion.
+*/
+:root{
+  --navy:#08264D; --navy-2:#162A40; --blue:#1C559C; --blue-dk:#164681; --pale:#D6E0EC; --pale-2:#EEF4FC; --pale-3:#F6F9FD;
+  --ink:#16202E; --muted:#4A5568; --line:#D6E0EC; --line-strong:#AFC0D6; --white:#FFFFFF;
+  --code-bg:#162A40; --code-ink:#F2F5F9; --code-muted:#93A6BF; --code-line:#2A4160; --out-bg:#0F1F33;
+  --ok:#2C6A43; --ok-bg:#E6F2EA; --bad:#7E4A00; --bad-bg:#FFF5E2; --bad-line:#E6C98E; --wait:#6A561A; --wait-bg:#F6F0DC;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Cascadia Mono","Liberation Mono",monospace;
+  --r:3px; --top-h:64px; --bar-h:64px; --wm:none;
+}
+*{box-sizing:border-box}
+html:has(body.mode-kuis){scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+html,body{overflow-x:clip}
+.shell,main{overflow-x:clip}
+html{font-size:clamp(16px,calc(10px + .5vw),26px);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--white);color:var(--ink);font-family:var(--sans);line-height:1.6;font-feature-settings:"cv11","ss01"}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary,select,label,a[href],[role=tab]{cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,main:focus{outline:none}
+code,kbd,pre{font-family:var(--mono)}
+p code,li code,td code,.opt code,.fb code,.q code,dd code,summary code{font-size:.86em;background:var(--pale-2);border:1px solid var(--pale);padding:.02em .3em;border-radius:2px;color:var(--navy)}
+kbd{font-size:.8em;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:3px;padding:.05em .4em;background:var(--white)}
+a{color:var(--blue)}
+.nb{white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- bar atas ---------- */
+.top{position:sticky;top:0;z-index:20;height:var(--top-h);display:flex;align-items:center;gap:22px;padding:0 clamp(16px,3.2vw,88px);background:var(--navy);color:var(--white)}
+.top img{display:block;height:34px;width:auto;flex:none}
+.brand{display:flex;flex-direction:column;line-height:1.25;min-width:0;padding-left:20px;border-left:1px solid rgba(255,255,255,.28)}
+.brand small{font-size:.7rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:#C3D2E6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-short{display:none}
+.menu-btn{display:none}
+.brand strong{font-size:.98rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:16px;flex:none}
+.need-id .sync{display:none}
+.top-r>*+*{padding-left:16px;border-left:1px solid rgba(255,255,255,.28)}
+.top-r>[hidden]{display:none}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.who strong{font-size:.86rem;font-weight:700;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who-x{min-height:44px;padding:0 12px;background:transparent;border:1px solid rgba(255,255,255,.42);border-radius:var(--r);color:var(--white);font-size:.76rem;font-weight:600;white-space:nowrap}
+.who-x:hover{background:rgba(255,255,255,.1);border-color:var(--white)}
+.sync{font-size:.76rem;font-weight:600;color:#C3D2E6;white-space:nowrap}
+.sync[data-s="ok"]{color:#A8E3BC}
+.sync[data-s="wait"]{color:#F3D98B}
+.pystatus{font-size:.76rem;color:#C3D2E6;text-align:right;white-space:nowrap}
+.pystatus[data-s="loading"]{color:#F3D98B}
+.pystatus[data-s="ready"]{color:#A8E3BC}
+.pystatus[data-s="error"]{color:#F3D98B}
+/* pilihan tampilan di bar atas */
+.mode-sw{display:flex;align-items:center;gap:8px}
+.mode-sw[hidden]{display:none}
+.mode-sw .lbl{font-size:.72rem;font-weight:600;color:#C3D2E6}
+.mode-sw .grp{display:flex;border:1px solid rgba(255,255,255,.42);border-radius:var(--r);overflow:hidden}
+.mode-sw button{min-height:44px;padding:0 12px;background:transparent;border:0;color:#DCE6F3;font-size:.78rem;font-weight:700}
+.mode-sw button+button{border-left:1px solid rgba(255,255,255,.42)}
+.mode-sw button:hover{background:rgba(255,255,255,.1);color:var(--white)}
+.mode-sw button[aria-pressed="true"]{background:var(--white);color:var(--navy)}
+.mode-sw button:focus-visible{outline-offset:-3px;outline-color:#8DB6EA}
+
+/* ---------- kerangka Mode Latihan ---------- */
+.shell{flex:1;display:grid;grid-template-columns:clamp(200px,17vw,320px) minmax(0,1fr);gap:clamp(24px,4vw,88px);width:100%;margin:0;padding:0 clamp(16px,3.2vw,88px)}
+.toc{position:sticky;top:calc(var(--top-h) + 28px);align-self:start;font-size:.84rem;padding:28px 0 32px}
+.toc h2{font-size:.74rem;margin:0 0 6px;color:var(--blue);font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;border-top:2px solid var(--navy)}
+.toc li{border-bottom:1px solid var(--line)}
+.toc a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:6px 6px;color:var(--ink);text-decoration:none;font-weight:500}
+.toc a:hover{background:var(--pale-2);color:var(--navy)}
+/* kotak centang = status nyata: semua soal di bagian itu sudah diperiksa/dijalankan */
+.ck{flex:none;width:20px;height:20px;border:2px solid var(--line-strong);border-radius:2px;display:inline-flex;align-items:center;justify-content:center;background:var(--white)}
+.ck.on{background:var(--navy);border-color:var(--navy)}
+.ck svg{display:block}
+.toc .reset{margin-top:20px;width:100%}
+
+main{min-width:0;padding-bottom:96px}
+.step{padding:clamp(36px,5vh,64px) 0 clamp(32px,4.5vh,56px);scroll-margin-top:var(--top-h)}
+.step.part-start{padding-top:clamp(48px,8vh,96px)}
+.task{scroll-margin-top:calc(var(--top-h) + 20px)}
+.step+.step:not(.part-start){border-top:1px solid var(--line)}
+.ref{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 4px;font-size:.76rem}
+.ref .kind{color:var(--blue);font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.ref .where{color:var(--muted);font-weight:500}
+h1{font-size:2.6rem;line-height:1.12;margin:.1em 0 .4em;font-weight:800;letter-spacing:-.015em;color:var(--navy)}
+h2{font-size:2rem;line-height:1.18;margin:0 0 .7em;padding-bottom:.35em;border-bottom:2px solid var(--pale);font-weight:800;letter-spacing:-.012em;color:var(--navy)}
+h3{font-size:1.08rem;margin:1.8em 0 .5em;font-weight:700;color:var(--navy)}
+.lede{font-size:1.14rem;max-width:40em}
+.ctx>p,.ctx>ul,.ctx>ol{max-width:44em}
+.prompt{background:var(--pale-3);border:1px solid var(--line);padding:12px 16px;margin:22px 0;border-radius:var(--r)}
+.prompt strong{display:block;font-size:.74rem;color:var(--blue);font-weight:800;letter-spacing:.02em;text-transform:uppercase;margin-bottom:2px}
+.note{font-size:.86rem;color:var(--muted)}
+
+table.data{border-collapse:collapse;margin:18px 0;font-size:1rem;min-width:60%;border:1px solid var(--line)}
+table.data th,table.data td{text-align:left;padding:9px 16px;border-bottom:1px solid var(--line)}
+table.data th{background:var(--navy);color:var(--white);font-weight:700;font-size:.92rem}
+table.data tbody tr:nth-child(even) td{background:var(--pale-2)}
+table.data td.num{font-variant-numeric:tabular-nums}
+
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:14px;margin:24px 0}
+.pillars div{background:var(--pale-2);border:1px solid var(--pale);padding:16px 20px 18px;border-radius:var(--r);display:grid;grid-template-columns:2.2em 1fr;column-gap:10px;align-content:start}
+.pillars b{font-size:1.4rem;font-weight:800;color:var(--blue);line-height:1.2;grid-row:span 2}
+.pillars strong{font-size:1.14rem;font-weight:800;color:var(--navy);line-height:1.3}
+.pillars span{font-size:.95rem;margin-top:4px}
+ol.plain{padding-left:1.3em}
+ol.plain li{margin:6px 0}
+ol.plain li::marker{color:var(--blue);font-weight:700}
+
+/* ---------- panel tugas (pola panel penjelasan slide) ---------- */
+.task{margin:28px 0 0;padding:20px 24px 24px;background:var(--pale-3);border:1px solid var(--pale);border-radius:var(--r)}
+.task>h3:first-child,.task .task-h{margin:0 0 4px;font-size:.78rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--blue)}
+.task .task-sub{margin:0 0 14px;font-size:.88rem;color:var(--muted)}
+.q{margin:0 0 12px;font-size:1.05rem;font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:48px;padding:10px 14px;text-align:left;background:var(--white);border:1px solid var(--line-strong);border-radius:var(--r);font-size:1rem;line-height:1.45}
+.opt:hover{border-color:var(--blue);background:var(--pale-2)}
+.opt:active{background:var(--pale)}
+.opt[aria-disabled="true"]{cursor:default}
+.opt[aria-disabled="true"]:hover{border-color:var(--line-strong);background:var(--white)}
+.opt-k{font-size:.76rem;font-weight:700;color:var(--navy);background:var(--pale);border-radius:2px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;flex:none}
+.opt-t{flex:1}
+.opt-tag{font-size:.74rem;font-weight:700;white-space:nowrap;margin-top:3px}
+.opt.chosen{border:2px solid var(--navy);padding:9px 13px}
+.opt.is-correct,.opt.is-correct:hover{background:var(--ok-bg);border-color:var(--ok)}
+.opt.is-correct .opt-tag{color:var(--ok)}
+.opt.is-wrong,.opt.is-wrong:hover{background:var(--bad-bg);border-color:var(--bad-line)}
+.opt.is-wrong .opt-tag{color:var(--bad)}
+.opt pre{margin:0;font-size:.86rem;white-space:pre-wrap}
+.fb{margin-top:12px;font-size:.98rem}
+.fb:empty{display:none}
+.fb.ok strong{color:var(--navy)}
+.fb.bad strong{color:var(--bad)}
+.fb.wait strong{color:var(--wait)}
+.okmark{display:inline-block;vertical-align:-5px;margin-right:7px;overflow:visible}
+.okmark circle{transform-box:fill-box;transform-origin:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r);border:1px solid var(--navy);background:var(--white);color:var(--navy);font-size:.88rem;font-weight:700}
+.btn:hover{background:var(--pale-2)}
+.btn:active{background:var(--pale)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.btn.primary:hover{background:var(--blue-dk)}
+.btn.primary:active{background:var(--navy)}
+.btn:disabled,.btn:disabled:hover{opacity:.45;background:var(--white)}
+.btn.primary:disabled{background:var(--blue)}
+.btn.small{padding:0 12px;font-weight:600}
+.btn.quiet{border-color:var(--line-strong);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+
+/* baris cocokkan */
+.rows{display:grid;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line)}
+.row-label{font-size:1rem}
+.row-ctl{display:flex;gap:6px;align-items:center}
+.seg{min-height:44px;min-width:92px;padding:0 14px;border:1px solid var(--line-strong);background:var(--white);border-radius:var(--r);font-size:.86rem;font-weight:600;color:var(--navy)}
+.seg:hover{border-color:var(--blue)}
+.seg[aria-pressed="true"]{background:var(--navy);color:var(--white);border-color:var(--navy)}
+select.sel{min-height:44px;min-width:min(240px,100%);max-width:100%;padding:0 10px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--white);font-size:max(16px,.88rem);color:var(--ink)}
+select.sel:hover{border-color:var(--blue)}
+.row-st{grid-column:1/-1;font-size:.82rem;font-weight:600}
+.row-st.ok{color:var(--ok)} .row-st.bad{color:var(--bad)}
+.row.ok{background:var(--ok-bg)}
+.row.bad{background:var(--bad-bg)}
+.shape-cell{display:flex;align-items:center;gap:14px}
+.shape-cell svg{flex:none}
+
+/* susun ulang */
+.order{list-style:none;margin:0;padding:0;counter-reset:o;border-top:1px solid var(--line)}
+.order li{display:flex;align-items:center;gap:10px;padding:8px 8px;border-bottom:1px solid var(--line);counter-increment:o;background:var(--white)}
+.order li::before{content:counter(o);font-weight:800;color:var(--blue);width:1.4em;text-align:right;flex:none}
+.order li .t{flex:1}
+.order li.dragging{opacity:.4}
+.order li.over{box-shadow:0 -3px 0 var(--blue)}
+.order .mv{min-width:56px;min-height:44px;border:1px solid var(--line-strong);background:var(--white);border-radius:var(--r);font-size:.8rem;font-weight:600;color:var(--navy)}
+.order .mv:hover:not(:disabled){border-color:var(--blue);background:var(--pale-2)}
+.order .mv:disabled{opacity:.3}
+.order .grip{cursor:grab;color:var(--muted);font-size:.76rem;padding:0 6px}
+
+/* ---------- editor kode (blok kode navy slide) ---------- */
+.editor{display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--code-bg);border-radius:var(--r) var(--r) 0 0;margin-top:10px;font-family:var(--mono);font-size:max(16px,.92rem);line-height:1.6}
+.editor .gutter{padding:14px 10px 14px 14px;color:#6F86A6;text-align:right;user-select:none;white-space:pre;border-right:1px solid var(--code-line);font-variant-numeric:tabular-nums}
+.editor .gutter .err{color:#F3D98B;font-weight:700}
+.code-wrap{position:relative;min-width:0}
+/* petunjuk geser: tepi kanan memudar selama masih ada kode di luar layar (fungsional, bukan hiasan) */
+.code-wrap::after{content:"";position:absolute;top:0;right:0;bottom:0;width:28px;pointer-events:none;opacity:0;transition:opacity .2s;background:linear-gradient(90deg,rgba(22,42,64,0),var(--code-bg) 85%)}
+.editor.more .code-wrap::after{opacity:1}
+.code-wrap pre,.code-wrap textarea{margin:0;padding:14px 16px 22px;font:inherit;line-height:inherit;white-space:pre;tab-size:4;-moz-tab-size:4;letter-spacing:0;word-spacing:0;border:0}
+.code-wrap pre{color:var(--code-ink);overflow:hidden;pointer-events:none}
+.code-wrap textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;background:transparent;color:transparent;caret-color:#FFFFFF;overflow-x:auto;overflow-y:hidden;outline:none;cursor:text}
+.code-wrap textarea::selection{background:rgba(255,255,255,.24);color:transparent}
+.editor:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.tk-c{color:var(--code-muted);font-style:italic}
+.tk-s{color:#A9CBF5}
+.tk-n{color:#F1D58E}
+.tk-k,.tk-b{color:#FFFFFF;font-weight:700}
+.cellbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--out-bg);padding:8px 10px;border-radius:0 0 var(--r) var(--r)}
+.cellbar .btn{background:transparent;border-color:#4E6584;color:#F2F5F9}
+.cellbar .btn:hover{background:#203A5C}
+.cellbar .btn:disabled,.cellbar .btn:disabled:hover{background:transparent}
+.cellbar .btn.primary:disabled{background:var(--blue)}
+.cellbar .btn.primary{background:var(--blue);border-color:#4D7FC0;color:#FFF}
+.cellbar .btn.primary:hover{background:#2463B3}
+.cellbar .kb{margin-left:auto;font-size:.74rem;color:#A9BAD0}
+.locked{font-size:.84rem;color:var(--muted);margin:8px 0 0}
+.output{margin-top:10px}
+.output:empty{display:none}
+.out-h{font-size:.72rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--blue);margin:0 0 4px}
+.output pre{margin:0;background:var(--white);color:var(--ink);border:1px solid var(--line-strong);padding:12px 16px;border-radius:var(--r);font-size:.92rem;white-space:pre-wrap;word-break:break-word;min-height:2.6em}
+.output pre .ln{display:inline-block;max-width:100%;vertical-align:top}
+.output pre.empty{color:var(--muted);font-style:italic}
+.pyerr{margin-top:8px;padding:12px 16px;border-radius:var(--r);background:var(--bad-bg);border:1px solid var(--bad-line);font-size:.88rem}
+.pyerr b{color:var(--bad)}
+.pyerr .m{font-family:var(--mono);font-size:.84rem;display:block;margin:4px 0}
+.pymsg{margin-top:8px;padding:12px 16px;border-radius:var(--r);background:var(--wait-bg);border:1px solid #E6D9AE;font-size:.88rem}
+/* titik "sedang berjalan": hanya ada selama kode dijalankan, lalu hilang */
+.busy-dots{display:inline-flex;gap:3px;margin-left:3px}
+.busy-dots i{width:4px;height:4px;border-radius:50%;background:currentColor}
+.expected{margin-top:10px}
+.expected pre{margin:0;background:var(--white);border:1px dashed var(--line-strong);padding:12px 16px;border-radius:var(--r);font-size:.9rem;white-space:pre-wrap}
+.cell .phase{margin:22px 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--blue)}
+.cell .phase:first-child,.cell-guess .phase{margin-top:0}
+.cell-guess+.cell-code{margin-top:26px}
+.step-n::before{content:"Langkah "}
+.step-n::after{content:" \00B7  "}
+
+/* kriteria lab */
+.crit{list-style:none;margin:12px 0 0;padding:0;border-top:2px solid var(--navy);background:var(--white)}
+.crit li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 10px;border-bottom:1px solid var(--line)}
+.crit .st{font-size:.74rem;font-weight:800;align-self:start;padding:3px 0;text-align:center;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.crit .st svg path{stroke-dasharray:1}
+.crit .st.ok{background:var(--ok-bg);color:var(--ok)}
+.crit .st.bad{background:var(--bad-bg);color:var(--bad)}
+.crit .st.wait,.crit .st.none{background:var(--pale-2);color:var(--muted)}
+.crit .t{font-weight:700;font-size:.92rem;color:var(--navy)}
+.crit .m{display:block;font-size:.93rem;margin-top:2px}
+.hints{margin:10px 0 0;padding-left:1.3em}
+.hints li{margin:6px 0}
+.hints li::marker{color:var(--blue);font-weight:700}
+/* petunjuk dibuat menonjol: tombol bantuan, bukan hukuman */
+.btn.hint{border:2px solid var(--blue);color:var(--blue);padding:0 17px}
+.btn.hint:hover{background:var(--pale-2)}
+.btn.hint:disabled{border-color:var(--line-strong);color:var(--muted)}
+.answer pre{background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:var(--r);font-size:.88rem;overflow:auto}
+.lab-score{font-weight:600;color:var(--navy);margin:14px 0 0}
+.lab-score strong{color:var(--bad)}
+.lab-score.ok strong{color:var(--navy)}
+
+/* flowchart */
+.fc-svg{width:100%;max-width:min(100%,clamp(420px,40vw,760px));height:auto;display:block;background:var(--white);border:1px solid var(--pale);border-radius:var(--r)}
+.fc-svg .node{fill:#FFFFFF;stroke:#08264D;stroke-width:2}
+.fc-svg .node.lit{fill:#D6E0EC;stroke:#1C559C;stroke-width:3.5}
+.fc-svg text{font-family:var(--sans);font-size:17px;font-weight:600;fill:#08264D;text-anchor:middle;dominant-baseline:middle}
+.fc-svg .lbl{font-size:15px;font-weight:700;fill:#4A5568}
+.fc-svg .lbl.lit{fill:#1C559C}
+.fc-svg .edge{fill:none;stroke:#7A8CA5;stroke-width:2}
+.fc-svg .edge.lit{stroke:#1C559C;stroke-width:4}
+.fc-svg .node,.fc-svg .edge{transition:fill .2s,stroke .2s}
+.fc-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.fc-ctl label{font-size:.78rem;font-weight:700;color:var(--navy);display:flex;flex-direction:column;gap:4px;cursor:default}
+.fc-ctl input{min-height:44px;width:120px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--white);font-family:var(--mono);font-size:max(16px,1rem)}
+.fc-status{font-size:1.04rem;font-weight:600;color:var(--navy);min-height:1.6em;margin:12px 0 0}
+
+/* penutup: tanpa angka skor */
+.closing-big .nm svg{display:inline-block;position:relative;top:.32em;width:0;height:.3em;margin:0;overflow:visible;pointer-events:none}
+.closing-big{font-size:1.4rem;font-weight:800;color:var(--navy);line-height:1.3;margin:0 0 .5em;max-width:30em}
+.closing p{max-width:40em}
+.todo-list{margin:10px 0 0;padding-left:1.3em}
+.todo-list li{margin:4px 0}
+.todo-list li::marker{color:var(--blue)}
+
+/* ---------- layar nama peserta ---------- */
+.gate{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);width:100%;margin:0;padding:clamp(16px,3vh,48px) clamp(16px,3.2vw,88px) clamp(24px,5vh,72px)}
+.gate[hidden],.need-id .shell{display:none}
+.gate-cover{padding:clamp(32px,6vh,72px) clamp(28px,4vw,72px);color:var(--white);border-radius:var(--r) 0 0 56px;
+  background:repeating-linear-gradient(98deg,rgba(255,255,255,.035) 0 70px,rgba(0,0,0,0) 70px 140px),linear-gradient(100deg,#061B3A 0%,#0F3B7A 48%,#071E40 100%)}
+.gate-title{font-size:2.3rem;font-weight:800;line-height:1.14;letter-spacing:-.015em;margin:0 0 .55em}
+.gate-form{padding:clamp(32px,6vh,64px) clamp(28px,4.5vw,96px);border:1px solid var(--pale);border-left:0;border-radius:0 var(--r) var(--r) 0}
+.gate-form h1{font-size:2rem;margin:0 0 .35em}
+.gate-lede{margin:0;max-width:32em}
+.field{margin:26px 0 0}
+.field label{display:block;font-size:.92rem;font-weight:700;color:var(--navy);margin-bottom:6px;cursor:default}
+.field .opt-l{font-weight:500;color:var(--muted)}
+.field input{width:100%;max-width:30em;min-height:48px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--white);font-size:max(16px,1.05rem)}
+.field input:hover{border-color:var(--blue)}
+.field input[aria-invalid="true"]{border:2px solid var(--bad);padding:0 13px}
+.field-msg{margin:6px 0 0;font-size:.84rem;color:var(--muted)}
+.field-msg.err{color:var(--bad);font-weight:600}
+.gate-form .btn{margin-top:30px;min-width:200px}
+.gate-store{margin:16px 0 0}
+
+/* ---------- sampul (latar sampul slide SPI: navy dengan garis diagonal) ---------- */
+.step.cover{margin-top:clamp(16px,3vh,40px);padding:clamp(36px,7vh,96px) clamp(28px,5vw,112px);color:var(--white);border-radius:var(--r) var(--r) var(--r) 56px;
+  background:repeating-linear-gradient(98deg,rgba(255,255,255,.035) 0 70px,rgba(0,0,0,0) 70px 140px),linear-gradient(100deg,#061B3A 0%,#0F3B7A 48%,#071E40 100%)}
+.cover-logo{display:block;width:190px;height:auto;margin:0 0 40px}
+.cover-kicker{margin:0 0 10px;font-size:.92rem;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:#E3EBF6}
+.step.cover h1{color:var(--white);font-size:clamp(2rem,4.6vw,4.4rem);margin:0 0 .5em;max-width:14em}
+.cover-meta{margin:0;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:.95rem}
+.cover-note{margin:28px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:.9rem;color:#DCE6F3;max-width:44em}
+.cover-note kbd{color:var(--navy)}
+
+/* ---------- footer navy (Mode Latihan) ---------- */
+.site-foot{background:var(--navy);color:var(--white);display:flex;align-items:center;gap:24px;padding:18px clamp(16px,3.2vw,88px);font-size:.8rem}
+.site-foot img{height:30px;width:auto;display:block}
+.site-foot .bt{font-weight:800;font-style:italic;letter-spacing:.02em;text-transform:uppercase}
+.site-foot .meta{margin-left:auto;font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+
+/* ---------- pilih tampilan (sekali, setelah nama) ---------- */
+.pick{flex:1;width:100%;margin:0;padding:clamp(28px,6vh,80px) clamp(16px,3.2vw,88px) clamp(32px,6vh,80px)}
+.pick[hidden],.need-mode .shell{display:none}
+.pick h1{font-size:2.3rem;max-width:20em;margin:0 0 .3em}
+.pick-lede{max-width:40em;margin:0 0 28px}
+.pick-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,32px)}
+.pick-o{display:flex;flex-direction:column;gap:10px;text-align:left;padding:22px 24px 24px;background:var(--white);border:1px solid var(--line-strong);border-radius:var(--r);color:var(--ink);transition:border-color .15s,background-color .15s}
+.pick-o:hover{border-color:var(--blue);background:var(--pale-3)}
+.pick-o.rec{border:2px solid var(--blue);padding:21px 23px 23px}
+.pick-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:1.45rem;font-weight:800;color:var(--navy);line-height:1.2}
+.pick-rec{font-size:.8rem;font-weight:700;color:var(--blue)}
+.pick-d{font-size:.98rem;color:var(--muted)}
+/* sketsa kecil cara tampilnya: satu kartu vs daftar bertumpuk */
+.pick-art{height:clamp(128px,18vh,220px);margin-bottom:6px;background:var(--pale-2);border-radius:var(--r);display:flex;align-items:center;justify-content:center;gap:10px}
+.pa-card{width:132px;height:88px;background:var(--white);border:1px solid var(--line-strong);border-radius:3px;box-shadow:0 8px 18px -12px rgba(8,38,77,.45);padding:12px;display:flex;flex-direction:column;gap:7px}
+.pa-card i,.pa-row i{display:block;height:6px;border-radius:1px;background:var(--pale)}
+.pa-card i:first-child{width:60%;background:var(--navy)}
+.pa-card .pa-dots{display:flex;gap:4px;margin-top:auto}
+.pa-card .pa-dots b{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--line-strong)}
+.pa-card .pa-dots b.on{background:var(--blue);border-color:var(--blue)}
+.pa-side{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--white)}
+.pa-list{display:flex;flex-direction:column;gap:6px;width:190px}
+.pa-row{background:var(--white);border:1px solid var(--line-strong);border-radius:2px;padding:6px 8px;display:flex;flex-direction:column;gap:4px}
+.pa-row i:first-child{width:45%;background:var(--navy)}
+.pick-note{margin:18px 0 0}
+
+/* ---------- Mode Kuis: satu soal per kartu ---------- */
+.qmap,.qnav{display:none}
+.mode-kuis .shell{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+.mode-kuis .toc{display:none}
+.mode-kuis main{padding-bottom:0;display:flex;flex-direction:column;min-height:calc(100vh - var(--top-h));min-height:calc(100dvh - var(--top-h))}
+.mode-kuis .site-foot{display:none}
+.mode-kuis main>.step:not(.on){display:none}
+.mode-kuis main>.step.on{display:flex;flex-direction:column;flex:1;margin:clamp(10px,1.6vh,24px) clamp(10px,2.4vw,64px) 0;padding:clamp(22px,4vh,56px) clamp(20px,3.6vw,96px) clamp(24px,4vh,56px);border:1px solid var(--pale);border-radius:var(--r);background:var(--white);box-shadow:0 14px 34px -22px rgba(8,38,77,.42)}
+.mode-kuis main>.step.on>.ctx,.mode-kuis main>.step.on>.pane{display:block}
+.mode-kuis main>.step.on:not(.cover):not(.solo){justify-content:center}
+.mode-kuis main>.step.on.cover{justify-content:center;padding:clamp(32px,6vh,96px) clamp(24px,5vw,120px);border:0;border-radius:var(--r) var(--r) var(--r) 56px;background:repeating-linear-gradient(98deg,rgba(255,255,255,.035) 0 70px,rgba(0,0,0,0) 70px 140px),linear-gradient(100deg,#061B3A 0%,#0F3B7A 48%,#071E40 100%)}
+.mode-kuis .step.on .task{display:none}
+.mode-kuis .step.on .task.on{display:block}
+.mode-kuis .task:focus{outline:none}
+/* peta bagian: satu strip per bagian, titik per soal (posisi, bukan nilai) */
+.mode-kuis .qmap{display:block;position:sticky;top:var(--top-h);z-index:10;background:var(--white);padding:10px clamp(10px,2.4vw,64px) 6px;border-bottom:1px solid var(--line)}
+.qmap ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.qm{width:100%;min-height:50px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px 8px 7px;background:transparent;border:0;border-bottom:3px solid var(--pale);border-radius:0;text-align:left;color:var(--muted);font-size:.74rem;font-weight:600;line-height:1.2}
+.qm:hover{background:var(--pale-3);color:var(--navy)}
+.qm.here{border-bottom-color:var(--blue);color:var(--navy);font-weight:800}
+.qm-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.qm-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qm-ck{flex:none;width:16px;height:16px;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;visibility:hidden}
+.qm.done .qm-ck{visibility:visible;background:var(--navy)}
+.qm-dots{display:flex;flex-wrap:wrap;gap:4px}
+.qm-dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--white)}
+.qm-dots i.did{background:var(--blue);border-color:var(--blue)}
+.qm-dots i.cur{border-color:var(--navy);box-shadow:0 0 0 2px var(--white),0 0 0 3.5px var(--navy)}
+.qm-dots i.cur.did{background:var(--navy)}
+.mode-kuis .qnav{display:flex;position:sticky;bottom:0;z-index:10;align-items:center;gap:16px;margin-top:clamp(10px,1.6vh,24px);padding:12px clamp(10px,2.4vw,64px) max(14px,env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line)}
+.qnav .btn{min-width:clamp(120px,12vw,200px)}
+.qpos{flex:1;margin:0;text-align:center;font-size:.84rem;color:var(--muted);line-height:1.35}
+.qpos b{display:block;font-size:.9rem;color:var(--navy)}
+.cover-hi{margin:26px 0 0;font-size:1.2rem;font-weight:600;color:var(--white);max-width:34em;line-height:1.45}
+.cover-hi:empty{display:none}
+
+/* lapisan kilau: elemen sementara, tidak bisa diklik, dihapus setelah < 1 detik */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.fx i{position:absolute;display:block;width:8px;height:5px;border-radius:1px}
+
+/* penutup */
+.closing .btn{margin-top:4px}
+.skip-list{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.skip-list li{border-bottom:1px solid var(--line)}
+.skip-list a{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 4px;text-decoration:none;color:var(--ink)}
+.skip-list a:hover{background:var(--pale-2);color:var(--navy)}
+.skip-list .s{flex:none;min-width:9.5em;font-size:.8rem;font-weight:700;color:var(--blue)}
+
+/* ---------- responsif: 2 kolom di layar lebar, 1 kolom di bawahnya ---------- */
+@media (min-width:1100px){
+  .step:not(.cover):not(.solo){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(28px,4vw,96px);align-items:start}
+  .step>.ctx{position:sticky;top:calc(var(--top-h) + 20px)}
+  .step>.pane>.task:first-child{margin-top:0}
+  .mode-kuis main>.step.on:not(.cover):not(.solo){display:grid;align-content:center}
+  .mode-kuis main>.step.on>.ctx{position:static}
+  .mode-kuis main>.step.on>.ctx h2{margin-bottom:.5em}
+}
+/* layar lebar: live code = tebakan di kiri, editor dan output di kanan */
+@media (min-width:1500px){
+  .step:has(.cell.has-guess){grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+  .cell.has-guess{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);column-gap:clamp(24px,3vw,72px);align-items:start}
+  .cell.has-guess>.cell-guess+.cell-code{margin-top:0}
+  .cell.has-guess>.cell-code .phase{margin-top:0}
+}
+@media (max-width:1499px){
+  .brand small,.pystatus{display:none}
+}
+@media (max-width:1099px){
+  .t-long{display:none}.t-short{display:inline}
+  .brand small{display:none}
+  .step>.ctx>h2{margin-top:0}
+  .step>.pane>.task:first-child{margin-top:20px}
+}
+@media (max-width:1000px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  .toc{position:static;padding-top:24px;order:2}
+  main{order:1}
+  .top{gap:12px}
+  .pystatus{display:none}
+  .who strong{max-width:120px}
+  .gate{grid-template-columns:minmax(0,1fr)}
+  .gate-cover{border-radius:var(--r) var(--r) 0 0}
+  .gate-form{border-left:1px solid var(--pale);border-top:0;border-radius:0 0 var(--r) 56px}
+  .mode-sw .lbl{display:none}
+  .pick-opts{grid-template-columns:minmax(0,1fr)}
+  .qmap ol{gap:3px}
+  .qm{padding:6px 4px 7px}
+  .qm-n{display:none}
+  .qm-top{justify-content:flex-start}
+}
+/* ponsel dan tablet kecil: tombol bar atas jadi satu menu */
+@media (max-width:860px){
+  :root{--top-h:56px}
+  .top{gap:10px}
+  .top img{height:28px}
+  .brand{padding-left:12px;flex:1}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:72px;min-height:44px;padding:0 14px;background:transparent;border:1px solid rgba(255,255,255,.55);border-radius:var(--r);color:var(--white);font-size:.9rem;font-weight:700}
+  .menu-btn[aria-expanded="true"]{background:var(--white);color:var(--navy)}
+  .top-r{display:none;position:fixed;left:0;right:0;top:var(--top-h);z-index:30;margin:0;flex-direction:column;align-items:stretch;gap:14px;padding:16px max(16px,env(safe-area-inset-right)) 20px max(16px,env(safe-area-inset-left));background:var(--navy);border-top:1px solid rgba(255,255,255,.2);max-height:calc(100dvh - var(--top-h));overflow:auto}
+  .top.menu-open .top-r{display:flex}
+  .top-r>*+*{padding-left:0;border-left:0}
+  .top-r>*{width:100%}
+  .top-r>[hidden]{display:none}
+  .mode-sw{justify-content:space-between}
+  .mode-sw .lbl{display:inline}
+  .mode-sw button{min-width:96px}
+  .who{justify-content:space-between}
+  .who strong{max-width:none;display:block;flex:1}
+  .sync,.pystatus{display:block;text-align:left;white-space:normal}
+}
+@media (max-width:600px){
+  .top img{display:none}
+  .brand{padding-left:0;border-left:0}
+  .step.cover h1,.gate-title,.pick h1{overflow-wrap:break-word}
+  .gate-title{font-size:1.9rem}
+  .pick h1{font-size:1.8rem}
+  .qnav{gap:10px}
+  .qnav .btn{min-width:0;flex:none;padding:0 14px}
+  .qpos{font-size:.78rem}
+  .qpos b{display:none}
+  .opt-tag{white-space:normal}
+  .editor .gutter{padding-left:8px;padding-right:8px}
+  .cellbar .kb{display:none}
+  .task{padding:14px 10px 18px}
+  .mode-kuis main>.step.on{margin-inline:6px;padding-inline:14px}
+  .mode-kuis .shell{padding:0}
+  .cell-code .editor,.step .editor{margin-inline:-4px}
+  .editor .gutter{padding-right:6px}
+  .gate-cover{padding:28px 22px}
+  .gate-form{padding:28px 20px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  :root{--top-h:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
+</head>
+<body>
+<a href="#main" class="sr-only">Lompat ke konten</a>
+<header class="top">
+  <img class="logo-white" id="logo-white" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAR0AAABPCAYAAADWWxEzAAAnpUlEQVR4nO1dCZQV1bU9/bppUMBZQVEwBES/Cvo1Tj8qGlGQOKBR0RiCs8QZYxwxRIUoogkOEE2+4qw4EoM4g1McIghoBHEI4AgqgoA03e/1/eu69vHvnNyqV/V6ekLttWp1v3r1qm5V3XvuGfY5t8I5J2WGdUWkq4hsIiKtRcQ3sEZE3hGRBS3duAwZMjQMVdLy2FxEHhSRLiLSIcHxy0TkaxG5W0R+0wzty5AhQyMiJ82L4SJymdnnP+8iIhuLSEFE6mnzyGPTfW1FpJOIDBGRbeg8nUXkVhE5tRnvJ0OGDGUodI4VkadF5HMR+S1MJcVaItIP/3uBUoE26SYR/3vh1E5ELqdzedOrh4hcLyKfiMhdItK7Ge4vQ4YMKVDRhD6d00TkBGgjbSBUPoIZpbgJx1TgeysEc9ivjVShtAr+nuUicoCI/B3fHyoiD4hIJQTTChF5XURuFJGHmupGM2TI0LKazgAM9D+IyI4iUg0B4HGnOfZg0xYXoelUYtN9laTteDNL8YiIzCQB5U2xvUTkDmhbezTB/WbIkKGFhI53CE8SkQkishMEQy0Eif9/kYhcTMdfLSIdTTvqU7Rb/Tz9RaQnfXe9OVcOWtE+IjJZRMY28D4zZMhQBkLn1yLyhogcSAJBhY3fPB41vxlI/xdIO0mKVrjW+ri+YryIzMP/qjlV4v+20IxmiMh2JdxnhgwZykDoeF/JCBHZgCJMOQgQFThfInKlOA+aUR2OK6Rsj/p4NNrVF2Yc+4qqsNVDCFbgd/6avUTkJWOaZciQocwdyZ7A9xT+WicwD3I/8O8VkaPp+38hxC0UjVIBpYKLhZY6k/Wz7hM6x19E5CTa95mIbETO5zqcg4WTBNqWIUOGMtR09hORF0Vky4jzqMDwg3yJiIw2IfQtIWjYMcxtqsI5lKOjJhJrN9bhzE5pQchcnc8FI8RYaHkz74kSn0OGDBmaQegcAf+MJ/NFoRLCwvtdXhaRafTdUDrGIg+NpN4wpnW/akShdvu0iWvp87ngBglpXNZnpFqVF6KvFrnvDBkytIDQGQAzplUCp289iIB/pH1HIYwe4uRoe1So+GPeA9FPtZS4a9aDp8OYAEHlApEx1pQcWNGvFbmnDBkyNKPQ6QsH7drkr4kKcRfgO/GD+Enafwb+Rv1WI1/vgL3cHWTCSyGAVBiFfuvgJ7qQ9vkQ/eIIrYpRAU3qRyLyXJFjM2TI0AxCxw/Gm2FSqcmj0aEQVCgwJ+ZQnIeFhPpnBIN+JpI4txaRkXTsSKQ4jES6Qy6Ql6WO5kH0u6Ui8hhpNHE8IBVMewVIjBkyZGjm6JX3yfw3fY4yjxQFcGF2pn1TkAtVR4xijVJ5js84EbktYbuvFJFfglyoAke1r0qYcd608thdRB4XkXUStJu/vwRUgAwZMjSzpvMQBE5StnA9Bv51tG8/aDl1pHXUQhj4c+8WIXDGGRaz4gIR2RR/PzV+IHZWCxzZL6S433oSOr5dGVoeV4FX9Q7+jgocMx4T27P467epSH95lfqEp3i8EpOLNwHXOd7s3xqM9vdBx5iHCO7hEeeZCkpJtxT3uZeIPIPfslXA2FVEnkffD+FiPCOf+1ie8JpOzHaOc26Vcy7v0uFtc56n6LvPnXM3xlxzE+fco865lXTdT5xzo2J+c6Fz7l84voDfHEjf7+6cW5ryPvx5PijyfLKtabdOzrn5Ee9niXPux3TsDHr3Fv69n43j9sK+Wufc9uZ6r+K72Wb/tTie+wbj/kDb9ZiLUtzvY3TOh2L6uscXzrl1A98/h+8fL4P3F9yKzfznw29j/S/F8L/0/2Ewq3yG+Q3wC50W4aj2fJkPROSndN08fnMeZphQ7tTvReQH8Ae9i30XGW3n9QQOZUU97tef8/6Ev1lTcFAJs6jvZ7eIyD0pf/cgggNz0IcqUArFz+TfQMtVrMR1XoH23AfbLjDDNYrqNWwhprri7zh2lqnT5P2IpyNiOxkaj6+asCe0Eu3jt5u2Jx0rCt/2HYidv1uEz5TbHBq/+nsuIVNeKCJ1WTOImkUK5rjPzHmucc5dF3OdXznnXoNmU+xaPMvd6pzrGnHOs5xz051ze9K+/oHZijUjhu73f2ucc8e19OxQJtuzzrk6PMfFzrlTE/5uNzzHlSmvtwLv49eB77Ywn5/HsROLnNNrvQ5t6Yx9r2DfrIDWvQh94cWI8z2B3y5zzm1G+/1z8rg44b0egeO9pvJP/H9K4LjzyGIIaTpT8P3fyqC/pNJ0fOLm3gkltuZZ1eJYX0ZCDEnvzMDvfGj7nyJyDWamViYzPA7tRWQwbPU7TZa5xxick0mJk+CwLhAbWuv4WCibugIZ6pxQuqbiWmTq6/NZH1QG7yMpBs2v8z69NFCtZKvAdx9GaADFIiP6vZJXn4WfZHqgH50iIhui7VaTUfwBJXR9QbqzAtdJimPw9zloch4/jzm+EtHZqGfW3FVBEyMq5H0F+DjFBI6qqDnwcj6GGRQH7wA7Dp1Vnb/M+0nysFSF3Agv5gA47XxS6Vw6zqvgVhjdRezmuBrRnIjaA45l/1zWVPCA1Fw2PyB/DJO4KTALztVfiMi2IvJXmMrekRqF9WH6tEefrEHAQsEF4f4Gc+kNlGOx2AH3+lVMZPVxpPq0RyJxKeZVW3Ic3wIheBL6XTdw1CxaY+KuIfLsCiqSp3237BAadIeANSxGAEQxiKvQAd8qMihHIs/J+0nEZJZrbhRfI07rUU1Ej1kPYfL9IHzOQf0eC1/M/X8gqNbF76MEjxIV9XrHruFCx/vThLTDVqjc2JQrdByOwmy7ogDbHrjmdEQ2fbKuFSZ7Ifqj7/Y9kEwVvt0CgbQV+p7390UJMKVk+GqVUVANrkugPUk0nqNQ9/sDRMXm4f58as+RhrOmfsm1zf5yXHQhiNCAVgesLZAeQgGOu1MgqLzjL6SWL4BU7kxahnZeh45gHxInc4bA2lEVdRKvpr4NM8/PxBbeCboZirj7VSWikEfH1DZ0T6DFrc44C9UBOPdtAgZ4U+ELaFIngeS5HINtL5g7TI1QLIAG8wzY8F67ZWjbayhNZhD6sAUnJcehktJ+SsHB+KuOaaFcQO/qCKEGz2QS/notcCKemRQRki0L4+TZBiFyxSpyiBXI6VoHh92uMQ6j4XA2tiS8I/LuIo6t651zC3F8Ld2f3q86Tj3eaWknXBlsYxEiPivFb3bHu1jSCNcfivN4zCNn6tPYd1eR3+9NfcN/vgefv3LO7WSOfRDfLYZTOXS+zeBsdjjeOsGTOJIX4Ni5zrmpcAZ/gL7nr71twJG8sIhje1IZ9JXglgssB1NNM32VqVW8DGHPVjDDojKzhyJ3Sk0YDvM1F5Sk6GvlzI857gyst3UVmRD6eyUztsKs1xUh4zUZv0KlAatBFENjrQBwLdEYNoXWw2aH73OSwBSqQvXIo5EjuB40BoY34wS1uLlWE+OnYLsLyIIWFQme56bob90RwOkNN4RWxvTml6KefDpa7pfR2txn2cEKHa/KchEudez6EhF/xotRL3scTjZ+m+Z2amm7q6CGbm7KXkQ5uL359zs4xKsooqbmYBXdW2Ngb5idfwajdnhKodYd70w7qjc9Qvg57v9OrIxxXAtEN9KUolWMw+Rm4fuhYBL0VQjYnPB8nTjopMqToX8+C+FDYaf4CETJKmGWd4yYYFtjYvORLEUuoZkzAP3qZQiwI8H7OYTasn/gvPVFnnPZLd2rYD/KcZTLJHjQH8NOHIZsbYsTIYVHkG3fF1531TS0MHpzggeU+mV+ZnwAF8KReCY6r2I4toth62u4Vv1bPperIeiCzrkPhARrk3XUUf8hIg9ToXmL40F4a00RwDp0Vh8GVs31JMyWrcx1bgClwAuh+xK0uzNoCq2ITvAm5bg1NvaDgD8aqQxT8Fx2Ih/IS4YWoVG2UXgu1Yjo1COIMIMEjU4iAmfzcKTu/ADBCE8sFAjr30MbmYkljt5E5HQQBH+NWYONAyQ/gW/Rh9QFf2cQybUX3scD8M8weiMosg3Igq/QO9SSLRau3EPmbGs9Qr4QbyuPdM5tFEPomwWfx6vmu78H/CLsJ2pOqE9Gt2HUzi5IjfBkxluIKGY377uYCb+OkiB7N8Af8ZUhH6rPqA6f2Y/m/74M6r4912i6T33WHoPx/WRqr15Ptzx9tyKBH4TfKxMsP3XO9WhCn87j1Hf0Wel79WTAdgFSXBTG4rh9iRy4lbnerfRcOLXhbPK72Of9CVITbNv5OVm8iGPOwPV8Cs86gXMcRqTZq6k/qk9nw8BvnsH3k8vBfxPaWNPZGhyXCdBsQjgXM88OpMZ5s0DxI+Ib8LltXeLmAkfA6mEa6ow0H3yPn0LL64fw7AikbCjGYBuCmX5nqNppozaXIq1E+U+aWqLaINeK5sjeLvBhDMRsr2DtkU3h9vAteGqAUPpKZSCUWwCl/whoYGpeh7A+XYv3dUKCpCSINKZFXyzGqO3LwXx6KLA89V3g9eTxbPi+2xDh7k2UaVlkOF2CfjAH0U3Wfv+IcXEi+ksbXOc58Gr8OS1Gg3+jprlQpHY2Ps+E1jstIpKq99kR5pdAI9oWZqVf8MDiNrwPrxWVJyB9fATgxBjpdBY0G0U+IrHTJ6mVE+zM7meogdTeIzGTFMzs7SNaG0Q8i8HQAtNI9/1Ak9d26PMrgM4+D9sSagunaXha/LdlSGi7yRyn5/Sam4tI+dBnwPermmihSAqBT6h0pG04aC9JtL49nHPLGyl6lW3u+72pFrAUZUhDnJ33Iem3BcWaI1HeTlZ4P86+JSS6NQeUsem1r7Np/wTMUrpUcR6zyumY8cYTmUwx3iSTJsElsOUrDadjPNI1tsS2O3xJs4it/SVmYKsptA5oLnk4WQtodx5JkW8j5eQT4p6sMpGcevhKbEmHqLXJ9D0n0WDSEOUyrOaIcjYNh4kxAmFi7XBc3Pwzw9C9AOHKcqJfhwiGu0J9VtwXKARfoEjd5zF5N0mwI0Kzmp+mAuFpmA6cQzQbBcp6Qa12+Byq3czCkJf70TrTcyFE/L1uj3N2hmnwBISWMrtVEBUi6hfZ9AFJ6aysKDF6lWE1RC4gbBaCY9OBIjaOOqegA/GKnR1hf+dTlI9obrAGxlrdNdAE1A9Qi/trha09cn+Ww7fiORtpozDMjNbB530Bcfgt2nRtkXfHFRPVJ/QWNE9fiiGEvgif5wK/7WpCtAp995x+on0jQ4bEyJGD+F/o6JtQaoFqClXk4KxEIiXzVc6M4DCUo8aTR0KghjAFFHLBfVcHFvITOAUPg4lyS0SKRQjtzLl18HpnfEPAwp21iFpoNsXwCzjTWTtShFICrHBRgZXEnNZJK0OG7wbUGfApMAs37vipAYJT0jyVlkYVBAFrEKOQs6MDL+o+8tB8jjP+rDh8QQRDNa0E59BSEaUgZ9ZrV40lqgxnCJYXouB62FFQYVPxPTaxNkrJIfthTBnRDP+J3RB9/TfkYEbxLKeqdghqYrEzdmjKOrDNiVDCqt5bf9q3FANQazeHhA6X3ViF55YEDyM825oGXR6+lkdBRDsNfp80qDIlOFSTSLOEzt9AnrNIorWmmWBcCdrO3sj+fgOO9Tkg1d1untUh2D8Tx83Gb+5CVnoU0/kdONffQzg6quawINF3GgibT8MFMcFklQ/C+WYgODETaUJXF7nPq3B8qCKmgLz5T5xLUz4Y1+Ga04nQOBTPy7fh1MBvjsB3M4kBvxb6DpMtr4fr4ZGIds+OMMXvwST+DFJL5v1bzXSEPJdS+NTFVNRzIKtxCGy6CdEWq/rX0uCQ8XC6j81RdzaumqCGlkNV5uK2WyJIenW0/3MQLUfGJBfyNtHcj57rlylDmJrsamGTeV8JJP6uMNUZ4yoHLgMxMmm7fk739S42T2dw+Kv1kYfQc/DHvI9nqcS9gw0hdAZRC2ahHnINrhWqtnc7ETfn4xqacOp/35oIhPou3wfhT5M+p8Tc53wcsyjie08kjKrFvAn6rF53CPaPp9/MDJzTj2HFOdi3FREx9Thfq1wxwpxDqxseY/a/if1LkSDtk1i/xr5xGjLfBL4GLTkRt3Svx5/MLKMpD9/HsKg3CxUfIeVDQ9oWGu5OUyuafSSzKFok9Fef+/ogHl6IY+8sUpVPNZ1cA+uoqOZn70nrHkXl9KRxIpdiVqlmtBipBt2RivAQNLHR1A6lBnSHCbQxZuxNzeKLdyGK9zTO0RMpBsfh9/0xgysuRwRzFYidXXCN3iDfbU+ahC/kJdCgfojndwDyp3oH0iQEv+0AIuK6tBglg8tl+PMxzodvkQM+tk90M/lrG8PssdZMIZCYzX3CL/kUpWmzVr8dNMEjIBu2AqlyEfZ9VwFOKFoTF336wFRQO56SDKNKf5YbKughb4XiXFwzpj6BX0Kd60lRh443gwSXnkeduNyuDkhCfC2mVKr6IrgKgDqrS0Ex4WUZzWnAzy0p9DrVpiLf4TSYqqlyZcgs8abyFvh8GOgSK8gMYXPg2sDgGoT7noAop2IGzL/RmKiE+o2WCxUww7VqYcgcPwB/R+L3nu0chaXwJw4zk+YyVDZkaF/6Cs/o2IDSoHV3xPgGGTmix3QyEVc7eW6DSG092Pu8su8EZDJ4IfkdSSwpt4ar79s0etWOys1ZaMEh5kqTBbwlHVMMact1fAXOzihE/1jgiPlcixluPfB0Lo24D0apAj9qkrHnq2hgekOpjmT7Oz9Ta5+rpUnTvo8tMOA0vUBXGIlKX/kT3lEHaJgD8P83EQmxtfD1eH+FrYTJ6BCT/f4/8H1cibH1H05XtLkAukYewlPQvi7wy31kJv08RWU/oZQYgWCYQWkhXDM61KcLWN1liSmxwd/rZNAO9+E1HotndZWYHDLJaxJ23F3B8VCMAH9FZ8VilQbLATxIppslZtTZlYRrVGq9kvMhTH6F2eBjul49OnMVBoxSFIZG1PBVlCrsOwcY1wpdyseiIZNKGi2JTYWO0GxOhJNYaNBo1nt7mEY3w0GvZpX/zOZiqIytQLjo7D8U16yCUPBkSsV2iGBtDfPBPpe1EJU8AX1rAAasdRQPhgDVmj2voF/Yaog6Qc6BM7knWRkrofm0MeV1FdUwR3VhyotQ++dmonIwwzz0firhyJ4Eq+Zh8zv9+1/4yzlrgvs/Elqj37pWwTudtIJ8FZiyqjK+AI93f5zDclzKFRV4Qb68g2I3RDt4XfQQuNxlQzAOmyD94QSkkejg4DXe1wUv6pSYwa/mSxqhcBQlcjJWIFLTWCjVJKuHMHnUmHtTUKpEyE+2AdY9E2iv78Av9kejlceZxfrO24CXFfLv3QPBoybyU5iIdRLqTqVF1CVxWSApti/+qhb1MEyQgwydg4XZHdBaHkJ/nYo0pZqICT+HFJzBGPzrQQCOo+eXpL+sBZOpL0V9VcOxNBO2HAbAtGKm/xj16TDDlBtuP9fBRGCbeCy0HT0+SnCVogU1pQCbjU7JGojWplHSWx2Ek2VmC6nVjYGXMYt3pZUOtA3aKbRYfmgg83PyxMek0BCsdY577ascCH9aI+gRmD+jkW3vhbNCn9Gn0IbexXscZsLVixNUFvSCRlDw/TNMpBuAz6M4DRwtP9lqIIYH23w4hJdAGJwbsZLEbji/PkMtHm9NrDoa+DchLWcA7kP9TO0jhIfWE5qG825Fxey5rlCx99kKGsz9+P9RtIN/P88UWFNBejIK46k/06mA0FR7LgORD/h61G/j0yUUj0E1rC7S8GKF1psL9YFVSHeAY1CXpWGWLpPwKqgj+BmuKcARDM51U19GFPS5s/kbh14kdKxvppiWk/Y9ar9Io4Xp8SuRDzYEPhTrX9HyFWtj1vczu5golNB69moGWByNZ7wM0a074Q/a2Dh4n4eTX5cyUqGgDvwvoUHfDY0p5I/bA9UsVRN5HKz+VbgP5sGx6S3QmiajJIaWOlGelnXu1pMb5DFoSP45iunXEjF27YosQyBs9kGEjr97AELWm3KMWyEvdCL7Tuj0QfLmAuPJtjes2IWqtwkeMi/XalFOJlclZiOu8XsJzAxlVWtnYqp/JQbAS3CacR2hYtgMs5TOpHHw4fKQ9qFlOaOgHaZtoJpeCONwrEZ/lDUtEeFdex1r0ydxBqcVOip44oiYFcbcnYAlgrc2VQ1vRsfvikHI2Bw+oJyZTF7Fe9eByvihiTrqc6kkjehtaKh2AcoTcdwYhOsvwBhUzezb0LI5b47G2oEaCUqQlCsQTv0p8sfnY+pGFJG2wuQttqXcTD3mdZANqwO1poWSrBfyjDUM3vBhyHzOm/i9mhjqN1D7WRA2fBkPMuSYLFXDaWzNSNs/1mg5P8FDZ+6BZoWrsHkWdvDeJtk1Ca6AmjnNcINC0CxvLmMqgbWZKiLCna2QxvAKIhUWm4Apunsgf6sSjtpiRbkYTWVisZCKc+yHvhsIIXQIaY5fYcDmMGBfxwCaCCG1PSYjHphnYt8ucKZeBL/avdBGcjTAmG2uuBoO6oFm/fd90N/+DDayspivxPE9EwgS+wzYfWHLj4RgtaLQcwxd+yKYnloOhXEhXC39oHU+hbEyB8LXm76j4xihZ5vCXVxUSktsHmLWClfmZjnjI3Ofd2I/LzWjLN+vsaZ7qFxo0m1/nKdAJU/9etUXOOd6Oec6YvPLjPwBbFcu8lUAk3fXwLriCstw1r8rwcB9FevFTyc2LbdH/6+JYRhPM+cugGWszOBi5UqXg6Wa9LkdjjZ5xm3PmONOwT1Y5u3NEcsGnUuMZUUeS7+EyvP2IjY2wzOIf0fHHYX9rwUYzR4f0j6H8q+h+/H34XGJKT96ecwz8OxnhzZwgbfxMb/RJXvOxueN6LkILc9TQHli/q2ywD0Gme8G4l4tPLN6bX9Mkpd/KioE8gvSwfmSOXZGIIWAB0Nzg+sQK66i9m6ANAA9TmngBaxh1LEBwkY335kdCWT7fKyg5trSXgh43Bs4L9cE1uP1vXA959Az4TrMWlHQ778x5j6mBdIglidMg9AayV+nfHZe2G9f5Bj/Dg90zlUHvusP4RX63UAMbD/ouiVoixeu5zvnLgsMNEGN44EQUqFax5qiIEhVWT/iOls4504mYb6zc66fc65tTNsOcs4NoM+d8TlUQ1m3HfHcKmlfX+fcPvS5Iz5rqgdvB8Q8W8H1z0Ud6H+rRc0H3eGcuzTmJAdD4nNn9p33iIC0547ckuAC6Hkz27CWk6dBdGfMM+iNZ3BrioHjtZqQEORSqra9LDS0iHec0GGBNpfOZUuT2n08IRQrzj4n0M5lEChJypWuSKnpZJtbPTf2GdQgtPURbEuLvyLMtz/ChcrL8akDivvgTGIHW0s6kdnJVxEonNWXIg5/AmGKKeOKE5CSMBkESR+5SIq9wRVZSM559cHkjD1eSX6ZVYiARBVLtxX8lMl8MXxWGonTioDqa1DnuP5fg0iPj8gkBbPPkzCzs3o6Gf4fJIH6mBn2ExQo12Vb7dYHS5guRIFzViXtzNpSYLNpfsDW9vvGxCy1cxpMRl0ixmGZ11IkvF9+dhT8ZOy34bauxHN/LEHB8+cCv3dos5oWk00Wea3xbT0MLSRJ++9Bdvci2P5fYIkYSeHTSWteZZtb/bZvVxggzKGsca0e+CmiHTdGLGvRDxqPJr4JIiDqgY9j9zY1dGnkApLqLjXaCy84zzgPlO0eFEXRGsT+N4c2sF2749ybgXxWC01oPqKA/v9imAotykbmTse7UnQDH6cbSGRL8Z6fTRCGt+hiaBTzUtzvU3gPxZb9zbCaoyoQz+9B5S0EZJ9jQc+eioRFH2JUhOrw3kwqvvJc2JTjLOvGgjKGrVlXAAXAkrSYHKi4FGU8f0Bmj55TGcqeBt9QvEzrGJUKG0JVM8qas+9hawzErQmfIUNJQudS5GmENJN1IXj2xSw5Ioa5Og5kpP1ASV9FcX0u6dCY0FKgOvDYd1Fs6dvh8Gl0Mz4K28a5CZfgbQmoT6hcC+NLSnJgW/BpvqbaOV1BpFM/1MeB97gzMYhPAYm1E57LIpAvJ5vSCyEMRUb3xtCG76c8Lsbl4D49H/D1DUae1ngUyxfcUzsiZOaQhLkemNCcMtEHPtSNoaE+aUrM7oSaPLMjCvj3gSUy19TBalnExO85wsE8EN3vIxGTivgE+sH3oKHoGookNfZSw7UmnOtQFe6MmPaNRJU3h3tbVcQPZaunteQW5dM5vQza1hg+nZ2Jo6RLF/uQtOIJc/w2RDHQfa+Zd8vwdI+uEdf2/UbBfeFNs5Sx0HLDvp1rme9mGC6MxFAZ/PM5wfjQ9Nrc9gfpGB/yD3GDLOdnmQmFt+gW0jZ8yQUP/o5XhdDyC21Bx56KzUe2LCbD73AwZgJda6mxlxquh5ajM8cczFTboM6rxWhE6S401fmqA6kf6t/6MGZNqAyNj6VUVVECOUX7gemraBvQpBaTud8aSZXnYObfA+4EnwLBeBMpFLOQhb8OUhXehtZitXtN9FwvkO7AtWoUNdDeDgUTvg+iqJuRyX8+7u0jsKrXh0YzB31aEVdUviMSPPPI5+Jn1aIICZ25Zs3skC9Ga73o5z2Rk+TVwxCegPDZ3tQmaSxoGz3N+iS8GJ8QZ3EMVOVzoXJr4SIVVprkWhVIfrUdqpwQl91fLiiliJc68DWpkotU5Uwx9VBCab0pJfoeTKQeoHZ0Njl0l1C5zV4wy1fimG3hON/alEDV9uRhCnUybdL7UBTQrolwUzyNMfF1oKLgw6CqfIPcvW0iElZDdITTMU7/AjOUFyJoUUR11ONwozrgdDCyz0C5IVUmpyRuNcy3INV3gH2qKxFoCQnObNdkMtU0tH6zPa4Os8/xeCGh5ZEVvzXrVXFGua3kp9etgAO1XLUcLsEhZVq5sZQ21QV+q+/mHxAavUgAhEqnxC2TMxLX6EUF0g6mRM8QtE6O95Mocsjrug/RQS6XYleOFZMkGaflCTShOMQl3faHVjUGvqxNy0XbiRI68yFlXcKylpyxytnnAgHD9U9U+BwAh99kPBx+cFz3llcXVVJdFTqM1qHZBSn0DK8WM05JsFQOazd67XygTEI5gBP2WptCSeWGUrSwfEBT0M/evP89/g4OHK/g5bAtJmBwbwAtRqhujk9WDEGz91nb0MnqcmhSvQ2VgdutaIMo8FVwANus91FoW08kUD6HpOGoRRRDY3M73Mccqv3DBdrLsjMcCz+G1nRJ0pkrEOW6zjzwceTfYUyFX+hQeOVX0gPUTqQCoBptyUPYHA+73GpWmyOz9fKA9pa083Pm7ZSI8HpLw86eUsaaTilg1rQtCl8JzWIa/BZXwoSIYkdHsaGX4btq8+yihA77bxTKZ1tCdAotUcGVGoT2tQYX7DfwMXFmu6B/H03M/72gaT9t3AZczN9GoavITfIo2p6mwFuTodggvAZmVpLOzGFwLuA8E+pwX9injyOVwKqth0D4TITmo6aP+gJU4v8CwsbyZXpi3wxoUFobV6BW9kqpBeRgw3sfUTniJfinlkC9/wqOR63HU05gzTEp2HSojDAntMj9QAQSbHHxYv1by+uqKad/t445XgyhVNNB1sJgfw81lPeN6G8Obb4MGs4wTKAWk6E1/QTpSf+AQ/lMCtro87TXUbPsExzbAf2kExV2bzkkCHFNMCHZEDisHgov7wTavB6zDBT9PWJCrA8jDLkEi6D1izi2B9qoi445pBGEykDkU4bgj23p8GKCbUtkSW9RBm0plvC5LMVvtkAIfDHKfgjSbRzoAnrcU3hXd6G/uMBicVcHzj8IIekPkaLi9z2P4ydGtEkXsXue9s1FH+1iyj740hWv43+mbSxKueggb1pi4yZ8voKuxcctp/6+EiF3TYG5p6X7QxJz40iEETm6oxEfXnaDNZ08fqeYhjWAtCpfO2g+T2AJjT0D6uUAaC+9yPfD2BBkrJdRaW0dag8XGDsIM0/c4nDsmNYKiDcYp2C5Yh5mV28Klys4wTUpOBys7yZkPl0N02EgrXAgRnMJLf8yDJr0NEoHuZfSNqwfqCtcAWJWENHkV9WCxqEY++7wwTC7X2KWrWb0jDCFvol4DhXGjdAWhMG7sT1AUWPr4mh2JF0w7mDkXWnZSFVj47g23cAtUCbkFcRQrif+QH8IoGcQAtUlRiRiIFXiIe5LzuI6Eiizif2pvKO1i7xo9llVw9yzS4FkaBjSVhvg9xVXseBJ+DoODbxjfafdkUu3Jfrwz8Ai/sDk0Y3FZLk3BPm9yD3cAkJtY0xyzP3ikraKyxFF1WivM22qRgnUHC2h8zWEmXcjPAghdz/M6AJMrR9j3HAVQgt1Fp8bmKgX4F56pKwO2bhIWQFvGZkocVUCdf90c45J9L1mbnNNlwJUSF5/mgsMPWeq6il7mGv3DDFm2rIipiHX3HFgkbao+rkabj+CSZHGrNgR72QpFYHyRaMc1uK2JqY3wxR2vXcLb+o9EnNtrsroYljQfpuHPmbZzb5ao2Io7f8wpi+OxTEX4JzFWMueUe8wZnTfQtxf6L4mRayJ3qxbmqVxn8SSq7dDW+HcJgbXhtkOv7mNtJ0D6XtOUtQw+a6Q9G9hpilg9tnJhLQ1d0VnwRw0I11LShAhaEdqdkjb0WTOKji9fYg/Q+OiEmHiypRm4+0wnTxhVVCneGKgXvQ8RIH2NyS7vyJCpSumLkEfuY1MlRD2hfZ9IJjCi6Fdh/K17ocGZPPAToK23Aq1mDhUvyWZ8UoJqabzX4l7HwKLoRW0slHGif0CondciH+KsRYYJ4O303Jajh9wXvKkxDEoKN2GylYwV4czs3NQD7kQ1YtYMExXWxATJtdoBZPzdP3vb9tM+3nplAqox2cQDXwOQvi6amZI8GjbpxdZRTND6dBFGmvN8kUZ1kCUInQE9vEY8BV4ITrVXrisxCpkcPtZRzCDTG4gdd+SBwXs5s2I5XwLnGoWSjLklQZeoDWgMmTI0IQoddDfjgH9ETGEVTvR9XOU1NUO3ALF4xQNKxWqRbGwe5EEjgSY0WLU2UoIL08yywROhgzNhIYM/EcQjXqDFqnj9bRV26mFn8Z73xV3NHIotsZEFEaaHCuGRgyWg4ZeFvkoGTKsKSjVvAppPkeSb0bTFXIQOm3AqTnW5Hf5LN+GMlwrUcnQ+4nYsehLa0bhTbBArUMyQ4YMTYzGKocwCLkiC8hhq6aP1rlRYpUkrOaXBJoI+hfjoe9CvibmT9Qij8qTrzKBkyHD91jTYYxALY91DGu5knxBikXIJ+FaK0kEobI88whz+xKViukI1auPSQuPTYEpFSrEniFDhmZCUxR+uhhh6tuQhNgKWy5QSOhRCnunScZU7SVnMsB7YdPr5VGx8CD4nzKBkyHDaqjpMDYEP6MPVlioAkHQ570IfDozoO3ocjFphM67JiP4KQiXTyFsbkBUK0OGDGWCNIzkUvAl5YkMRmImO3wXgIV5VAKti3k9OZOgJxBcS5DsOYYYnxkyZFiDNJ0QOpjF5HYBxbxTioX5VoDKrdnjGTJk+J6gJYROCL1QX7k9SkZWwy+jTuA8NJfF0GZ8SPyhlm50hgwZJDX+D3UdGhp6nIZRAAAAAElFTkSuQmCC" alt="Sekolah Programming Indonesia" width="123" height="34">
+  <div class="brand"><small>Latihan peserta · Python / Pertemuan 01 dari 08</small><strong><span class="t-long">Computational Thinking &amp; Dasar Python</span><span class="t-short">Pertemuan 01</span></strong></div>
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="top-r">Menu</button>
+  <div class="top-r" id="top-r">
+    <div class="mode-sw" id="mode-sw" hidden><span class="lbl" id="mode-sw-l">Tampilan</span><div class="grp" role="group" aria-labelledby="mode-sw-l"><button type="button" data-mode="kuis" aria-pressed="false">Kuis</button><button type="button" data-mode="daftar" aria-pressed="false">Daftar</button></div></div>
+    <div class="who" id="who" hidden><strong id="who-name"></strong><button type="button" class="who-x" id="who-x"><span class="who-q">Bukan kamu? </span>Ganti nama</button></div>
+    <div class="sync" id="sync" data-s="local" role="status"></div>
+    <div class="pystatus" id="pystatus" data-s="idle" aria-live="polite">Python: dimuat saat Run</div>
+  </div>
+</header>
+
+<section class="gate" id="gate" hidden aria-labelledby="gate-h">
+  <div class="gate-cover">
+    <img class="cover-logo" data-logo="white" alt="Sekolah Programming Indonesia" width="190" height="53">
+    <p class="cover-kicker">Latihan peserta</p>
+    <p class="gate-title">Computational Thinking <span class="nb">&amp; Dasar Python</span></p>
+    <p class="cover-meta">Python / Pertemuan 01 dari 08</p>
+  </div>
+  <form class="gate-form" id="id-form" novalidate>
+    <h1 id="gate-h" tabindex="-1">Sebelum mulai, tulis namamu</h1>
+    <p class="gate-lede">Nama dipakai mentor untuk mengenali jawabanmu. Di halaman ini tidak ada skor dan tidak ada batas waktu, jadi santai saja: setiap soal langsung memberi umpan balik.</p>
+    <div class="field">
+      <label for="f-nama">Nama lengkap</label>
+      <input id="f-nama" name="nama" autocomplete="name" maxlength="60" required aria-describedby="f-nama-msg">
+      <p class="field-msg" id="f-nama-msg">3–60 karakter, seperti di daftar hadir.</p>
+    </div>
+    <div class="field">
+      <label for="f-kode">Kode kelas <span class="opt-l">(opsional)</span></label>
+      <input id="f-kode" name="kode" maxlength="20" placeholder="mis. SPI-HNY-A" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="f-kode-msg">
+      <p class="field-msg" id="f-kode-msg">Diberikan mentor di awal kelas. Kosongkan jika tidak ada.</p>
+    </div>
+    <button type="submit" class="btn primary">Mulai latihan</button>
+    <p class="note gate-store" id="gate-store"></p>
+  </form>
+</section>
+
+<section class="pick" id="pick" hidden aria-labelledby="pick-h">
+  <h1 id="pick-h" tabindex="-1">Halo, <span id="pick-name"></span>. Mau latihan dengan cara apa?</h1>
+  <p class="pick-lede">Pilih yang paling nyaman buatmu. Jawabanmu sama saja di kedua tampilan, dan pilihannya bisa diganti kapan pun lewat tombol Kuis / Daftar di bar atas.</p>
+  <div class="pick-opts">
+    <button type="button" class="pick-o rec" data-mode="kuis">
+      <span class="pick-art" aria-hidden="true"><span class="pa-side"></span><span class="pa-card"><i></i><i></i><i></i><span class="pa-dots"><b class="on"></b><b class="on"></b><b></b><b></b><b></b></span></span><span class="pa-side"></span></span>
+      <span class="pick-t">Kuis <span class="pick-rec">Disarankan untuk kelas ini</span></span>
+      <span class="pick-d">Satu soal per layar, kartunya besar di tengah. Pindah soal dengan Lanjut / Kembali, tombol panah, atau geser di layar sentuh. Soal boleh dilewati dulu.</span>
+    </button>
+    <button type="button" class="pick-o" data-mode="daftar">
+      <span class="pick-art" aria-hidden="true"><span class="pa-list"><span class="pa-row"><i></i><i></i></span><span class="pa-row"><i></i><i></i></span><span class="pa-row"><i></i><i></i></span></span></span>
+      <span class="pick-t">Daftar</span>
+      <span class="pick-d">Semua soal dalam satu halaman yang tinggal digulir. Cocok kalau kamu suka melihat semuanya sekaligus.</span>
+    </button>
+  </div>
+  <p class="note pick-note" id="pick-mem" hidden></p>
+</section>
+
+<div class="shell">
+<nav class="toc" aria-label="Daftar bagian">
+  <h2>Bagian</h2>
+  <ol id="toc-list"></ol>
+  <button type="button" class="btn quiet reset" data-action="reset">Reset progres</button>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<nav class="qmap" aria-label="Peta bagian"><ol id="qmap"></ol></nav>
+
+<section class="step cover" id="mulai">
+  <img class="cover-logo" data-logo="white" alt="Sekolah Programming Indonesia" width="190" height="53">
+  <p class="cover-kicker">Latihan peserta</p>
+  <h1 tabindex="-1">Computational Thinking <span class="nb">&amp; Dasar Python</span></h1>
+  <p class="cover-meta">Python / Pertemuan 01 dari 08</p>
+  <p class="cover-hi" id="cover-hi"></p>
+  <p class="cover-note">Soal mengikuti urutan slide S2 sampai S19. <span id="cover-store">Jawabanmu tersimpan di browser ini.</span> Soal kode berjalan langsung di halaman (Python 3.12 lewat Pyodide); Run pertama mengunduh Python sekitar 10 MB, jadi perlu internet.</p>
+</section>
+
+<!-- ================= 1. Kasus ================= -->
+<section class="step part-start" id="part-1" data-sec="1">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 1</span><span class="where">Kasus grade tracker · S2–S4</span></p>
+  <h2 tabindex="-1">Kasus grade tracker</h2>
+  <p>Seorang guru menerima nama dan skor tiga siswa dan ingin menampilkan nama, skor, dan status kelulusan setiap siswa.</p>
+  <table class="data">
+    <thead><tr><th>Nama</th><th>Skor</th><th>Status</th></tr></thead>
+    <tbody><tr><td>Andi</td><td class="num">85</td><td>?</td></tr><tr><td>Budi</td><td class="num">70</td><td>?</td></tr><tr><td>Citra</td><td class="num">75</td><td>?</td></tr></tbody>
+  </table>
+  </div>
+  <div class="pane">
+  <div class="task"><p class="task-h">S2 · Data yang diperlukan</p><div data-w="p1-info"></div></div>
+  <div class="task"><p class="task-h">S3 · Tujuan pertemuan</p><div data-w="p1-goal"></div></div>
+  <div class="task"><p class="task-h">S4 · Prediksi sebelum dijelaskan</p><p class="task-sub">Batas kelulusannya 75.</p><div data-w="p1-predict"></div></div>
+  </div>
+</section>
+
+<!-- ================= 2. CT ================= -->
+<section class="step part-start" id="part-2" data-sec="2">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 2</span><span class="where">Computational thinking · S5–S9</span></p>
+  <h2 tabindex="-1">Computational thinking</h2>
+  <p>Empat praktik: dekomposisi, pengenalan pola, abstraksi, dan algoritma.</p>
+  </div>
+  <div class="pane">
+  <div class="task"><p class="task-h">S5 · Cocokkan praktiknya</p><p class="task-sub">Setiap kalimat menggambarkan satu praktik pada grade tracker.</p><div data-w="p2-pillars"></div></div>
+  <div class="task"><p class="task-h">S6 · Dekomposisi</p><div data-w="p2-decomp"></div></div>
+  </div>
+</section>
+
+<section class="step" data-sec="2">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 2</span><span class="where">Pengenalan pola · S7</span></p>
+  <h2 tabindex="-1">Temukan yang berulang</h2>
+  <table class="data">
+    <thead><tr><th>Nama</th><th>Skor</th><th>Operasi berulang</th></tr></thead>
+    <tbody>
+      <tr><td>Andi</td><td class="num">85</td><td class="rep">?</td></tr>
+      <tr><td>Budi</td><td class="num">70</td><td class="rep">?</td></tr>
+      <tr><td>Citra</td><td class="num">75</td><td class="rep">?</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="pane">
+  <div class="task"><p class="task-h">S7 · Isi kolom “operasi berulang”</p><div data-w="p2-pattern"></div></div>
+  </div>
+</section>
+
+<section class="step" data-sec="2">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 2</span><span class="where">Abstraksi · S8</span></p>
+  <h2 tabindex="-1">Pilah data: simpan atau abaikan</h2>
+  </div>
+  <div class="pane">
+  <div class="task"><p class="task-h">S8 · Pilah data</p><p class="task-sub">Tujuan: menentukan status lulus/ulang setiap siswa.</p><div data-w="p2-abstraksi"></div></div>
+  </div>
+</section>
+
+<section class="step" data-sec="2">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 2</span><span class="where">Algoritma · S9</span></p>
+  <h2 tabindex="-1">Susun dan uji algoritmanya</h2>
+  </div>
+  <div class="pane">
+  <div class="task"><p class="task-h">S9 · Susun ulang langkah</p><p class="task-sub">Langkah untuk skor yang sudah valid teracak. Pakai Naik/Turun atau seret baris.</p><div data-w="p2-order"></div></div>
+  <div class="task"><p class="task-h">S9 · Uji dengan 74, 75, 76</p><p class="task-sub">Aturan: skor minimal 75 tampilkan “Pass”, selain itu “Retry”.</p><div data-w="p2-test"></div></div>
+  </div>
+</section>
+
+<!-- ================= 3. Flowchart ================= -->
+<section class="step part-start" id="part-3" data-sec="3">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 3</span><span class="where">Flowchart · S10–S11</span></p>
+  <h2 tabindex="-1">Flowchart</h2>
+  </div>
+  <div class="pane">
+  <div class="task"><p class="task-h">S10 · Kuis simbol</p><div data-w="p3-symbols"></div></div>
+  </div>
+</section>
+
+<section class="step" data-sec="3">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 3</span><span class="where">Flowchart lulus atau ulang · S11</span></p>
+  <h2 tabindex="-1">Telusuri flowchart lulus/ulang</h2>
+  </div>
+  <div class="pane">
+  <div class="task"><p class="task-h">S11 · Prediksi dulu</p><div data-w="p3-trace"></div></div>
+  <div class="task">
+    <p class="task-h">Buktikan dengan menelusuri</p>
+    <p class="task-sub">Masukkan skor 0–100, lalu lihat jalur yang menyala.</p>
+    <svg class="fc-svg" id="fc" viewBox="0 0 640 560" role="img" aria-labelledby="fc-title">
+      <title id="fc-title">Flowchart: Mulai, input skor valid, keputusan skor ≥ 75; Ya ke Tampilkan Pass, Tidak ke Tampilkan Retry; keduanya ke Selesai.</title>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7A8CA5"/></marker>
+        <marker id="ar-lit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1C559C"/></marker>
+      </defs>
+      <path class="edge" id="e-start" d="M320 76 V118" marker-end="url(#ar)"/>
+      <path class="edge" id="e-input" d="M320 176 V206" marker-end="url(#ar)"/>
+      <path class="edge" id="e-yes" d="M210 270 H150 V370" marker-end="url(#ar)"/>
+      <path class="edge" id="e-no" d="M430 270 H490 V370" marker-end="url(#ar)"/>
+      <path class="edge" id="e-pass" d="M150 428 V508 H243" marker-end="url(#ar)"/>
+      <path class="edge" id="e-retry" d="M490 428 V508 H397" marker-end="url(#ar)"/>
+      <rect class="node" id="n-start" x="245" y="20" width="150" height="56" rx="28"/><text x="320" y="48">Mulai</text>
+      <polygon class="node" id="n-input" points="222,120 438,120 418,176 202,176"/><text x="320" y="148">Input skor valid</text>
+      <polygon class="node" id="n-dec" points="320,208 430,270 320,332 210,270"/><text x="320" y="270">Skor ≥ 75?</text>
+      <polygon class="node" id="n-pass" points="62,372 258,372 238,428 42,428"/><text x="150" y="400">Tampilkan Pass</text>
+      <polygon class="node" id="n-retry" points="402,372 598,372 578,428 382,428"/><text x="490" y="400">Tampilkan Retry</text>
+      <rect class="node" id="n-end" x="245" y="480" width="150" height="56" rx="28"/><text x="320" y="508">Selesai</text>
+      <text class="lbl" id="l-yes" x="178" y="254">Ya</text>
+      <text class="lbl" id="l-no" x="462" y="254">Tidak</text>
+    </svg>
+    <div class="fc-ctl">
+      <label for="fc-score">Skor<input id="fc-score" type="number" inputmode="numeric" min="0" max="100" value="74"></label>
+      <button type="button" class="btn primary" id="fc-run">Telusuri</button>
+      <button type="button" class="btn quiet small" data-fc="74">74</button>
+      <button type="button" class="btn quiet small" data-fc="75">75</button>
+      <button type="button" class="btn quiet small" data-fc="76">76</button>
+    </div>
+    <p class="fc-status" id="fc-status" aria-live="polite"></p>
+  </div>
+  </div>
+</section>
+
+<!-- ================= 4. Setup ================= -->
+<section class="step part-start" id="part-4" data-sec="4">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 4</span><span class="where">Setup · S12</span></p>
+  <h2 tabindex="-1">Lingkungan coding</h2>
+  </div>
+  <div class="pane">
+  <div class="task"><p class="task-h">S12 · Membuka Google Colab</p><div data-w="s12-cmd"></div></div>
+  <div class="task"><p class="task-h">S12 · Menjalankan cell</p><div data-w="s12-repl"></div></div>
+  </div>
+</section>
+
+<!-- ================= 5. Live code ================= -->
+<section class="step part-start" id="part-5" data-sec="5">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 5</span><span class="where">Live code · S13</span></p>
+  <h2 tabindex="-1">Program pertamamu</h2>
+  </div>
+  <div class="pane">
+  <div class="task"><div data-w="c-s13"></div></div>
+  </div>
+</section>
+
+<section class="step" data-sec="5">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 5</span><span class="where">Variabel · S14</span></p>
+  <h2 tabindex="-1">Variabel dan assignment</h2>
+  </div>
+  <div class="pane">
+  <div class="task"><p class="task-h">S14 · Nama variabel</p><div data-w="s14-names"></div></div>
+  <div class="task"><div data-w="c-s14"></div></div>
+  </div>
+</section>
+
+<section class="step" data-sec="5">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 5</span><span class="where">Tipe dasar · S15</span></p>
+  <h2 tabindex="-1">Tipe dasar</h2>
+  </div>
+  <div class="pane">
+  <div class="task"><div data-w="c-s15"></div></div>
+  </div>
+</section>
+
+<section class="step" data-sec="5">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 5</span><span class="where">Tipe koleksi · S16</span></p>
+  <h2 tabindex="-1">Sekilas tipe koleksi</h2>
+  <p>List: Urutan · Tuple: List yang isinya tidak bisa diubah · Set: List yang isinya unik · Dict (Dictionary): List dalam bentuk kunci dan nilai.</p>
+  </div>
+  <div class="pane">
+  <div class="task"><div data-w="c-s16"></div></div>
+  </div>
+</section>
+
+<section class="step" data-sec="5">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 5</span><span class="where">Komentar dan string · S17</span></p>
+  <h2 tabindex="-1">Komentar dan teks multi-baris</h2>
+  </div>
+  <div class="pane">
+  <div class="task"><div data-w="c-s17"></div></div>
+  </div>
+</section>
+
+<!-- ================= 6. Lab ================= -->
+<section class="step part-start" id="part-6" data-sec="6">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 6</span><span class="where">Lab terpandu · S18</span></p>
+  <h2 tabindex="-1">Lab: profil siswa</h2>
+  <p>Buat notebook <code>student_profile.ipynb</code> dengan <code>name</code>, <code>score</code>, <code>age</code>, <code>height</code>, dan <code>is_active</code>. Cetak setiap nilai dengan label, periksa empat tipe dengan <code>type()</code>, dan tambahkan dua komentar <code>#</code>. Mulai dari <code>name</code> dan <code>score</code>, lalu tambahkan satu per satu.</p>
+  </div>
+  <div class="pane">
+  <div class="task"><div data-w="lab"></div></div>
+  </div>
+</section>
+
+<section class="step" id="part-e" data-sec="E">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Tantangan ekstra</span><span class="where">Untuk yang sudah selesai · S13–S17</span></p>
+  <h2 tabindex="-1">Tiga tantangan bertingkat</h2>
+  <p>Tombol <b>Periksa</b> menjalankan kodemu dan membandingkan output-nya.</p>
+  </div>
+  <div class="pane">
+  <div class="task"><div data-w="x1"></div></div>
+  <div class="task"><div data-w="x2"></div></div>
+  <div class="task"><div data-w="x3"></div></div>
+  </div>
+</section>
+
+<!-- ================= 7. Exit ticket ================= -->
+<section class="step part-start" id="part-7" data-sec="7">
+  <div class="ctx">
+  <p class="ref"><span class="kind">Bagian 7</span><span class="where">Exit ticket · S19</span></p>
+  <h2 tabindex="-1">Exit ticket</h2>
+  </div>
+  <div class="pane">
+  <div class="task"><div data-w="t1"></div></div>
+  <div class="task"><div data-w="t2"></div></div>
+  <div class="task"><div data-w="t3"></div></div>
+  <div class="task"><div data-w="t4"></div></div>
+  <div class="task"><div data-w="t5"></div></div>
+  <div class="task"><div data-w="c-exit"></div></div>
+  </div>
+</section>
+
+<!-- ================= Penutup (tanpa angka skor) ================= -->
+<section class="step part-start solo" id="penutup">
+  <p class="ref"><span class="kind">Penutup</span><span class="where">Setelah semua bagian</span></p>
+  <h2 tabindex="-1">Penutup</h2>
+  <div class="closing" id="closing" aria-live="polite"></div>
+  <div class="actions"><button type="button" class="btn quiet" data-action="reset">Reset progres</button><span class="note" id="reset-note">Menghapus semua jawaban dan kode yang tersimpan di browser ini.</span></div>
+</section>
+
+<nav class="qnav" aria-label="Pindah soal">
+  <button type="button" class="btn quiet" id="q-prev">Kembali</button>
+  <p class="qpos" id="qpos" aria-live="polite"></p>
+  <button type="button" class="btn primary" id="q-next">Lanjut</button>
+</nav>
+
+</main>
+</div>
+
+<footer class="site-foot">
+  <img data-logo="white" alt="Sekolah Programming Indonesia" width="108" height="30">
+  <span class="bt">Holiday New Year Bootcamp</span>
+  <span class="meta">Python / Pertemuan 01 dari 08</span>
+</footer>
+
+<script type="text/x-python" id="py-helper">
+import sys, io, json, ast, tokenize, traceback
+
+def _exec(src):
+    out = io.StringIO()
+    old = (sys.stdout, sys.stderr)
+    g = {"__name__": "__main__"}
+    err = None
+    sys.stdout = out
+    sys.stderr = out
+    try:
+        code = compile(src, "<kode>", "exec")
+        exec(code, g)
+    except SyntaxError as e:
+        err = {"type": type(e).__name__, "msg": str(e.msg), "line": e.lineno}
+    except BaseException as e:
+        line = None
+        for fr in traceback.extract_tb(e.__traceback__):
+            if fr.filename == "<kode>":
+                line = fr.lineno
+        err = {"type": type(e).__name__, "msg": str(e), "line": line}
+    finally:
+        sys.stdout, sys.stderr = old
+    return out.getvalue(), err, g
+
+def run_code(src):
+    o, e, _ = _exec(src)
+    return json.dumps({"out": o, "err": e})
+
+TYPE_NAMES = {int: "int", float: "float", str: "str", bool: "bool"}
+FOUR = ["int", "float", "str", "bool"]
+REQ = ["name", "score", "age", "height", "is_active"]
+EXAMPLE = {"name": 'name = "Andi"', "score": "score = 85", "age": "age = 17",
+           "height": "height = 158.5", "is_active": "is_active = True"}
+
+def count_comments(src):
+    n = 0
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+            if tok.type == tokenize.COMMENT and tok.string.lstrip("#").strip():
+                n += 1
+    except Exception:
+        pass
+    return n
+
+def top_assigned(tree):
+    names = set()
+    for node in tree.body:
+        targets = []
+        if isinstance(node, ast.Assign):
+            targets = node.targets
+        elif isinstance(node, (ast.AnnAssign, ast.AugAssign)):
+            targets = [node.target]
+        for t in targets:
+            for n in ast.walk(t):
+                if isinstance(n, ast.Name):
+                    names.add(n.id)
+    return names
+
+def calls_to(tree, fname):
+    return [n for n in ast.walk(tree)
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == fname]
+
+def has_label(call):
+    for a in call.args:
+        for n in ast.walk(a):
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and any(ch.isalpha() for ch in n.value):
+                return True
+    return False
+
+def names_in(call):
+    return {n.id for a in call.args for n in ast.walk(a) if isinstance(n, ast.Name)}
+
+def value_names_in(call):
+    # nama variabel yang NILAINYA dicetak; isi type(...) tidak dihitung
+    found = set()
+    def visit(n):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "type":
+            return
+        if isinstance(n, ast.Name):
+            found.add(n.id)
+        for ch in ast.iter_child_nodes(n):
+            visit(ch)
+    for a in call.args:
+        visit(a)
+    return found
+
+def join(xs):
+    return ", ".join(xs)
+
+def grade_profile(src):
+    out, err, g = _exec(src)
+    crit = []
+    def add(key, ok, msg, pending=False):
+        crit.append({"key": key, "ok": bool(ok), "msg": msg, "pending": pending})
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        tree = None
+    ran = err is None
+
+    # 1. program berjalan
+    if ran:
+        add("run", True, "Program berjalan sampai akhir tanpa error.")
+    else:
+        where = ("baris %s" % err["line"]) if err.get("line") else "program"
+        add("run", False, "Program berhenti di %s karena %s: %s. Perbaiki error ini dulu." % (where, err["type"], err["msg"]))
+
+    # 2. lima variabel
+    if tree is None:
+        add("vars", False, "Belum bisa dicek karena ada SyntaxError.", True)
+    else:
+        assigned = top_assigned(tree)
+        missing = [v for v in REQ if v not in assigned]
+        if not missing:
+            add("vars", True, "Kelima variabel ada: name, score, age, height, is_active.")
+        else:
+            msg = "Belum ada variabel: %s. " % join(missing)
+            lower = {a.lower(): a for a in assigned}
+            wrong = ["%s menjadi %s" % (lower[m], m) for m in missing if m in lower]
+            if wrong:
+                msg += "Nama variabel bersifat case-sensitive; ganti %s. " % join(wrong)
+            msg += "Tambahkan satu per satu, mis. %s" % EXAMPLE[missing[0]]
+            add("vars", False, msg)
+
+    # 3. empat tipe dasar
+    if tree is None or not ran:
+        add("types", False, "Belum bisa dicek: program harus berjalan tanpa error dulu.", True)
+    else:
+        present = [v for v in REQ if v in g]
+        found, issues = set(), []
+        for v in present:
+            val = g[v]
+            t = type(val)
+            if t in TYPE_NAMES:
+                found.add(TYPE_NAMES[t])
+            else:
+                issues.append("%s bertipe %s, bukan termasuk empat tipe dasar." % (v, t.__name__))
+            if v == "is_active" and t is str:
+                issues.append("is_active berisi teks %r (str) karena ada tanda kutip. Boolean ditulis tanpa kutip dengan huruf kapital: True atau False." % val)
+            elif v == "is_active" and t is not bool and t in TYPE_NAMES:
+                issues.append("is_active sebaiknya bool (True atau False), sekarang %s." % TYPE_NAMES[t])
+            if v in ("score", "age") and t is str:
+                issues.append("%s berisi %r (str). Hapus tanda kutip agar menjadi angka." % (v, val))
+            if v == "height" and t is int:
+                issues.append("height bertipe int. Tulis dengan bagian pecahan, mis. 158.5, agar bertipe float.")
+            if v == "height" and t is str:
+                issues.append("height berisi %r (str). Hapus tanda kutip agar menjadi float." % val)
+            if v == "name" and t is not str:
+                issues.append("name sebaiknya teks (str) dengan tanda kutip, mis. \"Andi\".")
+        miss_t = [n for n in FOUR if n not in found]
+        ok = (not miss_t) and len(present) == 5 and not issues
+        if ok:
+            add("types", True, "Empat tipe dasar lengkap: " + join("%s → %s" % (v, TYPE_NAMES[type(g[v])]) for v in REQ) + ".")
+        else:
+            msg = ""
+            if len(present) < 5:
+                msg += "Lengkapi kelima variabel dulu. "
+            if miss_t:
+                msg += "Tipe dasar yang belum muncul: %s. " % join(miss_t)
+            msg += " ".join(issues)
+            add("types", False, msg.strip())
+
+    # 4. type() dipakai di dalam print
+    if tree is None:
+        add("typecheck", False, "Belum bisa dicek karena ada SyntaxError.", True)
+    else:
+        checked = set()
+        for pc in calls_to(tree, "print"):
+            for a in pc.args:
+                for tc in ast.walk(a):
+                    if isinstance(tc, ast.Call) and isinstance(tc.func, ast.Name) and tc.func.id == "type":
+                        for arg in tc.args:
+                            if isinstance(arg, ast.Name):
+                                checked.add(arg.id)
+        bare = [c for c in calls_to(tree, "type")]
+        if not checked:
+            msg = "Periksa tipe dengan type() di dalam print, mis. print(type(height))."
+            if bare:
+                msg = "type() sudah dipakai, tapi hasilnya tidak dicetak. Bungkus dengan print, mis. print(type(height))."
+            add("typecheck", False, msg)
+        elif not ran:
+            add("typecheck", False, "type() sudah dipakai; hasilnya dicek setelah program berjalan tanpa error.", True)
+        else:
+            covered = {TYPE_NAMES.get(type(g[v])) for v in checked if v in g} - {None}
+            miss = [n for n in FOUR if n not in covered]
+            if not miss:
+                add("typecheck", True, "Keempat tipe diperiksa dengan type(): " + join(sorted(checked)) + ".")
+            else:
+                add("typecheck", False, "type() sudah dipakai untuk %s, tapi tipe %s belum diperiksa. Tambahkan mis. print(type(is_active))." % (join(sorted(checked)), join(miss)))
+
+    # 5. label
+    if tree is None:
+        add("labels", False, "Belum bisa dicek karena ada SyntaxError.", True)
+    else:
+        pcs = calls_to(tree, "print")
+        if not pcs:
+            add("labels", False, "Belum ada print(). Cetak setiap nilai dengan label, mis. print(\"Score:\", score).")
+        else:
+            labeled, unlabeled = set(), set()
+            for c in pcs:
+                ns = value_names_in(c) & set(REQ)
+                if has_label(c):
+                    labeled |= ns
+                else:
+                    unlabeled |= ns
+            miss = [v for v in REQ if v not in labeled]
+            if miss:
+                msg = "Belum dicetak dengan label: %s. Contoh: print(\"%s:\", %s)." % (join(miss), miss[0].replace("_", " ").capitalize(), miss[0])
+                bare_vars = [v for v in miss if v in unlabeled]
+                if bare_vars:
+                    msg += " print(%s) tanpa teks label kurang bermakna bagi pembaca." % bare_vars[0]
+                add("labels", False, msg)
+            elif not ran:
+                add("labels", False, "Label sudah ada; buktikan dengan menjalankan program tanpa error.", True)
+            elif not out.strip():
+                add("labels", False, "Program tidak menampilkan apa pun.")
+            else:
+                add("labels", True, "Setiap variabel dicetak bersama teks label.")
+
+    # 6. komentar
+    nc = count_comments(src)
+    if nc >= 2:
+        add("comments", True, "Ada %d komentar #." % nc)
+    else:
+        msg = "Baru %d komentar. Tambahkan minimal 2 komentar yang diawali #, mis. # Simpan skor siswa." % nc
+        if tree is not None and any(isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant) and isinstance(n.value.value, str) for n in tree.body):
+            msg += " Teks dalam tanda kutip (termasuk kutip tiga) adalah string, bukan komentar."
+        add("comments", False, msg)
+
+    return json.dumps({"crit": crit, "out": out, "err": err})
+
+def grade_exact(src, expected, spec_json):
+    spec = json.loads(spec_json)
+    out, err, g = _exec(src)
+    msgs = []
+    if err:
+        return json.dumps({"ok": False, "msgs": [], "out": out, "err": err})
+    got = [l.rstrip() for l in out.rstrip("\n").split("\n")] if out.strip() else []
+    exp = expected.split("\n")
+    if got != exp:
+        for i in range(max(len(got), len(exp))):
+            a = exp[i] if i < len(exp) else None
+            b = got[i] if i < len(got) else None
+            if a != b:
+                msgs.append("Baris output %d: diharapkan %s, didapat %s." % (
+                    i + 1, ("“%s”" % a) if a is not None else "(tidak ada baris)", ("“%s”" % b) if b is not None else "(tidak ada baris)"))
+                break
+    for v, tn in spec.get("types", {}).items():
+        if v not in g:
+            msgs.append("Variabel %s belum ada." % v)
+        elif type(g[v]).__name__ != tn:
+            msgs.append("%s seharusnya bertipe %s, sekarang %s (%r)." % (v, tn, type(g[v]).__name__, g[v]))
+    if spec.get("print_uses_vars"):
+        tree = ast.parse(src)
+        own = set(spec.get("types", {}).keys())
+        for c in calls_to(tree, "print"):
+            if not (names_in(c) & own):
+                msgs.append("print di baris %d tidak memakai variabel. Cetak nilai lewat variabel, mis. print(\"Student:\", name)." % c.lineno)
+                break
+    return json.dumps({"ok": not msgs, "msgs": msgs, "out": out, "err": None})
+</script>
+
+<script>
+(() => {
+'use strict';
+/* Penyimpanan aman. Di iframe sandbox tanpa allow-same-origin (mis. Orca artifacts) localStorage melempar SecurityError.
+   aman.* mencoba localStorage dulu; kalau tidak bisa, jatuh ke objek di memori (hilang saat halaman dimuat ulang) tanpa error. */
+const aman = (() => {
+  const mem = {}; let ls = null;
+  try { ls = window.localStorage; const k = '__spi_probe'; ls.setItem(k, '1'); ls.removeItem(k); } catch (e) { ls = null; }
+  return {
+    memori: !ls,
+    get(k){ if (ls) { try { return ls.getItem(k); } catch (e) {} } return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+    set(k, v){ if (ls) { try { ls.setItem(k, v); return; } catch (e) {} } mem[k] = String(v); },
+    remove(k){ if (ls) { try { ls.removeItem(k); } catch (e) {} } delete mem[k]; },
+  };
+})();
+const KEY = 'spi-p01-progress-v1';
+const PY_INDEX = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+const SECTIONS = [
+  {id:'1', name:'Kasus grade tracker', short:'Kasus', ref:'S2–S4', anchor:'part-1'},
+  {id:'2', name:'Computational thinking', short:'CT', ref:'S5–S9', anchor:'part-2'},
+  {id:'3', name:'Flowchart', short:'Flowchart', ref:'S10–S11', anchor:'part-3'},
+  {id:'4', name:'Setup', short:'Setup', ref:'S12', anchor:'part-4'},
+  {id:'5', name:'Live code', short:'Live code', ref:'S13–S17', anchor:'part-5'},
+  {id:'6', name:'Lab profil siswa', short:'Lab', ref:'S18', anchor:'part-6'},
+  {id:'E', name:'Tantangan ekstra', short:'Ekstra', ref:'S13–S17', anchor:'part-e'},
+  {id:'7', name:'Exit ticket', short:'Exit ticket', ref:'S19', anchor:'part-7'},
+];
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------------- gerak (GSAP) ----------------
+   GSAP 3.15.1 dimuat dari CDN yang di-pin (versi + SRI) dengan atribut defer di <head>. Kalau gagal dimuat (offline, diblokir),
+   window.gsap tidak ada: semua fungsi di bagian ini tidak melakukan apa-apa dan halaman tetap berfungsi penuh tanpa animasi.
+   Aturan gerak (dial MOTION sedang): hanya sebagai jawaban atas aksi peserta, tidak ada loop (kecuali titik "sedang berjalan"
+   selama kode berjalan), semua efek pointer-events:none, selesai < 1,2 detik, bisa dilewati dengan klik/ketuk/tombol apa pun,
+   dan mati total lewat gsap.matchMedia saat prefers-reduced-motion. */
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const calm = () => RM.matches;
+const OKMARK = '<svg class="okmark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#1C559C"/><path d="M6.4 11.4 9.5 14.5 15.6 7.9" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MINICK = '<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4 4.8 9 10 3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
+const BUSY = '<span class="busy-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+const FX_COLORS = ['#08264D', '#1C559C', '#4F86CF', '#9DBBE3', '#D6E0EC'];
+
+let gReady = false, motionOn = false, softEase = 'power2.out';
+const live = new Set();  // animasi yang sedang jalan; bisa dilewati
+function ready(){
+  if (gReady) return true;
+  if (!window.gsap) return false;
+  gsap.registerPlugin(...[window.DrawSVGPlugin, window.SplitText, window.CustomEase].filter(Boolean));
+  if (window.CustomEase) softEase = CustomEase.create('spiSoft', 'M0,0 C.25,0 .35,1 1,1');
+  // reduced-motion: semua animasi mati lewat matchMedia; saat berubah di tengah jalan, yang berjalan langsung diselesaikan
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => { motionOn = true; return () => { motionOn = false; skipAll(); }; });
+  gReady = true; return true;
+}
+const on = () => ready() && motionOn;
+const has = k => !!window[k];
+function track(a){
+  live.add(a);
+  const done = () => live.delete(a), orig = a.vars && a.vars.onComplete;
+  a.eventCallback('onComplete', orig ? (() => { done(); orig(); }) : done);
+  a.eventCallback('onInterrupt', done);
+  return a;
+}
+function skipAll(){ let guard = 0; while (live.size && guard++ < 50) [...live].forEach(a => { live.delete(a); a.progress(1, false); }); }
+// klik, ketuk, atau tombol apa pun melewati animasi yang sedang jalan; input tetap diproses seperti biasa
+addEventListener('pointerdown', skipAll, {capture: true, passive: true});
+addEventListener('keydown', e => { if (!['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) skipAll(); }, {capture: true, passive: true});
+
+// kotak setiap baris teks yang terlihat di area kerja: konfeti tidak boleh menimpa teks soal/pilihan/umpan balik
+function textRects(scope){
+  const rs = [], vw = innerWidth, vh = innerHeight, rg = document.createRange();
+  [scope, $('.top'), $('.qmap'), $('.qnav')].filter(Boolean).forEach(root => {
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw.nextNode());) {
+      const pe = n.parentElement;
+      if (!n.nodeValue.trim() || !pe || pe.closest('script,style,.fx') || !pe.getClientRects().length) continue;
+      rg.selectNodeContents(n);
+      for (const r of rg.getClientRects()) if (r.width > 0 && r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw) rs.push(r);
+    }
+  });
+  return rs;
+}
+// konfeti kecil bergravitasi dari satu titik. Potongan yang melintasi teks disembunyikan selama melintas.
+function confetti(origin, n = 22, o = {}){
+  if (!on() || !origin) return;
+  const r = origin.getBoundingClientRect();
+  if (!r.width && !r.height) return;
+  const x0 = o.x != null ? o.x : r.left + r.width / 2, y0 = o.y != null ? o.y : r.top + r.height / 2;
+  const rects = textRects(origin.closest('.step') || document.body);
+  const layer = document.createElement('div'); layer.className = 'fx'; layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+  const ps = [];
+  const hide = () => ps.forEach(p => {
+    const b = p.getBoundingClientRect();
+    p.style.visibility = rects.some(t => b.right > t.left - 3 && b.left < t.right + 3 && b.bottom > t.top - 2 && b.top < t.bottom + 2) ? 'hidden' : 'visible';
+  });
+  const tl = track(gsap.timeline({onComplete: () => layer.remove(), onUpdate: hide}));
+  for (let k = 0; k < n; k++) {
+    const p = document.createElement('i');
+    p.style.background = FX_COLORS[k % FX_COLORS.length]; p.style.left = x0 + 'px'; p.style.top = y0 + 'px';
+    if (k % 3 === 0) { p.style.width = '6px'; p.style.height = '6px'; p.style.borderRadius = '50%'; }
+    layer.appendChild(p); ps.push(p);
+    const ang = (o.angle != null ? o.angle : -90) + (Math.random() - .5) * (o.spread || 150);
+    const v = (o.power || 1) * (110 + Math.random() * 150);
+    const dx = Math.cos(ang * Math.PI / 180) * v, up = Math.max(36, -Math.sin(ang * Math.PI / 180) * v);
+    tl.set(p, {xPercent: -50, yPercent: -50, scale: .6, rotation: Math.random() * 360}, 0);
+    tl.to(p, {x: dx, duration: .82, ease: 'power1.out', rotation: '+=' + ((Math.random() - .5) * 720)}, 0);
+    tl.to(p, {y: -up, duration: .3, ease: 'power2.out', scale: 1}, 0);
+    tl.to(p, {y: 64, duration: .52, ease: 'power2.in'}, .3);
+    tl.to(p, {opacity: 0, duration: .25}, .57);
+  }
+  hide();
+}
+// centang tergambar: lingkaran melenting, garis ditarik (DrawSVG)
+function drawCheck(tl, svg, at = 0){
+  if (!svg) return;
+  const c = svg.querySelector('circle'), p = svg.querySelector('path');
+  c && tl.fromTo(c, {scale: 0, transformOrigin: '50% 50%'}, {scale: 1, duration: .55, ease: 'back.out(2.4)', clearProps: 'transform'}, at);
+  if (p && has('DrawSVGPlugin')) tl.fromTo(p, {drawSVG: '0%'}, {drawSVG: '100%', duration: .35, ease: 'power2.out', onComplete: () => { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; }}, at + .2);
+}
+function fadeUp(el, delay = 0){
+  if (!on() || !el) return;
+  track(gsap.fromTo(el, {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .36, delay: delay / 1000, ease: 'power2.out', clearProps: 'opacity,transform'}));
+}
+// huruf demi huruf; susunan DOM dikembalikan seperti semula begitu selesai
+function letters(tl, el, vars, at){
+  if (!el || !has('SplitText') || el.textContent.length > 32) return;
+  const sp = SplitText.create(el, {type: 'chars'});
+  tl.from(sp.chars, vars, at);
+  tl.call(() => sp.revert(), null, '>');
+}
+// umpan balik yang jatuh di bawah layar (atau di balik bar navigasi kuis) digeser masuk pandangan
+function ensureVisible(el){
+  if (!el || !el.getClientRects().length) return;
+  const r = el.getBoundingClientRect(), nav = $('.qnav').offsetHeight || 0, bottom = innerHeight - nav - 12;
+  const topLimit = r.top - ($('.top').offsetHeight + ($('.qmap').offsetHeight || 0) + 16);
+  if (r.bottom > bottom && topLimit > 0) window.scrollBy(0, Math.min(r.bottom - bottom, topLimit));
+}
+// umpan balik "pas": pilihan benar memantul, centang tergambar, "Tepat!" muncul per huruf, konfeti kecil
+function fxGood(fb){
+  if (!fb) return;
+  ensureVisible(fb);
+  if (!on()) return;
+  const host = fb.closest('[data-w]') || fb.parentElement, opt = $('.opt.is-correct.chosen', host);
+  const mark = fb.querySelector('.okmark'), strong = fb.querySelector('strong');
+  const tl = track(gsap.timeline());
+  tl.fromTo(fb, {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .34, ease: 'power2.out', clearProps: 'opacity,transform'}, 0);
+  opt && tl.fromTo(opt, {scale: .965}, {scale: 1, duration: .7, ease: 'elastic.out(1,.45)', clearProps: 'transform'}, 0);
+  drawCheck(tl, mark, 0);
+  letters(tl, strong, {y: -12, opacity: 0, duration: .42, ease: 'back.out(2)', stagger: .035}, .12);
+  tl.call(() => confetti(mark || fb, 22, {power: 1.05}), null, .12);
+}
+// umpan balik "belum pas": kartu menarik napas, kata "Hampir!" muncul pelan, jawaban yang pas memudar masuk. Tanpa goyang atau merah.
+function fxSoft(task, fb){
+  ensureVisible(fb);
+  if (!on()) return;
+  const host = (fb && (fb.closest('[data-w]') || fb.parentElement)) || task;
+  const good = $('.opt.is-correct', host), mine = $('.opt.is-wrong', host), strong = fb && fb.querySelector('strong');
+  const tl = track(gsap.timeline());
+  task && tl.fromTo(task, {scale: 1}, {keyframes: [{scale: .988, duration: .32, ease: softEase}, {scale: 1, duration: .5, ease: softEase}], clearProps: 'transform'}, 0);
+  mine && tl.fromTo(mine, {backgroundColor: '#FFFFFF'}, {backgroundColor: '#FFF5E2', duration: .6, ease: softEase, clearProps: 'backgroundColor'}, 0);
+  good && tl.fromTo(good, {backgroundColor: '#FFFFFF'}, {backgroundColor: '#E6F2EA', duration: .7, delay: .3, ease: softEase, clearProps: 'backgroundColor'}, 0);
+  fb && tl.fromTo(fb, {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .4, ease: softEase, clearProps: 'opacity,transform'}, .25);
+  letters(tl, strong, {y: 5, opacity: 0, duration: .4, ease: softEase, stagger: .03}, .3);
+}
+const taskOf = el => el.closest('.task') || el;
+// output kode muncul per huruf dengan irama sedikit acak; teks lengkap sudah ada di DOM sejak awal dan dipulihkan setelah selesai
+function typeOut(pre){
+  if (!pre || !on()) return;
+  const text = pre.textContent;
+  if (!text || text.split('\n').length > 40 || text.length > 1200) return;
+  // satu <span> per huruf; baris baru tetap teks biasa, jadi teks yang terbaca dan tersalin tidak berubah selama diketik
+  pre.innerHTML = [...text].map(ch => (ch === '\n' ? '\n' : `<span class="tc">${esc(ch)}</span>`)).join('');
+  const cs = $$('.tc', pre), per = Math.min(.04, .7 / cs.length);
+  gsap.set(cs, {opacity: 0});
+  const tl = track(gsap.timeline({onComplete: () => { if (pre.isConnected) pre.textContent = text; }}));
+  let at = 0;
+  cs.forEach(c => { tl.set(c, {opacity: 1}, at); at += per * (.6 + Math.random() * .8); });
+}
+// titik "sedang berjalan": bergelombang selama kode berjalan; berhenti sendiri begitu tombol diganti
+function busyDots(btn){
+  if (!on() || !btn) return;
+  const dots = $$('.busy-dots i', btn);
+  dots.length && gsap.fromTo(dots, {y: 0, opacity: .35}, {y: -3, opacity: 1, duration: .32, ease: 'sine.inOut', stagger: .12, repeat: -1, yoyo: true,
+    onRepeat(){ if (!dots[0].isConnected) this.kill(); }});
+}
+
+/* ---------------- state ---------------- */
+const fresh = () => ({v:1, items:{}});
+function load(){ try { const s = JSON.parse(aman.get(KEY)); if (s && s.v === 1 && s.items) return s; } catch (e) {} return fresh(); }
+let latihan = load();
+const S = () => latihan;
+const item = id => { const s = S(); return s.items[id] || (s.items[id] = {}); };
+let runtime = {};  // output terakhir per soal (tidak disimpan)
+const rt = id => runtime[id] || (runtime[id] = {});
+function persist(){ try { aman.set(KEY, JSON.stringify(latihan)); } catch (e) {} }
+function save(){ persist(); updateProgress(); }
+let saveTimer; function saveSoon(){ clearTimeout(saveTimer); saveTimer = setTimeout(persist, 300); }
+
+/* ---------------- widget registry ---------------- */
+const W = [];
+const byId = {};
+function reg(id, sec, max, scoreFn, renderFn){
+  const el = document.querySelector(`[data-w="${id}"]`);
+  if (!el) throw new Error('Wadah widget tidak ditemukan: ' + id);
+  const w = {id, sec, max, el, score: () => scoreFn(item(id)), render: (focusSel) => {
+    renderFn(el, item(id), w);
+    if (focusSel) { const f = el.querySelector(focusSel); if (f) f.focus(); }
+  }};
+  W.push(w); byId[id] = w; return w;
+}
+const rerender = (id, focusSel) => { byId[id].render(focusSel); updateProgress(); };
+
+/* ---------- MCQ ---------- */
+const plain = h => new DOMParser().parseFromString(String(h), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+function mcq(id, sec, c){
+  const w = reg(id, sec, 1, s => (s.choice === c.correct ? 1 : 0), (el, s) => {
+    const done = s.choice != null;
+    el.innerHTML = `<div class="q">${c.q}</div>
+      <div class="opts" role="group" aria-label="Pilihan jawaban">${c.options.map((o, i) => {
+        let cls = 'opt', tag = '';
+        if (done) {
+          if (i === c.correct) { cls += ' is-correct'; tag = 'Yang pas'; }
+          if (i === s.choice) { cls += ' chosen'; if (i !== c.correct) { cls += ' is-wrong'; tag = 'Pilihanmu'; } else tag = 'Pilihanmu · pas'; }
+        }
+        return `<button type="button" class="${cls}" data-i="${i}"${done ? ' aria-disabled="true"' : ''}><span class="opt-k">${'ABCDEF'[i]}</span><span class="opt-t">${o}</span>${tag ? `<span class="opt-tag">${tag}</span>` : ''}</button>`;
+      }).join('')}</div>
+      <div class="fb ${done ? (s.choice === c.correct ? 'ok' : 'bad') : ''}" aria-live="polite">${done ? (s.choice === c.correct ? `${OKMARK}<strong>Tepat!</strong> ${c.explain}` : `<strong>Hampir!</strong> Yang pas adalah pilihan ${'ABCDEF'[c.correct]}. ${c.explain}`) : ''}</div>`;
+    $$('.opt', el).forEach(b => b.addEventListener('click', () => {
+      if (item(id).choice != null) return;
+      const st = item(id); st.choice = +b.dataset.i; st.attempts = 1; save(); rerender(id, `.opt[data-i="${b.dataset.i}"]`);
+      const fb = $('.fb', el); st.choice === c.correct ? fxGood(fb) : fxSoft(taskOf(el), fb);
+      emit('periksa', id);
+    }));
+  });
+  w.answer = s => (s.choice != null ? `${'ABCDEF'[s.choice]}. ${plain(c.options[s.choice])}` : '');
+}
+
+/* ---------- rows: tiap baris pilih satu jawaban ---------- */
+function rows(id, sec, c){
+  const w = reg(id, sec, c.rows.length, s => (s.checked ? c.rows.filter((r, i) => (s.vals || {})[i] === r.answer).length : 0), (el, s) => {
+    const vals = s.vals || {};
+    const ctl = (r, i) => c.ui === 'select'
+      ? `<select class="sel" data-i="${i}" aria-label="Jawaban untuk baris ${i + 1}"><option value="">Pilih…</option>${c.choices.map(ch => `<option${vals[i] === ch ? ' selected' : ''}>${esc(ch)}</option>`).join('')}</select>`
+      : c.choices.map(ch => `<button type="button" class="seg" data-i="${i}" data-v="${esc(ch)}" aria-pressed="${vals[i] === ch}">${esc(ch)}</button>`).join('');
+    const all = c.rows.every((r, i) => vals[i] != null && vals[i] !== '');
+    const score = c.rows.filter((r, i) => vals[i] === r.answer).length;
+    el.innerHTML = `<div class="rows">${c.rows.map((r, i) => {
+      const st = s.checked ? (vals[i] === r.answer ? 'ok' : 'bad') : '';
+      return `<div class="row ${st}" role="group" aria-label="Baris ${i + 1}"><div class="row-label">${r.label}</div><div class="row-ctl">${ctl(r, i)}</div>${st ? `<div class="row-st ${st}">${st === 'ok' ? 'Pas' : 'Coba lagi' + (r.why ? ' · Petunjuk: ' + r.why : '')}</div>` : ''}</div>`;
+    }).join('')}</div>
+    <div class="actions"><button type="button" class="btn primary chk"${all ? '' : ' disabled'}>Periksa</button>${all ? '' : '<span class="note">Isi semua baris dulu.</span>'}</div>
+    <div class="fb ${s.checked ? (score === c.rows.length ? 'ok' : 'bad') : ''}" aria-live="polite">${s.checked ? (score === c.rows.length ? `${OKMARK}<strong>Tepat!</strong> ${c.explain || ''}` : '<strong>Hampir!</strong> Lihat lagi baris yang bertanda “Coba lagi”, ubah pilihannya, lalu Periksa sekali lagi.') : ''}</div>`;
+    $$('.seg', el).forEach(b => b.addEventListener('click', () => {
+      const st = item(id); st.vals = st.vals || {}; st.vals[b.dataset.i] = b.dataset.v; st.checked = false; save();
+      rerender(id, `.seg[data-i="${b.dataset.i}"][data-v="${CSS.escape(b.dataset.v)}"]`);
+    }));
+    $$('select.sel', el).forEach(sl => sl.addEventListener('change', () => {
+      const st = item(id); st.vals = st.vals || {}; st.vals[sl.dataset.i] = sl.value; st.checked = false; save();
+      rerender(id, `select.sel[data-i="${sl.dataset.i}"]`);
+    }));
+    $('.chk', el).addEventListener('click', () => {
+      const st = item(id); st.checked = true; st.attempts = (st.attempts || 0) + 1; save(); rerender(id, '.chk');
+      const fb = $('.fb', el); byId[id].score() === byId[id].max ? fxGood(fb) : fxSoft(taskOf(el), fb);
+      emit('periksa', id); c.onCheck && c.onCheck(st);
+    });
+    c.onRender && c.onRender(s);
+  });
+  w.answer = s => c.rows.map((r, i) => `${plain(r.label)} = ${(s.vals || {})[i] || '-'}`).join('\n');
+}
+
+/* ---------- order: susun ulang ---------- */
+function order(id, sec, c){
+  const correct = c.items.map((_, i) => i);
+  const w = reg(id, sec, 1, s => (s.checked && s.order && s.order.join() === correct.join() ? 1 : 0), (el, s) => {
+    if (!s.order) s.order = c.start.slice();
+    const ord = s.order;
+    const ok = ord.join() === correct.join();
+    el.innerHTML = `<ol class="order">${ord.map((k, pos) => `<li draggable="true" data-pos="${pos}"><span class="grip" aria-hidden="true">seret</span><span class="t">${c.items[k]}</span>
+        <button type="button" class="mv up" data-pos="${pos}" aria-label="Naikkan: ${esc(c.items[k].replace(/<[^>]+>/g, ''))}"${pos === 0 ? ' disabled' : ''}>Naik</button>
+        <button type="button" class="mv dn" data-pos="${pos}" aria-label="Turunkan: ${esc(c.items[k].replace(/<[^>]+>/g, ''))}"${pos === ord.length - 1 ? ' disabled' : ''}>Turun</button></li>`).join('')}</ol>
+      <div class="actions"><button type="button" class="btn primary chk">Periksa urutan</button></div>
+      <div class="fb ${s.checked ? (ok ? 'ok' : 'bad') : ''}" aria-live="polite">${s.checked ? (ok ? `${OKMARK}<strong>Urutan tepat!</strong> ${c.explain}` : `<strong>Hampir!</strong> ${firstWrong(ord, c)}`) : ''}</div>`;
+    const move = (from, to, focusCls) => {
+      const st = item(id); const o = st.order.slice(); const [x] = o.splice(from, 1); o.splice(to, 0, x); st.order = o; st.checked = false; save();
+      rerender(id, focusCls ? `.mv.${focusCls}[data-pos="${to}"]:not(:disabled)` : null);
+      if (focusCls && !el.contains(document.activeElement)) { const alt = el.querySelector(`.mv[data-pos="${to}"]:not(:disabled)`); alt && alt.focus(); }
+    };
+    $$('.mv.up', el).forEach(b => b.addEventListener('click', () => move(+b.dataset.pos, +b.dataset.pos - 1, 'up')));
+    $$('.mv.dn', el).forEach(b => b.addEventListener('click', () => move(+b.dataset.pos, +b.dataset.pos + 1, 'dn')));
+    let dragFrom = null;
+    $$('.order li', el).forEach(li => {
+      li.addEventListener('dragstart', e => { dragFrom = +li.dataset.pos; li.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', li.dataset.pos); });
+      li.addEventListener('dragend', () => li.classList.remove('dragging'));
+      li.addEventListener('dragover', e => { e.preventDefault(); li.classList.add('over'); });
+      li.addEventListener('dragleave', () => li.classList.remove('over'));
+      li.addEventListener('drop', e => { e.preventDefault(); li.classList.remove('over'); if (dragFrom != null && dragFrom !== +li.dataset.pos) move(dragFrom, +li.dataset.pos); });
+    });
+    $('.chk', el).addEventListener('click', () => {
+      const st = item(id); st.checked = true; st.attempts = (st.attempts || 0) + 1; save(); rerender(id, '.chk');
+      const fb = $('.fb', el); byId[id].score() === 1 ? fxGood(fb) : fxSoft(taskOf(el), fb);
+      emit('periksa', id);
+    });
+  });
+  w.answer = s => (s.order || c.start).map((k, i) => `${i + 1}. ${plain(c.items[k])}`).join('\n');
+}
+function firstWrong(ord, c){
+  const p = ord.findIndex((k, i) => k !== i);
+  return `Coba taruh “${c.items[p]}” di langkah ke-${p + 1}. Ingat: algoritma punya awal yang jelas dan titik berhenti.`;
+}
+
+/* ---------------- syntax highlight + editor ---------------- */
+const TOK = /(#[^\n]*)|("""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|\b(\d+(?:\.\d+)?)\b|\b(True|False|None|and|or|not|if|elif|else|for|while|in|is|def|return|import|from|class)\b|\b(print|type|int|float|str|bool|input|len)\b(?=\s*\()/g;
+function highlight(code){
+  let out = '', last = 0, m;
+  TOK.lastIndex = 0;
+  while ((m = TOK.exec(code))) {
+    if (m[0] === '') { TOK.lastIndex++; continue; }
+    out += esc(code.slice(last, m.index));
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : m[4] ? 'k' : 'b';
+    out += `<span class="tk-${cls}">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(code.slice(last));
+}
+function makeEditor(host, code, {label, onInput, onRun}){
+  host.insertAdjacentHTML('beforeend', `<div class="editor"><div class="gutter" aria-hidden="true"></div><div class="code-wrap"><pre aria-hidden="true"><code></code></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="${esc(label)}" aria-describedby=""></textarea></div></div>`);
+  const ed = host.lastElementChild, ta = $('textarea', ed), pre = $('pre', ed), codeEl = $('code', ed), gut = $('.gutter', ed);
+  let errLine = null, tabOut = false;
+  const more = () => ed.classList.toggle('more', ta.scrollLeft + ta.clientWidth < ta.scrollWidth - 2);
+  const paint = () => {
+    const v = ta.value;
+    codeEl.innerHTML = highlight(v) + '\n';
+    const n = v.split('\n').length;
+    gut.innerHTML = Array.from({length:n}, (_, i) => (i + 1 === errLine ? `<span class="err">${i + 1}</span>` : String(i + 1))).join('\n');
+    more();
+  };
+  ta.value = code; paint();
+  ta.addEventListener('input', () => { errLine = null; paint(); onInput && onInput(ta.value); });
+  ta.addEventListener('scroll', () => { pre.scrollLeft = ta.scrollLeft; more(); });
+  addEventListener('resize', more);
+  if (window.ResizeObserver) new ResizeObserver(more).observe(ta);
+  ta.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); onRun && onRun(); return; }
+    if (e.key === 'Escape') { tabOut = true; return; }
+    if (e.key === 'Tab' && !e.shiftKey && !tabOut) {
+      e.preventDefault();
+      const a = ta.selectionStart, b = ta.selectionEnd;
+      ta.setRangeText('    ', a, b, 'end'); ta.dispatchEvent(new Event('input'));
+      return;
+    }
+    tabOut = false;
+  });
+  return {
+    get: () => ta.value,
+    set: v => { ta.value = v; errLine = null; paint(); },
+    markLine: n => { errLine = n; paint(); },
+    ta,
+  };
+}
+
+/* ---------------- Pyodide (dimuat malas) ---------------- */
+let pyPromise = null;
+function setPy(state, text){ const el = $('#pystatus'); el.dataset.s = state; el.textContent = text; }
+function loadPy(){
+  if (pyPromise) return pyPromise;
+  setPy('loading', 'Python: memuat… (sekali saja)');
+  pyPromise = new Promise((res, rej) => {
+    if (window.loadPyodide) return res();
+    const s = document.createElement('script');
+    s.src = PY_INDEX + 'pyodide.js';
+    s.onload = () => res();
+    s.onerror = () => rej(new Error('Gagal mengunduh pyodide.js'));
+    document.head.appendChild(s);
+  }).then(() => Promise.race([
+    window.loadPyodide({indexURL: PY_INDEX}),
+    new Promise((_, rej) => setTimeout(() => rej(new Error('Waktu memuat habis')), 90000)),
+  ])).then(py => {
+    py.runPython($('#py-helper').textContent);
+    setPy('ready', 'Python 3.12: siap');
+    return py;
+  }).catch(e => {
+    pyPromise = null;
+    setPy('error', 'Python: belum termuat');
+    throw e;
+  });
+  return pyPromise;
+}
+async function py(fn, ...args){
+  const p = await loadPy();
+  return JSON.parse(p.globals.get(fn)(...args));
+}
+const PY_FAIL = 'Python belum bisa dimuat. Halaman ini mengunduh Python (Pyodide, ±10 MB) dari internet saat Run pertama. Periksa koneksi lalu tekan Run lagi. Kuis dan latihan non-kode tetap bisa dikerjakan.';
+const LOADING_MSG = 'Memuat Python di browser… Run pertama butuh beberapa detik.';
+
+function friendly(err){
+  const {type, msg, line} = err;
+  let hint = '';
+  if (type === 'NameError') {
+    const m = /name '([^']+)'/.exec(msg); const n = m ? m[1] : '';
+    if (/^(true|false|TRUE|FALSE)$/.test(n)) hint = `Boolean ditulis dengan huruf kapital di depan: ${n[0].toUpperCase() + n.slice(1).toLowerCase()}.`;
+    else if (/^(Print|PRINT|Type|TYPE)$/.test(n)) hint = `Python membedakan huruf besar-kecil: tulis ${n.toLowerCase()}.`;
+    else hint = `Nama “${n}” belum dibuat atau ada typo. Nama bersifat case-sensitive, dan teks biasa harus diberi tanda kutip.`;
+  } else if (type === 'SyntaxError') {
+    if (/unterminated (triple-quoted )?string|EOL while|EOF while scanning/.test(msg)) hint = 'Ada tanda kutip pembuka yang belum ditutup.';
+    else if (/never closed|unmatched|unexpected EOF/.test(msg)) hint = 'Ada tanda kurung yang tidak berpasangan.';
+    else if (/forgot a comma/.test(msg)) hint = 'Mungkin teks belum diberi tanda kutip, atau ada koma yang hilang di antara argumen.';
+    else if (/invalid decimal literal/.test(msg)) hint = 'Nama variabel tidak boleh diawali angka.';
+    else hint = 'Cek tanda kutip, tanda kurung, dan penulisan nama di baris ini. Nama variabel tidak boleh mengandung spasi.';
+  } else if (type === 'IndentationError') hint = 'Ada spasi di awal baris yang tidak perlu. Untuk materi ini, mulai setiap baris dari kolom paling kiri.';
+  else if (type === 'TypeError') hint = 'Operasi memakai tipe yang tidak cocok.';
+  else hint = 'Baca pesan di atas, perbaiki baris yang disebut, lalu jalankan lagi.';
+  return `<div class="pyerr" role="alert"><b>${line ? `Baris ${line} · ` : ''}${esc(type)}</b><span class="m">${esc(msg)}</span>${esc(hint)}</div>`;
+}
+function showOut(box, res, fresh){
+  const out = res.out;
+  box.innerHTML = `<p class="out-h">Output</p><pre class="${out ? '' : 'empty'}">${out ? esc(out.replace(/\n$/, '')) : '(tidak ada output)'}</pre>${res.err ? friendly(res.err) : ''}`;
+  if (fresh) { out && typeOut($('pre', box)); res.err && fadeUp($('.pyerr', box), 200); }
+}
+// tombol yang sedang menjalankan kode: teks + titik bergerak sampai hasilnya datang
+function busy(btn, text){ if (btn) { btn.disabled = true; btn.innerHTML = `${text}${BUSY}`; busyDots(btn); } }
+
+/* ---------- code cell (tebak dulu, lalu Run) ---------- */
+function cell(id, sec, c){
+  const max = c.guess ? 2 : 1;
+  // tebakan baru dihitung setelah terungkap (Run / output diharapkan), supaya skor di sidebar tidak membocorkan jawaban
+  const w = reg(id, sec, max, s => (c.guess && s.guess === c.guess.correct && (s.ran || s.showExp) ? 1 : 0) + (s.done ? 1 : 0), (el, s) => {
+    const guessed = !c.guess || s.guess != null;
+    const reveal = guessed && (s.ran || s.showExp);
+    const g = c.guess;
+    let html = '';
+    if (g) {
+      html += `<div class="cell-guess"><p class="phase"><span class="step-n">1</span>Tebak dulu</p><div class="q">${g.q}</div>
+        <div class="opts" role="group" aria-label="Tebakan">${g.options.map((o, i) => {
+          let cls = 'opt', tag = '';
+          if (s.guess === i) { cls += ' chosen'; tag = 'Tebakanmu'; }
+          if (reveal) { if (i === g.correct) { cls += ' is-correct'; tag = s.guess === i ? 'Tebakanmu · pas' : 'Yang pas'; } else if (s.guess === i) cls += ' is-wrong'; }
+          return `<button type="button" class="${cls}" data-i="${i}"${guessed ? ' aria-disabled="true"' : ''}><span class="opt-k">${'ABCDEF'[i]}</span><span class="opt-t">${o}</span>${tag ? `<span class="opt-tag">${tag}</span>` : ''}</button>`;
+        }).join('')}</div>
+        <div class="fb ${reveal ? (s.guess === g.correct ? 'ok' : 'bad') : (guessed ? 'wait' : '')}" aria-live="polite">${reveal ? (s.guess === g.correct ? `${OKMARK}<strong>Tebakanmu tepat!</strong> ${g.explain}` : `<strong>Hampir!</strong> ${g.explain}`) : guessed ? '<strong>Tebakan tercatat.</strong> Sekarang jalankan kodenya untuk membuktikan.' : ''}</div></div>`;
+    }
+    html += `<div class="cell-code"><p class="phase"><span class="step-n">${g ? 2 : 1}</span>${c.task ? c.task.desc : 'Jalankan kodenya.'}</p><div class="ed-host"></div>
+      <div class="cellbar"><button type="button" class="btn primary run"${guessed ? '' : ' disabled'}>Run</button><button type="button" class="btn small reset-code">Kode awal</button>${c.expected ? `<button type="button" class="btn small show-exp"${guessed ? '' : ' disabled'} aria-expanded="${!!s.showExp}">Output yang diharapkan</button>` : ''}<span class="kb">Ctrl/⌘ + Enter</span></div>
+      ${guessed ? '' : '<p class="locked">Pilih tebakan dulu untuk membuka Run.</p>'}
+      <div class="output" aria-live="polite"></div>
+      ${c.expected && s.showExp ? `<div class="expected"><p class="out-h">Output yang diharapkan (kode awal)</p><pre>${esc(c.expected)}</pre></div>` : ''}
+      <div class="fb ${s.done ? 'ok' : ''} task-fb">${s.done ? `${OKMARK}<strong>Selesai!</strong> ${c.task ? c.task.doneText : 'Kode sudah dijalankan.'}` : ''}</div></div>`;
+    el.innerHTML = `<div class="cell${g ? ' has-guess' : ''}">${html}</div>`;
+    const outBox = $('.output', el);
+    const ed = makeEditor($('.ed-host', el), s.code != null ? s.code : c.code, {
+      label: `Editor kode ${c.title || id}`,
+      onInput: v => { item(id).code = v; saveSoon(); },
+      onRun: () => { if (!$('.run', el).disabled) run(); },
+    });
+    const last = rt(id).res; if (last) { showOut(outBox, last, rt(id).fresh); rt(id).fresh = false; }
+    async function run(){
+      const btn = $('.run', el); busy(btn, 'Menjalankan');
+      if (!pyPromise || $('#pystatus').dataset.s !== 'ready') outBox.innerHTML = `<div class="pymsg">${LOADING_MSG}</div>`;
+      let res;
+      try { res = await py('run_code', ed.get()); }
+      catch (e) { outBox.innerHTML = `<div class="pymsg" role="alert">${PY_FAIL}</div>`; btn.disabled = false; btn.textContent = 'Run'; return; }
+      rt(id).res = res; rt(id).fresh = true;
+      const st = item(id);
+      const wasRevealed = !c.guess || st.ran || st.showExp, wasDone = !!st.done;
+      if (!res.err) { st.ran = true; if (!c.task || c.task.check(res.out, ed.get())) st.done = true; }
+      st.attempts = (st.attempts || 0) + 1;
+      save(); rerender(id);
+      // tebakan baru terungkap setelah Run pertama: rayakan kalau pas, ajak lihat penjelasan kalau belum
+      if (c.guess && !wasRevealed && st.ran) { const gfb = $('.cell-guess .fb', el); st.guess === c.guess.correct ? fxGood(gfb) : fxSoft($('.cell-guess', el), gfb); }
+      if (st.done && !wasDone) setTimeout(() => fxGood($('.task-fb', el)), c.guess && !wasRevealed ? 420 : 0);
+      emit('periksa', id);
+      const nb = $('.run', byId[id].el); nb && nb.focus();
+      if (res.err && res.err.line) { /* tandai baris error di editor baru */ markErr(id, res.err.line); }
+    }
+    el.__ed = ed;
+    $$('.opt', el).forEach(b => b.addEventListener('click', () => {
+      if (!c.guess || item(id).guess != null) return;
+      item(id).guess = +b.dataset.i; save(); rerender(id, '.run');
+    }));
+    $('.run', el).addEventListener('click', run);
+    $('.reset-code', el).addEventListener('click', () => { item(id).code = c.code; ed.set(c.code); save(); });
+    const se = $('.show-exp', el); se && se.addEventListener('click', () => {
+      const st = item(id); st.showExp = !st.showExp; if (st.showExp) st.sawExp = true; save(); rerender(id, '.show-exp');
+      if (st.showExp) emit('lihat_jawaban', id);
+    });
+  });
+  w.answer = s => (c.guess && s.guess != null ? `Tebakan: ${'ABCDEF'[s.guess]}. ${plain(c.guess.options[s.guess])}\n` : '') + `Kode:\n${s.code != null ? s.code : c.code}`;
+}
+function markErr(id, line){ const el = byId[id].el; el.__ed && el.__ed.markLine(line); }
+
+/* ---------- lab autograder ---------- */
+const LAB_START = `# Langkah 1: mulai dengan name dan score
+name = "Andi"
+score = 85
+print("Name:", name)
+`;
+const LAB_ANSWER = `# Profil siswa untuk grade tracker
+name = "Andi"
+score = 85
+age = 17
+height = 158.5
+is_active = True
+
+# Tampilkan setiap nilai dengan label
+print("Name:", name)
+print("Score:", score)
+print("Age:", age)
+print("Height:", height)
+print("Active:", is_active)
+
+# Periksa tipe setiap nilai
+print("Type of score:", type(score))
+print("Type of height:", type(height))
+print("Type of name:", type(name))
+print("Type of is_active:", type(is_active))`;
+const CRIT = [
+  ['run', 'Program berjalan tanpa error'],
+  ['vars', 'Lima variabel: name, score, age, height, is_active'],
+  ['types', 'Empat tipe dasar: int, float, str, bool'],
+  ['typecheck', 'Tipe diperiksa dengan type()'],
+  ['labels', 'Setiap nilai dicetak dengan label'],
+  ['comments', 'Minimal 2 komentar #'],
+];
+const HINTS = [
+  'Mulai dari yang ada: <code>name</code> dan <code>score</code>. Tambahkan <code>age = 17</code>, jalankan, lalu lanjut ke variabel berikutnya.',
+  'Empat tipe dasar: <code>int</code> (17), <code>float</code> (158.5), <code>str</code> ("Andi"), <code>bool</code> (True). Boolean ditulis tanpa tanda kutip, huruf T kapital.',
+  'Label = teks penjelas di depan nilai: <code>print("Height:", height)</code>. Periksa tipe dengan <code>print(type(height))</code>.',
+  'Komentar diawali <code>#</code>, mis. <code># Tampilkan profil siswa</code>. Teks dalam kutip tiga adalah string, bukan komentar.',
+];
+function lab(id, sec){
+  const w = reg(id, sec, CRIT.length, s => (s.crit ? s.crit.filter(x => x.ok).length : 0), (el, s) => {
+    const crit = s.crit;
+    const passed = crit ? crit.filter(x => x.ok).length : 0;
+    const hintsN = s.hints || 0;
+    const showAns = !!s.showAns;
+    el.innerHTML = `<p class="phase">Tulis programmu di editor. <b>Periksa</b> menjalankan kode dan mengecek setiap kriteria.</p>
+      <div class="ed-host"></div>
+      <div class="cellbar"><button type="button" class="btn primary grade">Periksa</button><button type="button" class="btn small run">Run saja</button><button type="button" class="btn small reset-code">Kode awal</button><span class="kb">Ctrl/⌘ + Enter = Periksa</span></div>
+      <div class="output" aria-live="polite"></div>
+      <h3 style="margin-top:22px">Kriteria</h3>
+      <ul class="crit" aria-live="polite">${CRIT.map(([k, t]) => {
+        const r = crit && crit.find(x => x.key === k);
+        const st = !r ? 'none' : r.ok ? 'ok' : r.pending ? 'wait' : 'bad';
+        const word = {none:'Belum dicek', ok:'Beres', wait:'Menunggu', bad:'Belum'}[st];
+        return `<li><span class="st ${st}">${st === 'ok' ? MINICK : ''}${word}</span><span><span class="t">${t}</span>${r ? `<span class="m">${esc(r.msg)}</span>` : ''}</span></li>`;
+      }).join('')}</ul>
+      <p class="lab-score${crit && passed === CRIT.length ? ' ok' : ''}">${crit ? (passed === CRIT.length ? `${OKMARK}<strong>Semua kriteria terpenuhi!</strong> Profil siswamu lengkap.` : '<strong>Hampir!</strong> Lihat pesan di kriteria yang masih “Belum”, perbaiki kodenya, lalu Periksa lagi. Petunjuk bertahap di bawah siap membantu.') : ''}</p>
+      <h3>Petunjuk bertahap</h3>
+      <ol class="hints">${HINTS.slice(0, hintsN).map(h => `<li>${h}</li>`).join('')}</ol>
+      <div class="actions">
+        <button type="button" class="btn hint"${hintsN >= HINTS.length ? ' disabled' : ''}>${hintsN >= HINTS.length ? 'Semua petunjuk sudah dibuka' : (hintsN ? 'Petunjuk berikutnya' : 'Buka petunjuk')}</button>
+        ${crit ? `<button type="button" class="btn quiet ans" aria-expanded="${showAns}">${showAns ? 'Sembunyikan contoh jawaban' : 'Lihat contoh jawaban'}</button>` : '<span class="note">Contoh jawaban bisa dilihat setelah kamu menekan Periksa.</span>'}
+      </div>
+      <div class="answer">${showAns ? `<p class="note">Contoh jawaban yang memenuhi semua kriteria:</p><pre>${highlight(LAB_ANSWER)}</pre>` : ''}</div>`;
+    const outBox = $('.output', el);
+    const ed = makeEditor($('.ed-host', el), s.code != null ? s.code : LAB_START, {
+      label: 'Editor student_profile.ipynb',
+      onInput: v => { item(id).code = v; saveSoon(); },
+      onRun: () => grade(),
+    });
+    el.__ed = ed;
+    const last = rt(id).res; if (last) { showOut(outBox, last, rt(id).fresh); rt(id).fresh = false; }
+    async function exec(kind){
+      const btns = $$('.cellbar .btn', el); btns.forEach(b => (b.disabled = true));
+      busy($(kind === 'grade' ? '.grade' : '.run', el), kind === 'grade' ? 'Memeriksa' : 'Menjalankan');
+      if ($('#pystatus').dataset.s !== 'ready') outBox.innerHTML = `<div class="pymsg">${LOADING_MSG}</div>`;
+      try {
+        if (kind === 'grade') {
+          const r = await py('grade_profile', ed.get());
+          const st = item(id); rt(id).res = r; rt(id).fresh = true; st.crit = r.crit; st.attempts = (st.attempts || 0) + 1; save(); rerender(id, '.grade');
+          labFx(el, r.crit);
+          emit('periksa', id);
+          if (r.err && r.err.line) markErr(id, r.err.line);
+        } else {
+          const r = await py('run_code', ed.get());
+          rt(id).res = r; showOut(outBox, r, true); if (r.err && r.err.line) ed.markLine(r.err.line);
+          btns.forEach(b => (b.disabled = false)); $('.run', el).textContent = 'Run saja';
+        }
+      } catch (e) {
+        outBox.innerHTML = `<div class="pymsg" role="alert">${PY_FAIL}</div>`;
+        btns.forEach(b => (b.disabled = false)); $('.grade', el).textContent = 'Periksa'; $('.run', el).textContent = 'Run saja';
+      }
+    }
+    const grade = () => exec('grade');
+    $('.grade', el).addEventListener('click', grade);
+    $('.run', el).addEventListener('click', () => exec('run'));
+    $('.reset-code', el).addEventListener('click', () => { item(id).code = LAB_START; ed.set(LAB_START); save(); });
+    $('.hint', el).addEventListener('click', () => { const st = item(id); st.hints = Math.min(HINTS.length, (st.hints || 0) + 1); save(); rerender(id, '.hint:not(:disabled), .ans'); emit('petunjuk', id); });
+    $('.ans', el) && $('.ans', el).addEventListener('click', () => {
+      const st = item(id);
+      if (!st.showAns && !(st.crit && st.crit.every(x => x.ok))) {
+        if (!confirm('Lihat contoh jawaban sekarang? Coba pakai petunjuk bertahap dulu. Kriteria tetap dicek dari kodemu sendiri lewat tombol Periksa.')) return;
+      }
+      st.showAns = !st.showAns; if (st.showAns) st.sawAns = true; save(); rerender(id, '.ans');
+      if (st.showAns) emit('lihat_jawaban', id);
+    });
+  });
+  w.answer = s => (s.code != null ? s.code : LAB_START);
+}
+// kriteria lab muncul berurutan; yang beres tercentang satu per satu
+function labFx(el, crit){
+  if (!on()) return;
+  const lis = $$('.crit li', el), step = .11, end = lis.length * step + .1, sc = $('.lab-score', el);
+  const tl = track(gsap.timeline());
+  lis.forEach((li, i) => {
+    tl.fromTo(li, {opacity: .3, x: -8}, {opacity: 1, x: 0, duration: .3, ease: 'power2.out', clearProps: 'opacity,transform'}, i * step);
+    const p = li.querySelector('.st.ok svg path');
+    p && has('DrawSVGPlugin') && tl.fromTo(p, {drawSVG: '0%'}, {drawSVG: '100%', duration: .28, ease: 'power2.out'}, i * step + .12);
+    const st = li.querySelector('.st.ok');
+    st && tl.fromTo(st, {scale: .9}, {scale: 1, duration: .45, ease: 'elastic.out(1,.5)', clearProps: 'transform'}, i * step + .12);
+  });
+  if (crit && crit.every(x => x.ok)) { sc && tl.set(sc, {opacity: 0}, 0); tl.call(() => fxGood(sc), null, end); }
+  else {
+    sc && tl.fromTo(sc, {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .36, clearProps: 'opacity,transform'}, end);
+    const h = $('.hint:not(:disabled)', el);
+    h && tl.fromTo(h, {boxShadow: '0 0 0 0 rgba(28,85,156,.45)'}, {boxShadow: '0 0 0 12px rgba(28,85,156,0)', duration: .9, repeat: 1, ease: 'power1.out', clearProps: 'boxShadow'}, end + .2);
+  }
+}
+
+/* ---------- tantangan ekstra (cek output persis) ---------- */
+function exact(id, sec, c){
+  const w = reg(id, sec, 1, s => (s.ok ? 1 : 0), (el, s) => {
+    el.innerHTML = `<p class="task-h">${c.title}</p><div class="q">${c.desc}</div>
+      <div class="expected"><p class="out-h">Output yang harus muncul</p><pre>${esc(c.expected)}</pre></div>
+      <div class="ed-host"></div>
+      <div class="cellbar"><button type="button" class="btn primary grade">Periksa</button><button type="button" class="btn small reset-code">Kode awal</button><span class="kb">Ctrl/⌘ + Enter</span></div>
+      <div class="output" aria-live="polite"></div>
+      <div class="fb ${s.checked ? (s.ok ? 'ok' : 'bad') : ''}" aria-live="polite">${s.checked ? (s.ok ? `${OKMARK}<strong>Pas!</strong> ${c.okText}` : `<strong>Hampir!</strong> ${(s.msgs || []).map(esc).join(' ')}`) : ''}</div>`;
+    const outBox = $('.output', el);
+    const ed = makeEditor($('.ed-host', el), s.code != null ? s.code : c.code, {
+      label: `Editor ${c.title}`, onInput: v => { item(id).code = v; saveSoon(); }, onRun: () => grade(),
+    });
+    el.__ed = ed;
+    const last = rt(id).res; if (last) { showOut(outBox, last, rt(id).fresh); rt(id).fresh = false; }
+    async function grade(){
+      const b = $('.grade', el); busy(b, 'Memeriksa');
+      if ($('#pystatus').dataset.s !== 'ready') outBox.innerHTML = `<div class="pymsg">${LOADING_MSG}</div>`;
+      try {
+        const r = await py('grade_exact', ed.get(), c.expected, JSON.stringify(c.spec || {}));
+        rt(id).res = r; rt(id).fresh = true; const st = item(id); st.checked = true; st.ok = r.ok; st.msgs = r.err ? ['Perbaiki error di output dulu.'] : r.msgs; st.attempts = (st.attempts || 0) + 1; save(); rerender(id, '.grade');
+        const fb = $(':scope > .fb', el); st.ok ? fxGood(fb) : fxSoft(taskOf(el), fb);
+        emit('periksa', id);
+        if (r.err && r.err.line) markErr(id, r.err.line);
+      } catch (e) { outBox.innerHTML = `<div class="pymsg" role="alert">${PY_FAIL}</div>`; b.disabled = false; b.textContent = 'Periksa'; }
+    }
+    $('.grade', el).addEventListener('click', grade);
+    $('.reset-code', el).addEventListener('click', () => { item(id).code = c.code; ed.set(c.code); save(); });
+  });
+  w.answer = s => (s.code != null ? s.code : c.code);
+}
+
+/* ================= isi widget ================= */
+mcq('p1-predict', '1', {
+  q: 'Citra mendapat skor tepat <b>75</b>. Lulus atau ulang?',
+  options: ['Lulus (Pass)', 'Ulang (Retry)', 'Tidak bisa ditentukan sama sekali'],
+  correct: 0,
+  explain: 'Aturannya (S9): skor <em>minimal</em> 75 berarti lulus, jadi 75 termasuk lulus. Kasus batas seperti ini menunjukkan mengapa algoritma butuh aturan yang tepat: “di atas 75” dan “minimal 75” memberi hasil berbeda untuk Citra.',
+});
+mcq('p1-info', '1', {
+  q: 'Informasi apa yang wajib ada untuk menampilkan status setiap siswa?',
+  options: ['Nama dan skor setiap siswa, plus batas 75', 'Nama, skor, dan usia setiap siswa', 'Hanya skor tertinggi di kelas', 'Nama siswa dan warna favoritnya'],
+  correct: 0,
+  explain: 'Guru ingin menampilkan nama, skor, dan status. Status ditentukan dari skor dan batas 75; data lain tidak memengaruhi hasil.',
+});
+mcq('p1-goal', '1', {
+  q: 'Mana yang <b>bukan</b> tujuan pertemuan ini?',
+  options: ['Membuat website grade tracker lengkap dengan database', 'Menggambar flowchart dengan cabang keputusan yang tepat', 'Membuat variabel, menampilkan nilai, dan mengenali tipenya', 'Menjelaskan perbedaan komentar dan string'],
+  correct: 0,
+  explain: 'Pertemuan 01 fokus pada computational thinking, flowchart, variabel, tipe dasar, dan komentar vs string. Grade tracker dibangun bertahap di pertemuan berikutnya.',
+});
+rows('p2-pillars', '2', {
+  ui: 'select',
+  choices: ['Dekomposisi', 'Pengenalan pola', 'Abstraksi', 'Algoritma'],
+  rows: [
+    {label: 'Memecah tracker menjadi: kumpulkan data, cek skor valid, tentukan status, tampilkan hasil.', answer: 'Dekomposisi'},
+    {label: 'Menyadari setiap siswa diperlakukan sama: skornya dibandingkan dengan 75.', answer: 'Pengenalan pola'},
+    {label: 'Mengabaikan warna favorit dan ukuran sepatu karena tidak menentukan kelulusan.', answer: 'Abstraksi'},
+    {label: 'Menulis langkah: Mulai, terima skor, jika minimal 75 tampilkan “Pass”, jika tidak “Retry”, selesai.', answer: 'Algoritma'},
+  ],
+  explain: 'Keempat praktik ini bisa ditinjau ulang seiring solusi diperbaiki.',
+});
+mcq('p2-decomp', '2', {
+  q: 'Mana yang merupakan hasil <b>dekomposisi</b> grade tracker?',
+  options: [
+    'Kumpulkan nama dan skor · periksa skor valid (0–100) · tentukan lulus/ulang memakai 75 · tampilkan hasil',
+    'Bandingkan skor Andi, Budi, dan Citra dengan 75 memakai aturan yang sama',
+    'Simpan nama dan skor, abaikan warna favorit',
+    'Tulis satu program besar tanpa dipecah supaya lebih cepat',
+  ],
+  correct: 0,
+  explain: 'Dekomposisi memecah masalah besar menjadi tugas kecil. Pilihan B adalah pengenalan pola, C adalah abstraksi.',
+});
+mcq('p2-pattern', '2', {
+  q: 'Operasi apa yang berulang untuk Andi, Budi, dan Citra?',
+  options: ['Bandingkan skor dengan 75', 'Ganti nama siswa', 'Jumlahkan semua skor', 'Urutkan siswa dari skor tertinggi'],
+  correct: 0,
+  explain: 'Satu aturan bersama berlaku untuk ketiga siswa. Nanti, sebuah loop mengulang aturan itu secara otomatis.',
+});
+byId['p2-pattern'] && (() => {
+  const orig = byId['p2-pattern'].render;
+  byId['p2-pattern'].render = f => { orig(f); const done = item('p2-pattern').choice === 0; $$('td.rep').forEach(td => (td.textContent = done ? 'Bandingkan skor dengan 75' : '?')); };
+})();
+rows('p2-abstraksi', '2', {
+  ui: 'buttons',
+  choices: ['Simpan', 'Abaikan'],
+  rows: [
+    {label: 'Skor', answer: 'Simpan'},
+    {label: 'Warna favorit', answer: 'Abaikan'},
+    {label: 'Nama siswa', answer: 'Simpan'},
+    {label: 'Usia', answer: 'Abaikan', why: 'usia tidak dipakai untuk menentukan lulus/ulang'},
+    {label: 'Aturan lulus / ulang (batas 75)', answer: 'Simpan'},
+    {label: 'Ukuran sepatu', answer: 'Abaikan'},
+    {label: 'Kehadiran', answer: 'Abaikan', why: 'untuk tujuan ini, status hanya ditentukan skor'},
+    {label: 'Alamat rumah', answer: 'Abaikan'},
+  ],
+  explain: 'Abstraksi bergantung pada tujuan. Jika tugasnya berubah menjadi menghitung kehadiran, kehadiran akan menjadi relevan.',
+});
+order('p2-order', '2', {
+  items: ['Mulai.', 'Terima skor siswa.', 'Jika skor minimal 75, tampilkan “Pass”.', 'Jika tidak, tampilkan “Retry”.', 'Selesai.'],
+  start: [2, 4, 0, 3, 1],
+  explain: 'Ada awal yang jelas, input, keputusan dengan dua cabang, dan titik berhenti.',
+});
+rows('p2-test', '2', {
+  ui: 'buttons',
+  choices: ['Pass', 'Retry'],
+  rows: [
+    {label: 'Skor <b>74</b>', answer: 'Retry', why: '74 kurang dari 75'},
+    {label: 'Skor <b>75</b>', answer: 'Pass', why: '“minimal 75” berarti 75 termasuk'},
+    {label: 'Skor <b>76</b>', answer: 'Pass'},
+  ],
+  explain: 'Menguji tepat di sekitar batas (74, 75, 76) adalah cara cepat menemukan aturan yang keliru.',
+});
+const SHAPE = {
+  oval: '<svg width="76" height="40" viewBox="0 0 76 40" aria-hidden="true"><rect x="2" y="4" width="72" height="32" rx="16" fill="#fff" stroke="#08264D" stroke-width="2"/></svg>',
+  para: '<svg width="76" height="40" viewBox="0 0 76 40" aria-hidden="true"><polygon points="14,4 74,4 62,36 2,36" fill="#fff" stroke="#08264D" stroke-width="2"/></svg>',
+  rect: '<svg width="76" height="40" viewBox="0 0 76 40" aria-hidden="true"><rect x="2" y="4" width="72" height="32" fill="#fff" stroke="#08264D" stroke-width="2"/></svg>',
+  dia: '<svg width="76" height="40" viewBox="0 0 76 40" aria-hidden="true"><polygon points="38,2 74,20 38,38 2,20" fill="#fff" stroke="#08264D" stroke-width="2"/></svg>',
+  arrow: '<svg width="76" height="40" viewBox="0 0 76 40" aria-hidden="true"><path d="M4 20 H66" stroke="#08264D" stroke-width="2.5"/><path d="M60 12 L72 20 L60 28 z" fill="#08264D"/></svg>',
+};
+rows('p3-symbols', '3', {
+  ui: 'select',
+  choices: ['Mulai / Selesai (terminator)', 'Input / Output', 'Proses (aksi)', 'Keputusan (kondisi)', 'Arah alur kontrol'],
+  rows: [
+    {label: `<span class="shape-cell">${SHAPE.dia}<span>Belah ketupat, mis. <code>score ≥ 75?</code></span></span>`, answer: 'Keputusan (kondisi)'},
+    {label: `<span class="shape-cell">${SHAPE.para}<span>Jajar genjang, mis. terima skor</span></span>`, answer: 'Input / Output'},
+    {label: `<span class="shape-cell">${SHAPE.oval}<span>Oval, mis. Mulai</span></span>`, answer: 'Mulai / Selesai (terminator)'},
+    {label: `<span class="shape-cell">${SHAPE.arrow}<span>Panah</span></span>`, answer: 'Arah alur kontrol'},
+    {label: `<span class="shape-cell">${SHAPE.rect}<span>Persegi panjang, mis. <code>total = total + score</code></span></span>`, answer: 'Proses (aksi)'},
+  ],
+  explain: 'Keputusan selalu punya dua panah berlabel (Ya/Tidak).',
+});
+rows('p3-trace', '3', {
+  ui: 'buttons',
+  choices: ['Ya', 'Tidak'],
+  rows: [
+    {label: 'Skor <b>74</b> lewat cabang…', answer: 'Tidak', why: '74 ≥ 75 hasilnya False, jadi ke Tampilkan Retry'},
+    {label: 'Skor <b>75</b> lewat cabang…', answer: 'Ya', why: '75 ≥ 75 hasilnya True, jadi ke Tampilkan Pass'},
+  ],
+  explain: 'Kedua cabang output tersambung kembali ke Selesai. Coba telusuri di flowchart untuk membuktikannya.',
+});
+
+mcq('s12-cmd', '4', {
+  q: 'Bagaimana cara membuka Google Colab untuk mulai membuat notebook?',
+  options: ['Buka <code>colab.research.google.com</code> di browser', 'Buka halaman dokumentasi Python di tab baru', 'Buka menu <code>Runtime → Change runtime type</code>', 'Buka menu <code>Edit → Find and replace</code>'],
+  correct: 0,
+  explain: 'Colab dibuka dari browser melalui <code>colab.research.google.com</code>; login dengan akun Google jika diminta.',
+});
+mcq('s12-repl', '4', {
+  q: 'Di Google Colab, bagaimana cara menjalankan kode yang sudah ditulis di sebuah cell?',
+  options: ['Tekan <code>Shift + Enter</code>', 'Klik <code>File → Download</code>', 'Pilih <code>Runtime → Disconnect and delete runtime</code>', 'Tekan <code>Ctrl + F</code> untuk mencari teks'],
+  correct: 0,
+  explain: 'Tekan <code>Shift + Enter</code> untuk menjalankan cell; jika runtime belum terhubung, hubungkan runtime terlebih dahulu.',
+});
+mcq('s14-names', '5', {
+  q: 'Nama variabel mana yang <b>valid</b> di Python?',
+  options: ['<code>student_name</code>', '<code>1score</code>', '<code>student name</code>', '<code>is-active</code>'],
+  correct: 0,
+  explain: 'Nama variabel tidak boleh diawali angka atau mengandung spasi. Tanda minus dibaca sebagai pengurangan, jadi pakai garis bawah.',
+});
+cell('c-s13', '5', {
+  title: 'S13',
+  code: 'print("Welcome to Python Bootcamp")\nprint("Hello, SPI!")',
+  expected: 'Welcome to Python Bootcamp\nHello, SPI!',
+  guess: {
+    q: 'Apa yang tampil saat kode ini dijalankan?',
+    options: ['Dua baris, <b>tanpa</b> tanda kutip', 'Dua baris, <b>dengan</b> tanda kutip', 'Satu baris berisi kedua kalimat', 'Error, karena ada koma di dalam teks'],
+    correct: 0,
+    explain: 'Setiap <code>print</code> menampilkan satu baris. Tanda kutip hanya menandai string di kode; tidak ikut tampil. Koma di dalam tanda kutip adalah bagian dari teks.',
+  },
+  task: {desc: 'Ganti <code>SPI</code> dengan namamu sendiri, lalu Run.', check: out => { const l = out.split('\n'); return /^Hello, .+/.test(l[1] || '') && l[1].trim() !== 'Hello, SPI!'; }, doneText: 'Program pertamamu menyapa namamu.'},
+});
+cell('c-s14', '5', {
+  title: 'S14',
+  code: 'name = "Andi"\nscore = 85\nprint("Student:", name)\nprint("Score:", score)',
+  expected: 'Student: Andi\nScore: 85',
+  guess: {
+    q: 'Jika <code>score</code> diubah menjadi <code>75</code>, apa baris kedua output-nya?',
+    options: ['<code>Score: 75</code>', '<code>Score:75</code>', '<code>Score: score</code>', '<code>Score: 85</code>'],
+    correct: 0,
+    explain: '<code>print</code> mengganti nama variabel dengan nilainya, dan menaruh satu spasi di antara argumen yang dipisah koma.',
+  },
+  task: {desc: 'Ubah <code>score</code> menjadi <code>75</code>, lalu Run.', check: out => /^Score: 75$/m.test(out), doneText: 'Nilai baru 75 tampil. Variabel hanya menunjuk ke nilai terakhir yang di-assign.'},
+});
+cell('c-s15', '5', {
+  title: 'S15',
+  code: 'age = 17\nheight = 158.5\nname = "Andi"\nis_active = True\nprint(type(age))\nprint(type(height))\nprint(type(name))\nprint(type(is_active))',
+  expected: "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>",
+  guess: {
+    q: 'Apa output dari <code>print(type(height))</code>?',
+    options: ["<code>&lt;class 'float'&gt;</code>", "<code>&lt;class 'int'&gt;</code>", '<code>158.5</code>', "<code>&lt;class 'str'&gt;</code>"],
+    correct: 0,
+    explain: '158.5 punya bagian pecahan, jadi bertipe <code>float</code>. <code>type()</code> menampilkan tipe, bukan nilainya.',
+  },
+  task: {desc: 'Run, lalu coba ganti <code>True</code> menjadi <code>true</code> dan lihat error-nya. Kembalikan ke <code>True</code>.', check: () => true, doneText: 'Empat tipe dasar: int, float, str, bool.'},
+});
+cell('c-s16', '5', {
+  title: 'S16',
+  code: 'scores = [85, 70, 75]\npoint = (3, 4)\nclubs = {"music", "sports"}\nstudent = {"name": "Andi", "score": 85}\nprint(scores)\nprint(student)',
+  expected: "[85, 70, 75]\n{'name': 'Andi', 'score': 85}",
+  guess: {
+    q: 'Bagaimana <code>print(student)</code> tampil?',
+    options: ["<code>{'name': 'Andi', 'score': 85}</code>", '<code>{"name": "Andi", "score": 85}</code>', '<code>name: Andi, score: 85</code>', '<code>Andi 85</code>'],
+    correct: 0,
+    explain: 'Saat mencetak koleksi, Python menampilkan string di dalamnya dengan kutip tunggal, walaupun kodenya ditulis dengan kutip ganda.',
+  },
+});
+cell('c-s17', '5', {
+  title: 'S17',
+  code: '# Store the student\'s score.\nscore = 85\n# Display the score.\nprint(score)\nmessage = """Welcome to Python.\nLet us learn together."""\nprint(message)',
+  expected: '85\nWelcome to Python.\nLet us learn together.',
+  guess: {
+    q: 'Apa output program ini?',
+    options: [
+      '<pre>85\nWelcome to Python.\nLet us learn together.</pre>',
+      '<pre>85\n"""Welcome to Python.\nLet us learn together."""</pre>',
+      '<pre># Display the score.\n85\nWelcome to Python.\nLet us learn together.</pre>',
+      '<pre>85</pre><span class="note">(teks kutip tiga dianggap komentar)</span>',
+    ],
+    correct: 0,
+    explain: 'Komentar <code>#</code> tidak pernah tampil. Tanda kutip tiga membuat string multi-baris; saat di-print, tanda kutipnya tidak ikut tampil.',
+  },
+});
+lab('lab', '6');
+exact('x1', 'E', {
+  title: 'Level 1 · Rapikan dua typo',
+  desc: 'Ada dua hal kecil yang membuat kode ini belum jalan. Rapikan sampai output-nya persis seperti di bawah.',
+  code: '# Rapikan dua typo di bawah ini\nPrint("Welcome to Python Bootcamp")\nprint(Hello, SPI!)',
+  expected: 'Welcome to Python Bootcamp\nHello, SPI!',
+  okText: 'Python membedakan huruf besar-kecil, dan teks harus diberi tanda kutip.',
+});
+exact('x2', 'E', {
+  title: 'Level 2 · Profil Citra lewat variabel',
+  desc: 'Buat variabel <code>name</code> (str), <code>score</code> (int), dan <code>is_active</code> (bool), lalu cetak memakai variabel tersebut, bukan menulis ulang nilainya.',
+  code: '# Simpan data Citra\n\n# Tampilkan dengan label\n',
+  expected: 'Student: Citra\nScore: 75\nActive: True',
+  spec: {types: {name: 'str', score: 'int', is_active: 'bool'}, print_uses_vars: true},
+  okText: 'Nilai disimpan sekali di variabel, lalu dipakai saat mencetak.',
+});
+exact('x3', 'E', {
+  title: 'Level 3 · Detektif tipe',
+  desc: 'Isi <code>a</code>, <code>b</code>, dan <code>c</code> supaya ketiganya tampil hampir sama, tetapi bertipe berbeda.',
+  code: 'a = \nb = \nc = \nprint(a, b, c)\nprint(type(a), type(b), type(c))',
+  expected: "85 85 85.0\n<class 'str'> <class 'int'> <class 'float'>",
+  okText: 'Nilai yang tampil sama bisa punya tipe berbeda. Ini persis inti pertanyaan exit ticket.',
+});
+mcq('t1', '7', {
+  q: 'Praktik computational thinking mana yang membuang informasi yang tidak relevan?',
+  options: ['Dekomposisi', 'Pengenalan pola', 'Abstraksi', 'Algoritma'],
+  correct: 2,
+  explain: 'Abstraksi memilih detail yang penting bagi tujuan, mis. menyimpan nama dan skor, mengabaikan ukuran sepatu.',
+});
+mcq('t2', '7', {
+  q: 'Apa yang tampil dari <code>print("85")</code> lalu <code>print(85)</code>?',
+  options: ['<code>85</code> lalu <code>85</code>', '<code>"85"</code> lalu <code>85</code>', '<code>85</code> lalu error', '<code>85</code> lalu <code>85.0</code>'],
+  correct: 0,
+  explain: 'Keduanya menampilkan 85. Tanda kutip tidak ikut tampil.',
+});
+mcq('t3', '7', {
+  q: 'Lalu apa bedanya <code>"85"</code> dan <code>85</code>?',
+  options: ['<code>"85"</code> bertipe <code>str</code>, <code>85</code> bertipe <code>int</code>', 'Keduanya <code>int</code>', '<code>"85"</code> bertipe <code>int</code>, <code>85</code> bertipe <code>str</code>', 'Keduanya <code>str</code>'],
+  correct: 0,
+  explain: 'Tampilannya sama, tetapi nilainya bertipe berbeda: teks vs bilangan bulat.',
+});
+mcq('t4', '7', {
+  q: 'Pernyataan mana yang benar tentang tanda kutip tiga <code>"""…"""</code>?',
+  options: ['Membuat string yang bisa terdiri dari beberapa baris', 'Sintaks khusus untuk komentar multi-baris', 'Hanya boleh dipakai di dalam print', 'Membuat nilai bertipe bool'],
+  correct: 0,
+  explain: 'Untuk komentar multi-baris, gunakan <code>#</code> di setiap baris.',
+});
+mcq('t5', '7', {
+  q: 'Pada flowchart lulus/ulang, skor 74 berakhir di mana?',
+  options: ['Tampilkan Retry, lewat cabang Tidak', 'Tampilkan Pass, lewat cabang Ya', 'Tampilkan Pass, lewat cabang Tidak', 'Langsung ke Selesai tanpa output'],
+  correct: 0,
+  explain: '74 ≥ 75 hasilnya False, jadi alur mengikuti cabang Tidak, menampilkan Retry, lalu ke Selesai.',
+});
+cell('c-exit', '7', {
+  title: 'exit ticket',
+  code: 'print("85")\nprint(85)\nprint(type("85"))\nprint(type(85))',
+  expected: "85\n85\n<class 'str'>\n<class 'int'>",
+  guess: {
+    q: 'Apakah dua baris pertama output terlihat berbeda?',
+    options: ['Tidak, keduanya tampil <code>85</code>', 'Ya, baris pertama tampil <code>"85"</code> dengan kutip', 'Ya, baris kedua tampil <code>85.0</code>'],
+    correct: 0,
+    explain: 'Tampilannya sama; baru <code>type()</code> yang menunjukkan perbedaannya.',
+  },
+});
+
+/* ---------------- flowchart ---------------- */
+const fcTimers = [];
+function fcClear(){
+  fcTimers.splice(0).forEach(clearTimeout);
+  $$('#fc .lit').forEach(n => n.classList.remove('lit'));
+  $$('#fc .edge').forEach(e => e.setAttribute('marker-end', 'url(#ar)'));
+}
+function fcTrace(v){
+  fcClear();
+  const status = $('#fc-status');
+  if (!Number.isFinite(v) || v < 0 || v > 100) { status.textContent = 'Masukkan skor 0–100. Flowchart ini menganggap skornya sudah valid.'; return; }
+  const yes = v >= 75;
+  const seq = ['n-start', 'e-start', 'n-input', 'e-input', 'n-dec', yes ? 'e-yes' : 'e-no', yes ? 'l-yes' : 'l-no', yes ? 'n-pass' : 'n-retry', yes ? 'e-pass' : 'e-retry', 'n-end'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const msg = `Skor ${v}: ${v} ≥ 75? ${yes ? 'Ya' : 'Tidak'} → tampilkan ${yes ? 'Pass' : 'Retry'} → Selesai.`;
+  status.textContent = reduce ? msg : `Menelusuri skor ${v}…`;
+  seq.forEach((id, i) => {
+    const on = () => { const n = document.getElementById(id); n.classList.add('lit'); if (n.classList.contains('edge')) n.setAttribute('marker-end', 'url(#ar-lit)'); if (i === seq.length - 1) status.textContent = msg; };
+    reduce ? on() : fcTimers.push(setTimeout(on, i * 260));
+  });
+}
+$('#fc-run').addEventListener('click', () => fcTrace(parseFloat($('#fc-score').value)));
+$('#fc-score').addEventListener('keydown', e => { if (e.key === 'Enter') fcTrace(parseFloat(e.target.value)); });
+$$('[data-fc]').forEach(b => b.addEventListener('click', () => { $('#fc-score').value = b.dataset.fc; fcTrace(+b.dataset.fc); }));
+
+/* ---------------- progres penyelesaian (tanpa angka skor) ----------------
+   Skor tetap dihitung (totals) tetapi hanya dikirim ke Google Sheets untuk mentor, tidak pernah dirender. */
+function totals(){
+  return SECTIONS.map(sec => {
+    const ws = W.filter(w => w.sec === sec.id);
+    return {...sec, got: ws.reduce((a, w) => a + w.score(), 0), max: ws.reduce((a, w) => a + w.max, 0)};
+  });
+}
+// "dikerjakan" = soal sudah diperiksa/dijalankan minimal sekali, benar atau belum
+function attempted(w){ const s = item(w.id); return (s.attempts || 0) > 0 || s.choice != null || !!s.crit || !!s.ran || !!s.checked; }
+const secDone = id => W.filter(w => w.sec === id).every(attempted);
+const allDone = () => W.every(attempted);
+const CHECK_SVG = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4 4.8 9 10 3" fill="none" stroke="#FFFFFF" stroke-width="2.2"/></svg>';
+const ck = done => `<span class="ck${done ? ' on' : ''}" role="img" aria-label="${done ? 'sudah dikerjakan' : 'belum dikerjakan'}">${done ? CHECK_SVG : ''}</span>`;
+const firstName = () => (peserta ? peserta.nama.split(' ')[0] : '');
+let doneBefore = null; // status bagian sebelum perubahan terakhir, untuk menyalakan centang yang baru beres
+function updateProgress(){
+  const t = SECTIONS.map(sec => ({...sec, done: secDone(sec.id)}));
+  $('#toc-list').innerHTML = [
+    ...t.map(x => `<li><a href="#${x.anchor}"><span>${x.name}</span>${ck(x.done)}</a></li>`),
+    `<li><a href="#penutup"><span>Penutup</span></a></li>`,
+  ].join('');
+  renderMap();
+  const fresh = doneBefore ? t.filter(x => x.done && !doneBefore[x.id]) : [];
+  doneBefore = Object.fromEntries(t.map(x => [x.id, x.done]));
+  fresh.forEach(x => lightUp(x));
+  const store = aman.memori ? (SYNC_ON ? 'Jawabanmu dikirim ke mentor. Status di bar atas berubah menjadi “Tersimpan” setelah semuanya terkirim.' : 'Jawabanmu hanya ada di halaman ini.') : SYNC_ON ? 'Jawabanmu dikirim ke mentor. Status di bar atas berubah menjadi “Tersimpan” setelah semuanya terkirim.' : 'Jawabanmu tersimpan di browser ini.';
+  const skipped = W.filter(w => !attempted(w));
+  const nm = firstName();
+  $('#closing').innerHTML = skipped.length === W.length
+    ? `<p class="closing-big">Halaman ini menunggu di akhir${nm ? ', ' + esc(nm) : ''}.</p>
+       <p>Belum ada soal yang dicoba. Mulai saja dari yang pertama; urutannya bebas dan soal boleh dilewati.</p>
+       <button type="button" class="btn primary" data-go-skip>Mulai dari soal pertama</button>
+       <p class="note">${store}</p>`
+    : skipped.length
+    ? `<p class="closing-big">Mau coba lagi soal yang dilewati${nm ? ', ' + esc(nm) : ''}?</p>
+       <p>Tidak apa-apa kalau ada yang dilewati. Kadang soal terasa lebih mudah setelah mengerjakan bagian lain. Pilih soal mana saja di bawah, atau mulai dari yang pertama.</p>
+       <button type="button" class="btn primary" data-go-skip>Coba soal yang dilewati</button>
+       <ul class="skip-list">${skipped.map(w => `<li><a href="#soal-${w.id}"><span class="s">${esc(SECTIONS.find(s => s.id === w.sec).name)}</span><span>${esc(soalTitle(w))}</span></a></li>`).join('')}</ul>
+       <p class="note">Soal dianggap sudah dikerjakan setelah diperiksa atau dijalankan sekali, pas atau belum. ${store}</p>`
+    : `<p class="closing-big">Semua bagian sudah kamu kerjakan${nm ? ', ' + `<span class="nm"><span class="nm-t">${esc(nm)}</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5 C 20 1, 40 7, 60 3 S 90 5, 99 2" fill="none" stroke="#1C559C" stroke-width="2.4" stroke-linecap="round"/></svg></span>` : ''}.</p>
+       <p>Terima kasih sudah mencoba setiap soal sampai akhir, termasuk yang butuh beberapa kali percobaan. Begitulah cara belajar pemrograman: mencoba, membaca umpan balik, lalu memperbaiki. Catat bagian yang masih terasa sulit dan tanyakan di pertemuan berikutnya.</p>
+       <p class="note">${store}</p>`;
+}
+// garis tinta di bawah nama: lebar = lebar nama (em), ditumpuk ke belakang lewat margin negatif supaya tidak menambah teks atau menggeser baris
+function sizeInk(){
+  const t = $('#closing .nm-t'), svg = $('#closing .nm svg');
+  if (!t || !svg || !t.offsetWidth) return;
+  const w = (t.offsetWidth / parseFloat(getComputedStyle(t).fontSize)).toFixed(3) + 'em';
+  svg.style.width = w; svg.style.marginLeft = '-' + w;
+}
+addEventListener('resize', sizeInk);
+new MutationObserver(sizeInk).observe($('#closing'), {childList: true});
+if (document.fonts) document.fonts.ready.then(sizeInk);
+// centang bagian menyala (peta bagian di Mode Kuis dan daftar bagian di Mode Daftar)
+function lightUp(sec){
+  const a = $(`.qm[data-sec="${sec.id}"] .qm-ck`), b = $(`.toc a[href="#${sec.anchor}"] .ck`);
+  [a, b].forEach(el => {
+    if (!el || !el.offsetParent || !on()) return;
+    track(gsap.fromTo(el, {scale: .4}, {keyframes: [{scale: 1.3, duration: .25, ease: 'power2.out'}, {scale: 1, duration: .3, ease: 'back.out(2)'}], clearProps: 'transform'}));
+    confetti(el, 8, {power: .45});
+  });
+}
+
+function renderAll(){ W.forEach(w => w.render()); fcClear(); $('#fc-status').textContent = ''; updateProgress(); }
+
+/* ---------------- identitas peserta ---------------- */
+const ID_KEY = 'spi-p01-peserta-v1';
+const Q_KEY = 'spi-p01-antrean-v1';
+const PERTEMUAN = '01';
+const NOTE_MEM = 'Di halaman ini jawabanmu tidak tersimpan setelah halaman dimuat ulang, tapi tetap terkirim ke mentor. Jangan tutup tab di tengah latihan ya.';
+const SYNC_ON = typeof SHEETS_URL === 'string' && /^https?:\/\//.test(SHEETS_URL.trim());
+function uuid(){
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+// Mode memori (penyimpanan diblokir): ID dibuat dari nama + kode kelas supaya masuk ulang = baris Peserta yang sama.
+const normNama = n => cleanName(n).toLowerCase();
+function jsHash(str){ // cadangan tanpa crypto.subtle: dua hash FNV-1a 32-bit dengan seed berbeda, 16 hex
+  let a = 0x811c9dc5, b = 0x01000193 ^ 0xdeadbeef;
+  for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 0x85ebca6b); b ^= b >>> 13; }
+  return ((a >>> 0).toString(16).padStart(8, '0') + (b >>> 0).toString(16).padStart(8, '0'));
+}
+async function idDariNama(nama, kode){
+  const src = 'spi-p01|' + normNama(nama) + '|' + kode;
+  try {
+    if (crypto.subtle) {
+      const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(src)));
+      return 'n-' + [...d].slice(0, 16).map(x => x.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (e) {}
+  return 'n-' + jsHash(src);
+}
+function loadPeserta(){ try { const p = JSON.parse(aman.get(ID_KEY)); if (p && p.participant_id && p.nama) return p; } catch (e) {} return null; }
+let peserta = loadPeserta();
+function savePeserta(){ try { aman.set(ID_KEY, JSON.stringify(peserta)); } catch (e) {} }
+const cleanName = v => v.replace(/\s+/g, ' ').trim();
+const cleanKode = v => v.trim().toUpperCase().replace(/\s+/g, '-');
+function checkName(n){
+  if (n.length < 3) return 'Tulis nama lengkap, minimal 3 karakter.';
+  if (n.length > 60) return 'Nama terlalu panjang, maksimal 60 karakter.';
+  if (!/\p{L}/u.test(n)) return 'Nama harus berisi huruf.';
+  return '';
+}
+const checkKode = k => (k && !/^[A-Z0-9-]{1,20}$/.test(k) ? 'Kode kelas hanya berisi huruf, angka, dan tanda minus.' : '');
+function fieldMsg(input, msgEl, err, normal){
+  input.setAttribute('aria-invalid', err ? 'true' : 'false');
+  msgEl.textContent = err || normal; msgEl.classList.toggle('err', !!err);
+}
+const NAME_NOTE = '3–60 karakter, seperti di daftar hadir.', KODE_NOTE = 'Diberikan mentor di awal kelas. Kosongkan jika tidak ada.';
+function showGate(){
+  document.body.classList.add('need-id'); document.body.classList.remove('need-mode', 'mode-kuis', 'mode-daftar');
+  $('#gate').hidden = false; $('#pick').hidden = true; $('#who').hidden = true; $('#mode-sw').hidden = true;
+  $('#f-nama').value = ''; $('#f-kode').value = '';
+  fieldMsg($('#f-nama'), $('#f-nama-msg'), '', NAME_NOTE); fieldMsg($('#f-kode'), $('#f-kode-msg'), '', KODE_NOTE);
+  window.scrollTo(0, 0); $('#f-nama').focus();
+}
+function showPick(){
+  document.body.classList.remove('need-id'); document.body.classList.add('need-mode');
+  $('#gate').hidden = true; $('#pick').hidden = false; $('#mode-sw').hidden = true;
+  $('#who').hidden = false; $('#who-name').textContent = peserta.nama;
+  $('#pick-name').textContent = firstName();
+  window.scrollTo(0, 0); $('#pick-h').focus();
+}
+function showMain(){
+  document.body.classList.remove('need-id', 'need-mode');
+  $('#gate').hidden = true; $('#pick').hidden = true; $('#who').hidden = false; $('#mode-sw').hidden = false;
+  $('#who-name').textContent = peserta.nama; $('#who-name').title = peserta.nama + (peserta.kode_kelas ? ' · ' + peserta.kode_kelas : '');
+  $('#cover-hi').textContent = `Halo, ${firstName()}! Santai saja: tidak ada skor dan tidak ada batas waktu. Soal boleh dilewati dan dicoba lagi kapan pun, dan petunjuk selalu boleh dibuka.`;
+  setMode(view.mode);
+}
+$('#id-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const nama = cleanName($('#f-nama').value), kode = cleanKode($('#f-kode').value);
+  const en = checkName(nama), ek = checkKode(kode);
+  fieldMsg($('#f-nama'), $('#f-nama-msg'), en, NAME_NOTE); fieldMsg($('#f-kode'), $('#f-kode-msg'), ek, KODE_NOTE);
+  if (en || ek) { (en ? $('#f-nama') : $('#f-kode')).focus(); return; }
+  const pid = aman.memori ? await idDariNama(nama, kode) : uuid();
+  peserta = {participant_id: pid, nama, kode_kelas: kode, dibuat: new Date().toISOString(), seq: 0};
+  savePeserta();
+  emit('buka_sesi');
+  if (view) { showMain(); updateProgress(); focusStart(); } else showPick();
+});
+$('#who-x').addEventListener('click', () => {
+  if (!confirm(`Ganti nama akan memulai sesi baru dan menghapus jawaban di browser ini. Jawaban ${peserta.nama} yang sudah terkirim ke mentor tetap tersimpan. Lanjutkan?`)) return;
+  peserta = null; try { aman.remove(ID_KEY); } catch (e) {}
+  latihan = fresh(); try { aman.remove(KEY); } catch (e) {}
+  view = null; try { aman.remove(VIEW_KEY); } catch (e) {}
+  runtime = {}; doneBefore = null;
+  renderAll(); showGate();
+});
+
+/* ---------------- kirim ke Google Sheets (antrean offline) ----------------
+   Setiap event masuk antrean di localStorage dulu, baru dikirim. Event hanya dihapus dari antrean
+   setelah fetch selesai tanpa galat jaringan, jadi tidak ada yang hilang saat internet putus. */
+let qMem = null; // cadangan jika localStorage penuh
+function qGet(){ if (qMem) return qMem; try { const q = JSON.parse(aman.get(Q_KEY)); return Array.isArray(q) ? q : []; } catch (e) { return []; } }
+function qSet(q){ try { aman.set(Q_KEY, JSON.stringify(q)); qMem = null; } catch (e) { qMem = q; } }
+function snapshot(){
+  const t = totals();
+  return {
+    soal_dijawab: W.filter(attempted).length,
+    soal_benar: W.filter(w => w.score() === w.max).length,
+    skor: t.reduce((a, x) => a + x.got, 0),
+    skor_maks: t.reduce((a, x) => a + x.max, 0),
+    selesai: allDone(),
+    bagian: Object.fromEntries(t.map(x => [x.id, x.got])),
+  };
+}
+function emit(jenis, id){
+  if (!peserta) return;
+  peserta.seq = (peserta.seq || 0) + 1; savePeserta();
+  const w = id ? byId[id] : null, s = id ? item(id) : null;
+  const ev = {
+    eid: uuid(), seq: peserta.seq, waktu_klien: new Date().toISOString(),
+    participant_id: peserta.participant_id, nama: peserta.nama, kode_kelas: peserta.kode_kelas || '', pertemuan: PERTEMUAN,
+    jenis, id_soal: id || '', bagian: w ? w.sec : '',
+    benar: jenis === 'periksa' && w ? w.score() === w.max : null,
+    percobaan_ke: s ? (s.attempts || 0) : 0,
+    pakai_petunjuk: !!(s && s.hints),
+    lihat_contoh_jawaban: !!(s && (s.sawAns || s.sawExp)),
+    jawaban: w && w.answer ? String(w.answer(s)).slice(0, 5000) : '',
+    ringkasan: snapshot(),
+  };
+  if (SYNC_ON) { const q = qGet(); q.push(ev); qSet(q); setSync(); scheduleFlush(500); }
+  if (jenis === 'periksa' && allDone() && !latihan.selesaiDikirim) { latihan.selesaiDikirim = true; persist(); emit('selesai'); }
+}
+let flushing = false, flushTimer = null, backoff = 0, lastFail = false;
+function scheduleFlush(ms){ if (!SYNC_ON) return; clearTimeout(flushTimer); flushTimer = setTimeout(flush, ms); }
+async function flush(){
+  if (!SYNC_ON || flushing) return;
+  const q = qGet();
+  if (!q.length) { lastFail = false; setSync(); return; }
+  flushing = true; setSync();
+  const batch = []; let size = 0;
+  for (const ev of q) {
+    const n = JSON.stringify(ev).length;
+    if (batch.length && (batch.length >= 25 || size + n > 40000)) break; // Code.gs menolak > 50 KB
+    batch.push(ev); size += n;
+  }
+  let ok = false;
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+  try {
+    // no-cors + text/plain: tanpa preflight CORS yang tidak didukung Apps Script. Respons tidak bisa dibaca;
+    // fetch yang selesai tanpa galat jaringan dianggap terkirim (Code.gs menyaring event_id ganda).
+    await fetch(SHEETS_URL.trim(), {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({v: 1, token: SHEETS_TOKEN, events: batch}), signal: ctl.signal});
+    ok = true;
+  } catch (e) {}
+  clearTimeout(timer);
+  flushing = false;
+  if (ok) {
+    const sent = new Set(batch.map(e => e.eid));
+    qSet(qGet().filter(e => !sent.has(e.eid)));
+    lastFail = false; backoff = 0;
+    if (qGet().length) scheduleFlush(200);
+  } else {
+    lastFail = true; backoff = Math.min(60000, backoff ? backoff * 2 : 4000);
+    scheduleFlush(backoff);
+  }
+  setSync();
+}
+function setSync(){
+  const el = $('#sync'); let st, txt, tip;
+  if (!SYNC_ON) { st = 'local'; txt = aman.memori ? 'Hanya di halaman ini' : 'Tersimpan di browser ini'; tip = 'Mode lokal: jawaban tidak dikirim ke mentor.'; }
+  else if (!qGet().length) { st = 'ok'; txt = 'Tersimpan'; tip = 'Semua jawaban sudah terkirim ke mentor.'; }
+  else if (!navigator.onLine || lastFail) { st = 'wait'; txt = 'Menunggu koneksi'; tip = aman.memori ? 'Jawaban menunggu di halaman ini dan dikirim otomatis saat internet tersambung. Jangan tutup tab.' : 'Jawaban aman di browser ini dan dikirim otomatis saat internet tersambung.'; }
+  else { st = 'busy'; txt = 'Menyimpan…'; tip = 'Mengirim jawaban ke mentor.'; }
+  if (el.textContent !== txt) { el.dataset.s = st; el.textContent = txt; el.title = tip; }
+}
+addEventListener('online', () => { backoff = 0; lastFail = false; setSync(); flush(); });
+addEventListener('offline', setSync);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') flush(); });
+
+/* ---------------- tampilan: Kuis (satu soal per kartu) atau Daftar ----------------
+   Kedua tampilan memakai DOM dan state yang sama; Kuis hanya menyembunyikan kartu lain lewat CSS.
+   Jadi jawaban, event ke Sheets, dan progres identik di kedua tampilan. */
+const VIEW_KEY = 'spi-p01-tampilan-v1';
+function loadView(){ try { const v = JSON.parse(aman.get(VIEW_KEY)); if (v && (v.mode === 'kuis' || v.mode === 'daftar')) return v; } catch (e) {} return null; }
+let view = loadView();
+function saveView(){ try { aman.set(VIEW_KEY, JSON.stringify(view)); } catch (e) {} }
+// kartu: sampul, satu per soal (.task berisi widget; .task tanpa widget ikut kartu sebelumnya), penutup
+const CARDS = [];
+$$('main > .step').forEach(step => {
+  if (step.id === 'mulai' || step.id === 'penutup') { CARDS.push({key: step.id, step, tasks: [], sec: null}); return; }
+  $$(':scope > .pane > .task', step).forEach(t => {
+    const wEl = $('[data-w]', t);
+    if (wEl) {
+      t.id = 'soal-' + wEl.dataset.w; t.tabIndex = -1;
+      CARDS.push({key: wEl.dataset.w, step, tasks: [t], sec: step.dataset.sec, w: byId[wEl.dataset.w]});
+    } else if (CARDS.length) CARDS[CARDS.length - 1].tasks.push(t);
+  });
+});
+const cardIx = key => Math.max(0, CARDS.findIndex(c => c.key === key));
+const curCard = () => CARDS[view ? cardIx(view.key) : 0];
+const kuis = () => !!view && view.mode === 'kuis' && !document.body.classList.contains('need-id') && !document.body.classList.contains('need-mode');
+function soalTitle(w){
+  const c = CARDS.find(x => x.w === w); if (!c) return w.id;
+  const h = $('.task-h', c.tasks[0]);
+  if (h) return h.textContent.replace(/^S\d+(–S\d+)?\s*·\s*/, '').trim();
+  const same = CARDS.filter(x => x.step === c.step && x.w);
+  const base = $('h2', c.step).textContent.trim();
+  return same.length > 1 ? `${base}, soal ${same.indexOf(c) + 1}` : base;
+}
+function renderMap(){
+  if (!view) return;
+  const cur = curCard();
+  $('#qmap').innerHTML = SECTIONS.map(sec => {
+    const cs = CARDS.filter(c => c.sec === sec.id), here = cur.sec === sec.id, done = secDone(sec.id);
+    return `<li><button type="button" class="qm${here ? ' here' : ''}${done ? ' done' : ''}" data-sec="${sec.id}" aria-label="${esc(sec.name)}${done ? ', sudah dikerjakan' : ''}"${here ? ' aria-current="step"' : ''}>
+      <span class="qm-top"><span class="qm-n">${esc(sec.short)}</span><span class="qm-ck">${done ? CHECK_SVG : ''}</span></span>
+      <span class="qm-dots" aria-hidden="true">${cs.map(c => `<i class="${c === cur ? 'cur ' : ''}${attempted(c.w) ? 'did' : ''}"></i>`).join('')}</span></button></li>`;
+  }).join('');
+}
+function renderNav(){
+  const i = cardIx(view.key), c = CARDS[i];
+  const sec = SECTIONS.find(s => s.id === c.sec);
+  let pos;
+  if (c.key === 'mulai') pos = '<b>Sapaan</b>Mulai kapan pun kamu siap';
+  else if (c.key === 'penutup') pos = allDone() ? '<b>Penutup</b>Sampai jumpa di Pertemuan 02' : '<b>Penutup</b>Soal yang dilewati bisa dicoba lagi dari sini';
+  else { const cs = CARDS.filter(x => x.sec === c.sec); pos = `<b>${esc(sec.name)}</b>Soal ${cs.indexOf(c) + 1} dari ${cs.length} di bagian ini`; }
+  $('#qpos').innerHTML = pos;
+  $('#q-prev').disabled = i === 0;
+  const nx = $('#q-next');
+  nx.disabled = i === CARDS.length - 1;
+  nx.textContent = c.key === 'mulai' ? 'Mulai soal pertama' : i === CARDS.length - 2 ? 'Ke penutup' : 'Lanjut';
+}
+function applyCard(){
+  $$('main > .step.on, main .task.on').forEach(e => e.classList.remove('on'));
+  const c = curCard(); c.step.classList.add('on'); c.tasks.forEach(t => t.classList.add('on'));
+  renderMap(); renderNav(); sizeInk();
+}
+function focusStart(){ kuis() ? focusCard(curCard()) : $('#mulai h1').focus(); }
+function focusCard(c){
+  const t = c.key === 'mulai' ? $('h1', c.step) : c.key === 'penutup' ? $('h2', c.step) : c.tasks[0];
+  t && t.focus({preventScroll: true});
+}
+let cardAnim = null;
+function go(i, dir = 0){
+  i = Math.max(0, Math.min(CARDS.length - 1, i));
+  const c = CARDS[i];
+  view.key = c.key; saveView();
+  applyCard();
+  if (!kuis()) return;
+  window.scrollTo(0, 0);
+  cardAnim && cardAnim.progress(1);
+  cardAnim = dir && on() ? track(gsap.fromTo(c.step, {x: dir * 56, opacity: 0}, {x: 0, opacity: 1, duration: .5, ease: 'back.out(1.25)', clearProps: 'opacity,transform'})) : null;
+  focusCard(c);
+  if (c.key === 'penutup') celebrate();
+}
+const stepCard = d => go(cardIx(view.key) + d, d);
+function goToEl(el){
+  const i = CARDS.findIndex(c => c.tasks.includes(el) || c.step === el || c.tasks.some(t => t.contains(el)));
+  if (i < 0) return false;
+  if (kuis()) go(i, i >= cardIx(view.key) ? 1 : -1);
+  else { el.scrollIntoView({block: 'start', behavior: calm() ? 'auto' : 'smooth'}); (CARDS[i].tasks[0] || el).focus({preventScroll: true}); }
+  return true;
+}
+// kartu yang sedang terlihat di Mode Daftar (dipakai saat pindah ke Kuis)
+function visibleCard(){
+  const top = $('.top').offsetHeight + 24;
+  for (let i = 0; i < CARDS.length; i++) {
+    const el = CARDS[i].tasks[CARDS[i].tasks.length - 1] || CARDS[i].step;
+    if (el.getBoundingClientRect().bottom > top + 40) return i;
+  }
+  return 0;
+}
+function setMode(mode){
+  const was = document.body.classList.contains('mode-kuis') ? 'kuis' : document.body.classList.contains('mode-daftar') ? 'daftar' : null;
+  if (was === 'daftar' && mode === 'kuis') view.key = CARDS[visibleCard()].key;
+  view.mode = mode; saveView();
+  document.body.classList.toggle('mode-kuis', mode === 'kuis');
+  document.body.classList.toggle('mode-daftar', mode === 'daftar');
+  $$('#mode-sw [data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+  applyCard();
+  if (was === mode || !was) return;
+  if (mode === 'kuis') { window.scrollTo(0, 0); focusCard(curCard()); }
+  else { const c = curCard(); (c.tasks[0] || c.step).scrollIntoView({block: 'start'}); focusCard(c); }
+}
+$$('#pick [data-mode]').forEach(b => b.addEventListener('click', () => {
+  view = {mode: b.dataset.mode, key: 'mulai'}; saveView();
+  showMain(); window.scrollTo(0, 0); focusStart();
+}));
+$$('#mode-sw [data-mode]').forEach(b => b.addEventListener('click', () => { if (view.mode !== b.dataset.mode) setMode(b.dataset.mode); }));
+$('#q-prev').addEventListener('click', () => stepCard(-1));
+$('#q-next').addEventListener('click', () => stepCard(1));
+$('#qmap').addEventListener('click', e => {
+  const b = e.target.closest('.qm'); if (!b) return;
+  const i = CARDS.findIndex(c => c.sec === b.dataset.sec);
+  go(i, i >= cardIx(view.key) ? 1 : -1);
+});
+// panah kiri/kanan berpindah kartu, kecuali saat mengetik di kolom isian atau editor
+document.addEventListener('keydown', e => {
+  if (!kuis() || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+  e.preventDefault(); stepCard(e.key === 'ArrowRight' ? 1 : -1);
+});
+// geser di layar sentuh; tidak aktif di editor, output, flowchart, atau daftar yang bisa diseret
+let touch = null;
+$('#main').addEventListener('touchstart', e => {
+  touch = kuis() && e.touches.length === 1 && !e.target.closest('textarea, input, select, .editor, pre, .order, .fc-svg')
+    ? {x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now()} : null;
+}, {passive: true});
+$('#main').addEventListener('touchend', e => {
+  if (!touch) return;
+  const p = e.changedTouches[0], dx = p.clientX - touch.x, dy = p.clientY - touch.y;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > 1.6 * Math.abs(dy) && Date.now() - touch.t < 800) stepCard(dx < 0 ? 1 : -1);
+  touch = null;
+}, {passive: true});
+// tautan internal (#soal-..., #part-...) membuka kartunya di Mode Kuis
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || !view) return;
+  const el = document.getElementById(a.getAttribute('href').slice(1));
+  if (el && kuis() && goToEl(el)) e.preventDefault();
+});
+$('#closing').addEventListener('click', e => {
+  if (!e.target.closest('[data-go-skip]')) return;
+  const w = W.find(x => !attempted(x)); w && goToEl($('#soal-' + w.id));
+});
+// perayaan penutup: sekali per kunjungan, hanya saat semua bagian sudah dikerjakan
+let celebrated = false;
+function celebrate(){
+  if (celebrated || !allDone()) return;
+  celebrated = true;
+  const h = $('#closing .closing-big'); if (!h || !on()) return;
+  sizeInk();
+  const nm = $('.nm', h), ink = $(".nm svg path", h), tl = track(gsap.timeline());
+  tl.fromTo(h, {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: .5, ease: 'back.out(1.6)', clearProps: 'opacity,transform'}, .1);
+  if (nm && has('SplitText')) {
+    // nama masuk huruf demi huruf; kalimat lainnya tetap utuh dan terbaca sejak awal
+    const sp = SplitText.create($('.nm-t', nm), {type: 'chars'});
+    tl.from(sp.chars, {y: 18, opacity: 0, duration: .5, ease: 'back.out(2.2)', stagger: .04}, .3);
+    tl.call(() => sp.revert(), null, '>');
+  }
+  if (ink && has('DrawSVGPlugin')) tl.fromTo(ink, {drawSVG: '0%'}, {drawSVG: '100%', duration: .6, ease: 'power2.inOut'}, .5);
+  tl.call(() => { confetti(nm || h, 24, {power: 1.2, spread: 170}); }, null, .3);
+  tl.call(() => { const r = h.getBoundingClientRect(); confetti(h, 16, {x: Math.max(24, r.left - 12), y: r.top + r.height, angle: -60, spread: 50, power: 1.2}); }, null, .6);
+}
+new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && view && !kuis()) celebrate(); }), {threshold: .5}).observe($('#penutup'));
+
+/* ---------------- reset ---------------- */
+$$('[data-action=reset]').forEach(b => b.addEventListener('click', () => {
+  if (!confirm('Mulai dari awal? Semua jawaban dan kode di browser ini akan dihapus, dan kamu bisa mengerjakan semuanya lagi dari soal pertama. Yang sudah terkirim ke mentor tetap aman. Lanjutkan?')) return;
+  latihan = fresh(); try { aman.remove(KEY); } catch (e) {}
+  runtime = {};
+  renderAll();
+  emit('reset');
+  $('#main').focus();
+}));
+
+$$('img[data-logo]').forEach(im => { if (!im.getAttribute('src')) im.src = document.getElementById('logo-' + im.dataset.logo).src; });
+$('#cover-store').textContent = aman.memori ? (SYNC_ON ? 'Jawabanmu dikirim ke mentor.' : 'Jawabanmu hanya ada di halaman ini.') : SYNC_ON ? 'Jawabanmu tersimpan di browser ini dan dikirim ke mentor.' : 'Jawabanmu tersimpan di browser ini.';
+if (aman.memori) { const pm = $('#pick-mem'); pm.textContent = NOTE_MEM; pm.hidden = false; $('#reset-note').textContent = 'Menghapus semua jawaban dan kode di halaman ini.'; }
+$('#gate-store').textContent = aman.memori ? NOTE_MEM : SYNC_ON ? 'Jawaban dikirim ke Google Sheets mentor. Jika internet putus, jawaban menunggu di browser ini dan terkirim otomatis.' : 'Mode lokal: jawaban hanya tersimpan di browser ini.';
+renderAll();
+setSync();
+if (!peserta) showGate();
+else { emit('buka_sesi'); view ? showMain() : showPick(); }
+flush();
+// menu bar atas di layar sempit: tombol Menu membuka/menutup panel; Esc menutup dan fokus kembali ke tombol
+(() => {
+  const top = document.querySelector('.top'), btn = document.getElementById('menu-btn');
+  const set = open => { top.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', () => set(!top.classList.contains('menu-open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('menu-open')) { set(false); btn.focus(); } });
+  document.addEventListener('click', e => { if (top.classList.contains('menu-open') && !e.target.closest('.top') ) set(false); });
+  document.getElementById('mode-sw').addEventListener('click', e => { if (e.target.closest('[data-mode]')) set(false); });
+  matchMedia('(min-width:861px)').addEventListener('change', e => { if (e.matches) set(false); });
+})();
+window.__p01 = {W, totals, state: () => S(), peserta: () => peserta, antrean: () => qGet(),
+  mode: () => (view ? view.mode : null), card: () => (view ? curCard().key : null), cards: () => CARDS.map(c => c.key),
+  go: key => go(cardIx(key), 1)};
+})();
+</script>
+</body>
+</html>
