@@ -1,0 +1,10 @@
+# Exclude Vite source projects so Vercel does not auto-detect them as
+# separate "services"/monorepo apps. We only serve the already-built
+# static kelas.html / latihan.html files, never rebuild Vite here.
+pertemuan-01/kelas-src/
+pertemuan-02/kelas-src/
+pertemuan-03/kelas-src/
+
+# Belt-and-suspenders: node_modules is already gitignored per pertemuan-0N,
+# but exclude explicitly in case it ever gets committed locally.
+**/node_modules/

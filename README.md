@@ -42,7 +42,19 @@ Root repo ini murni static files (`index.html` + 3 folder `pertemuan-0N/`) — s
 
 File `netlify.toml` dan `vercel.json` minimal disertakan di root supaya kedua CLI di atas langsung mengenali ini sebagai static site tanpa command build, kalau Bagar mau pakai salah satunya.
 
+### Catatan Vercel: kenapa ada `.vercelignore`
+
+Setiap `pertemuan-0N/kelas-src/` punya `package.json` + `vite.config` sendiri (source sebelum di-build). Tanpa `.vercelignore`, Vercel auto-detect ketiga folder itu sebagai 3 "services"/app Vite terpisah (monorepo), lalu minta konfigurasi routing/binding tambahan — padahal kita cuma mau serve `kelas.html` yang sudah jadi (statis), bukan build ulang Vite di Vercel.
+
+Fix-nya dua bagian, keduanya sudah di-commit:
+- `.vercelignore` di root meng-exclude `pertemuan-0N/kelas-src/` dan `node_modules/` manapun, supaya Vercel tidak scan folder-folder itu sama sekali saat deploy.
+- `vercel.json` set `"framework": null` secara eksplisit (pin ke preset "Other"/static) supaya tidak ada auto-detect multi-app lagi, tanpa key `builds`/`services`/`rewrites` multi-app.
+
+Kalau sebelumnya project Vercel ini sempat ke-setup/ke-link dengan konfigurasi monorepo (3 services) dari percobaan import pertama, hapus/unlink project itu lalu **import ulang repo dari awal** (atau redeploy setelah pull perubahan ini) supaya Vercel baca ulang `.vercelignore` + `vercel.json` yang baru — pengaturan lama di dashboard tidak otomatis ter-reset hanya dengan push.
+
+`vercel` CLI tidak tersedia di environment kerja ini untuk simulasi `vercel build`/`--dry-run` lokal, jadi langkah di atas belum diverifikasi lewat CLI — cukup diverifikasi lewat isi `.vercelignore` dan dokumentasi resmi field `framework` di `vercel.json`. Bagar perlu coba redeploy di dashboard Vercel sendiri untuk konfirmasi akhir.
+
 ## Catatan
 
 - `pertemuan-01/latihan.html` dan `pertemuan-01/sheets/SETUP.md` memuat URL Google Apps Script (Sheets endpoint) untuk mencatat hasil latihan — perlakukan sebagai sensitif meski repo ini private.
-- `pertemuan-02` dan `pertemuan-03` belum punya `latihan.html` — beranda menampilkan tombol latihan dalam keadaan nonaktif untuk keduanya sampai tersedia.
+- Tombol "Latihan" di beranda (`index.html`) untuk sementara disembunyikan untuk semua pertemuan (termasuk Pertemuan 01) karena kontennya belum siap ditampilkan; file `latihan.html` tetap ada, cuma link-nya yang ditakeout dari beranda.
