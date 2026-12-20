@@ -13,7 +13,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: reduce)', () => { motion = false
 const dur = (d: number) => (motion ? d : 0);
 
 const SEL = '.lead, li, .body-l, .tbl:not(.symbols), .symbols tbody tr, .panel, .pillars > div, .cmds, .demo, .code-s, pre.out';
-const EXCLUDE = '.with-anim, .anim-frame, .interp, .demo';
+const EXCLUDE = '.with-anim, .anim-frame, .interp, .demo, .no-reveal';
 
 /** Blok yang muncul satu per tekanan →: elemen terluar yang cocok, urut DOM. Halaman beranimasi Remotion tidak punya blok. */
 export function collectBlocks(body: HTMLElement | null): HTMLElement[] {

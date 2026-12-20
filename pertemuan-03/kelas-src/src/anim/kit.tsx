@@ -39,6 +39,19 @@ export const pBack = (f: number, a: number, b: number, s = 1.4) => pw(f, a, b, E
 export const pLin = (f: number, a: number, b: number) => pw(f, a, b, (x) => x);
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
+/** Kurva reveal 0..1 yang digerbang oleh variabel animasi lain (mis. opacity diamond kondisi di
+ * dekatnya), supaya elemen "cabang tidak diambil" tidak pernah tampil SEBELUM elemen konteksnya
+ * (diamond, panah) mulai muncul. `speed` mempercepat rampingnya begitu gate mulai > 0. */
+export const gatedDim = (gateT: number, dim = 0.45, speed = 3) => Math.min(1, Math.max(0, gateT) * speed) * dim;
+
+/** Posisi kanonik "kotak nilai setup" di SAMPING OpChip (bukan di bawahnya) — dipakai di semua
+ * slide dengan pola pil banner + kotak nilai agar jaraknya konsisten dan tidak pernah bertabrakan
+ * dengan OpChip (lebar OpChip di slide-slide ini maksimum ~960, jadi x di sini selalu aman). */
+export const SETUP_BOX_X = 1480;
+export const SETUP_BOX_Y = 30;
+export const SETUP_BOX_W = 360;
+export const SETUP_BOX_H = 100;
+
 /** Bingkai komposisi. Saat diekspor ke MP4 (embedded=false) menampilkan label + judul seperti slide. */
 export const Frame: React.FC<{label: string; title: string; embedded?: boolean; children: React.ReactNode}> = ({label, title, embedded, children}) => (
   <AbsoluteFill style={{background: C.white, fontFamily: FONT, color: C.ink}}>
@@ -53,11 +66,12 @@ export const Frame: React.FC<{label: string; title: string; embedded?: boolean; 
   </AbsoluteFill>
 );
 
-/** Kotak / panel bergaya SPI. */
+/** Kotak / panel bergaya SPI. `autoWidth`: lebar menyesuaikan isi teks (minWidth=w) alih-alih lebar
+ * tetap — pakai ini saat teks bisa lebih panjang dari perkiraan, supaya tidak pernah terpotong. */
 export const Box: React.FC<{
   x: number; y: number; w: number; h: number; children?: React.ReactNode;
-  tone?: 'navy' | 'pale' | 'white' | 'ok' | 'bad' | 'muted'; style?: React.CSSProperties; dataName?: string; lit?: boolean;
-}> = ({x, y, w, h, children, tone = 'white', style, dataName, lit}) => {
+  tone?: 'navy' | 'pale' | 'white' | 'ok' | 'bad' | 'muted'; style?: React.CSSProperties; dataName?: string; lit?: boolean; autoWidth?: boolean;
+}> = ({x, y, w, h, children, tone = 'white', style, dataName, lit, autoWidth}) => {
   const tones: Record<string, React.CSSProperties> = {
     navy: {background: C.navy, color: C.white, border: `2px solid ${C.navy}`},
     pale: {background: C.pale2, color: C.navy, border: `2px solid ${C.pale}`},
@@ -71,9 +85,10 @@ export const Box: React.FC<{
       data-name={dataName}
       data-lit={lit ? '1' : '0'}
       style={{
-        position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 4,
+        position: 'absolute', left: x, top: y, ...(autoWidth ? {minWidth: w, width: 'max-content'} : {width: w}), height: h, borderRadius: 4,
         display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
         fontWeight: 700, fontSize: 36, boxSizing: 'border-box', padding: '0 20px',
+        overflowWrap: 'break-word', wordBreak: 'break-word',
         ...tones[tone], ...style,
       }}
     >
@@ -137,10 +152,16 @@ export const Screen: React.FC<{x: number; y: number; w: number; h: number; lines
   </div>
 );
 
-/** Pil kode kecil: baris Python yang sedang "dijalankan" oleh langkah animasi. */
+/** Pil kode kecil: baris Python yang sedang "dijalankan" oleh langkah animasi. Lebar menyesuaikan
+ * panjang teks aktual (minWidth=w, width=max-content) supaya teks lebih panjang tidak pernah
+ * terpotong; saat x tidak diberikan, selalu benar-benar center (translateX) berapa pun lebarnya. */
 export const OpChip: React.FC<{x?: number; y?: number; w: number; children: React.ReactNode}> = ({x, y = 10, w, children}) => (
-  <div style={{position: 'absolute', left: x ?? (1920 - w) / 2, top: y, width: w, background: C.navy2, borderRadius: 999, padding: '14px 28px', boxSizing: 'border-box',
-    fontFamily: MONO, fontSize: 32, color: '#F2F5F9', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap'}}>
+  <div style={{
+    position: 'absolute', top: y, minWidth: w, width: 'max-content', maxWidth: 1760,
+    ...(x === undefined ? {left: '50%', transform: 'translateX(-50%)'} : {left: x}),
+    background: C.navy2, borderRadius: 999, padding: '14px 28px', boxSizing: 'border-box',
+    fontFamily: MONO, fontSize: 32, color: '#F2F5F9', textAlign: 'center', fontWeight: 600, whiteSpace: 'nowrap',
+  }}>
     {children}
   </div>
 );

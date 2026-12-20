@@ -23,7 +23,7 @@ EXPECTED={
   'accumulate': (6,8,[1,1,2,4,5,6,6,6]),
   'whileBasic': (5,4,[1,2,3,5]),
   'whileMenu': (5,8,[1,1,2,2,3,3,3,5]),
-  'breakContinue': (7,6,[1,3,4,6,7,7]),
+  'breakContinue': (9,8,[1,3,4,5,6,8,9,9]),
 }
 
 async def main():

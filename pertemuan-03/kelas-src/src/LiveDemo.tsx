@@ -21,10 +21,15 @@ function loadPy(): Promise<any> {
     .then((py: any) => {
       py.runPython(`
 import sys, io, json, traceback
+def _no_input(prompt=''):
+    # Demo browser tidak punya stdin interaktif; tanpa ini input() memicu
+    # OSError: [Errno 29] I/O error (atau memanggil window.prompt sinkron
+    # yang MEMBEKUKAN tab). Raise EOFError bersih agar tertangkap & ditampilkan.
+    raise EOFError('input() tidak didukung pada demo browser ini -- lihat panel "Output yang diharapkan".')
 def run_code(src):
     out = io.StringIO(); old = (sys.stdout, sys.stderr); sys.stdout = sys.stderr = out; err = None
     try:
-        exec(compile(src, "<kode>", "exec"), {"__name__": "__main__"})
+        exec(compile(src, "<kode>", "exec"), {"__name__": "__main__", "input": _no_input})
     except SyntaxError as e:
         err = {"type": type(e).__name__, "msg": str(e.msg), "line": e.lineno}
     except BaseException as e:

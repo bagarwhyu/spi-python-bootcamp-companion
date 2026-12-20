@@ -61,23 +61,23 @@ const Example: React.FC<{id: string; code: string; output: string; lines: string
 };
 
 const PAGES: Page[] = [
-  {ref: 'S1', kind: '', title: 'Kontrol Alur: Keputusan & Loop', cover: true, body: () => null},
+  {ref: 'S1', kind: '', title: 'Conditional Statement and Loops', cover: true, body: () => null},
   {ref: 'S2', kind: 'Materi inti - bagian 1', title: 'Ulasan dan tujuan', body: () => (
     <div className="lead-wrap">
-      <p className="lead">Kita sudah bisa menyimpan skor; sekarang ajari Python mengambil keputusan dan mengulang operasi yang sama.</p>
-      <p className="lead muted">Telusuri sequence, seleksi, dan iterasi; pakai if/elif/else, for, while, break, dan continue; pilih kontrol yang tepat untuk setiap tugas.</p>
+      <p className="lead">Kita sudah bisa melakukan operasi pada variable, bagaimana jika kita ingin melakukan operasi itu berulang-ulang sebanyak 1000x? dan bagaimana jika kita ingin melakukan sebuah operasi dalam suatu kondisi tertentu? Jawabannya yaitu menggunakan conditional statement dan loop yang akan kita pelajari di bab ini.</p>
     </div>
   )},
   {ref: 'S3', kind: 'Materi inti - bagian 2', title: 'Tiga struktur kontrol', anim: 'threeControls', body: (ctx) => (
     <div className="with-anim lesson">
       <div className="anim-note">
-        <p className="body-l">Sequence: pernyataan berjalan berurutan. Seleksi: memilih jalur berdasarkan ekspresi. Iterasi: mengulang sebuah blok.</p>
-        <p className="body-l muted">Flowchart hanya representasi visual; yang benar-benar menentukan jalannya program adalah kode Python itu sendiri.</p>
+        <p className="body-l"><b>Sequence</b><br />pernyataan berjalan berurutan.</p>
+        <p className="body-l"><b>Selection</b><br />memilih jalur berdasarkan ekspresi.</p>
+        <p className="body-l"><b>Iteration</b><br />mengulang sebuah blok.</p>
       </div>
       {ctx.stage('threeControls')}
     </div>
   )},
-  {ref: 'S4', kind: 'Lab kode - bagian 1', title: 'Bandingkan dan bercabang', anim: 'ifElse', body: (ctx) => (
+  {ref: 'S4', kind: 'Lab kode - bagian 1', title: 'Conditional Statement', anim: 'ifElse', body: (ctx) => (
     <div className="with-anim lesson">
       <div className="anim-note">
         <Example id="s4"
@@ -89,7 +89,7 @@ const PAGES: Page[] = [
       {ctx.stage('ifElse')}
     </div>
   )},
-  {ref: 'S5', kind: 'Lab kode - bagian 2', title: 'Klasifikasikan nilai', anim: 'ifElifElse', body: (ctx) => (
+  {ref: 'S5', kind: 'Lab kode - bagian 2', title: 'Mengklasifikasikan Nilai', anim: 'ifElifElse', body: (ctx) => (
     <div className="with-anim lesson">
       <div className="anim-note">
         <Example id="s5"
@@ -114,12 +114,12 @@ const PAGES: Page[] = [
             <tr><td>90 - 100</td><td>A</td><td>Pass</td></tr>
           </tbody>
         </table>
-        <p className="body-l muted" style={{marginTop: 14, fontSize: 24}}>Sama seperti S5: urutan ambang (90, 80, 70) dari tangga elif adalah batas-batas zona ini. Tanya: apa yang terjadi jika urutannya dibalik? Mengapa -1 dan 101 harus ditolak sebelum diklasifikasi?</p>
+        <p className="body-l muted" style={{marginTop: 14, fontSize: 24}}>Sama seperti halaman 5: urutan ambang (90, 80, 70) dari tangga elif adalah batas-batas zona ini. Tanya: apa yang terjadi jika urutannya dibalik? Mengapa -1 dan 101 harus ditolak sebelum diklasifikasi?</p>
       </div>
       {ctx.stage('numberLine')}
     </div>
   )},
-  {ref: 'S7', kind: 'Lab kode - bagian 3', title: 'Ambil input dari pengguna', anim: 'inputDemo', body: (ctx) => (
+  {ref: 'S7', kind: 'Lab kode - bagian 3', title: 'Input Konsol', anim: 'inputDemo', body: (ctx) => (
     <div className="with-anim lesson">
       <div className="anim-note">
         <Example id="s7"
@@ -131,7 +131,7 @@ const PAGES: Page[] = [
       {ctx.stage('inputDemo')}
     </div>
   )},
-  {ref: 'S8', kind: 'Lab kode - bagian 4', title: 'for dan range', anim: 'forRange', body: (ctx) => (
+  {ref: 'S8', kind: 'Lab kode - bagian 4', title: 'For Loop', anim: 'forRange', body: (ctx) => (
     <div className="with-anim lesson">
       <div className="anim-note">
         <Example id="s8"
@@ -143,7 +143,16 @@ const PAGES: Page[] = [
       {ctx.stage('forRange')}
     </div>
   )},
-  {ref: 'S9', kind: 'Lab kode - bagian 5', title: 'for pada setiap data', anim: 'forListDict', body: (ctx) => (
+  {ref: 'S8-list', kind: 'Lab kode - bagian 4b', title: 'For Loop: iterasi langsung atas list', body: () => (
+    <div className="no-reveal">
+      <Example id="s8b"
+        code={'fruits = [\n    "Apel", "Jeruk", "Nangka", "Durian"\n]\nfor fruit in fruits:\n    print(fruit)'}
+        output={'Apel\nJeruk\nNangka\nDurian'}
+        lines={['Membuka list fruits.', 'Isi list: empat nama buah, dari Apel sampai Durian.', 'Menutup list; for langsung menyusuri ELEMENnya, bukan index/range.', 'Setiap iterasi mengikat fruit ke elemen berikutnya tanpa perlu range()/index.', 'Mencetak fruit yang sedang aktif.']}
+        concept="for item in list menyusuri ELEMEN list secara langsung -- berbeda dari for i in range(len(list)) yang menyusuri index satu per satu." />
+    </div>
+  )},
+  {ref: 'S9', kind: 'Lab kode - bagian 5', title: 'For pada setiap dictionary', anim: 'forListDict', body: (ctx) => (
     <div className="with-anim lesson">
       <div className="anim-note">
         <Example id="s9"
@@ -155,7 +164,7 @@ const PAGES: Page[] = [
       {ctx.stage('forListDict')}
     </div>
   )},
-  {ref: 'S10-S11', kind: 'Lab kode - bagian 6', title: 'Hitung data yang cocok + tabel telusur', anim: 'tallyTrace', body: (ctx) => (
+  {ref: 'S10-S11', kind: 'Lab kode - bagian 6', title: 'Hitung data yang cocok', anim: 'tallyTrace', body: (ctx) => (
     <div className="with-anim lesson">
       <div className="anim-note">
         <Example id="s10"
@@ -167,7 +176,7 @@ const PAGES: Page[] = [
       {ctx.stage('tallyTrace')}
     </div>
   )},
-  {ref: 'S12', kind: 'Lab kode - bagian 7', title: 'Akumulasi nilai dan jaga kasus kosong', anim: 'accumulate', body: (ctx) => (
+  {ref: 'S12', kind: 'Lab kode - bagian 7', title: 'Akumulasi nilai', anim: 'accumulate', body: (ctx) => (
     <div className="with-anim lesson">
       <div className="anim-note">
         <Example id="s11"
@@ -179,7 +188,7 @@ const PAGES: Page[] = [
       {ctx.stage('accumulate')}
     </div>
   )},
-  {ref: 'S13', kind: 'Lab kode - bagian 8', title: 'while: kondisi mengendalikan pengulangan', anim: 'whileBasic', body: (ctx) => (
+  {ref: 'S13', kind: 'Lab kode - bagian 8', title: 'while: berulang selama memenuhi kondisi', anim: 'whileBasic', body: (ctx) => (
     <div className="with-anim lesson">
       <div className="anim-note">
         <Example id="s12"
@@ -207,16 +216,16 @@ const PAGES: Page[] = [
     <div className="with-anim lesson">
       <div className="anim-note">
         <Example id="s14"
-          code={'for number in range(1, 7):\n    if number == 3:\n        continue\n    if number == 6:\n        break\n    print(number)'}
-          output={'1\n2\n4\n5'}
-          lines={['Menyusuri number dari 1 sampai 6.', 'Diuji tiap iterasi.', 'continue melompati SISA iterasi ini saja — number=3 tidak pernah dicetak, loop lanjut ke 4.', 'Diuji tiap iterasi yang masih berjalan.', 'break menghentikan SELURUH loop — number=6 tidak pernah dicetak, loop berakhir total.', 'Berjalan untuk 1, 2, 4, 5; tidak pernah tercapai untuk 3 atau 6.']}
-          concept="Jangan tertukar: continue = lewati putaran ini saja, break = keluar dari loop sepenuhnya." />
+          code={'for number in range(1, 5):\n    if number == 3:\n        continue\n    print(number)\nfor number in range(1, 5):\n    if number == 3:\n        break\n    print(number)'}
+          output={'1\n2\n4\n1\n2'}
+          lines={['Loop pertama: menyusuri number dari 1 sampai 4.', 'Diuji tiap iterasi.', 'continue melompati SISA iterasi ini saja — number=3 tidak pernah dicetak, loop lanjut ke 4.', 'Berjalan untuk 1, 2, 4 (output loop pertama).', 'Loop kedua: menyusuri number dari 1 sampai 4 lagi.', 'Diuji tiap iterasi.', 'break menghentikan SELURUH loop — number=3 tidak pernah dicetak, loop berakhir total di situ.', 'Berjalan untuk 1, 2 saja (output loop kedua); 4 tidak pernah tercapai karena loop sudah berhenti.']}
+          concept="continue di angka 3: melompati sisa iterasi (hasil 1, 2, 4). break di angka 3: keluar dari seluruh loop (hasil 1, 2). Jangan tertukar: continue = lewati putaran ini saja, break = keluar dari loop sepenuhnya." />
       </div>
       {ctx.stage('breakContinue')}
     </div>
   )},
   {ref: 'S16', kind: 'Materi inti - bagian 4', title: 'for versus while', body: () => (
-    <div>
+    <div className="no-reveal">
       <p className="body-l">Cocokkan kebutuhan pengulangan dengan sifat struktur yang paling sesuai.</p>
       <table className="tbl">
         <thead><tr><th>Kapan dipakai</th><th>Pilihan</th><th>Alasan</th></tr></thead>
@@ -226,6 +235,11 @@ const PAGES: Page[] = [
           <tr><td>Keduanya butuh mekanisme berhenti yang tepat</td><td><code>for</code> / <code>while</code></td><td>Tugas yang harus benar-benar selesai</td></tr>
         </tbody>
       </table>
+      <Example id="s15b"
+        code={'nilai = [85, 70, 75]\nfor n in nilai:\n    print(n)\n\nsisa = 100\nwhile sisa > 0:\n    sisa -= 30\n    print(sisa)'}
+        output={'85\n70\n75\n70\n40\n10\n-20'}
+        lines={['for LEBIH BAIK di sini: jumlah data (3 skor) sudah diketahui sebelumnya.', 'Menyusuri setiap n di nilai; jumlah iterasi otomatis = panjang list.', 'Mencetak setiap nilai.', 'while LEBIH BAIK di sini: belum tahu berapa kali pengurangan dibutuhkan sampai habis.', 'Diuji ulang sebelum setiap iterasi -- jumlah putaran tidak diketahui di awal.', 'sisa dikurangi tiap putaran.', 'Mencetak sisa setelah setiap pengurangan.']}
+        concept="for cocok untuk iterable yang sudah diketahui (list, range). while cocok saat pengulangan bergantung pada kondisi yang berubah, jumlah putarannya belum pasti di awal." />
     </div>
   )},
   {ref: 'S17', kind: 'Lab terpandu', title: 'Notebook Colab: grade_report.ipynb', body: () => (

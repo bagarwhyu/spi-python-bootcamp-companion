@@ -69,9 +69,9 @@ const PAGES: Page[] = [
   {ref: 'S1', kind: '', title: 'Tipe Data & Manipulasi Data', cover: true, body: () => null},
   {ref: 'S2', kind: 'Materi inti - bagian 1', title: 'Pengingat dan tujuan', body: () => (
     <div className="lead-wrap">
-      <p className="lead">Di Pertemuan 01, kita sudah kenal variabel dan empat tipe data dasar: teks (string), bilangan bulat (int), bilangan desimal (float), dan true/false (boolean) — namun satu variabel hanya menyimpan satu nilai, untuk satu siswa.</p>
+      <p className="lead">Di Pertemuan 01, kita sudah kenal variabel dan empat tipe data dasar: teks (<span className="term">string</span>), bilangan bulat (<span className="term">int</span>), bilangan desimal (<span className="term">float</span>), dan true/false (<span className="term">boolean</span>) — namun satu variabel hanya menyimpan satu nilai, untuk satu siswa.</p>
       <p className="lead">Bagaimana kalau kita punya 30 siswa? Variabel satu-satu jelas terlalu merepotkan, karena kita perlu membuat banyak variable.</p>
-      <p className="lead muted">Jawabannya ada di pertemuan ini: menyimpan banyak data sekaligus (list, tuple, set, dict), mengolah teks dan angka, mengubah satu tipe data ke tipe lain, dan membedakan mengganti variabel dengan mengubah isinya langsung.</p>
+      <p className="lead muted">Jawabannya ada di pertemuan ini: menyimpan banyak data sekaligus (<span className="term">list</span>, <span className="term">tuple</span>, <span className="term">set</span>, <span className="term">dict</span>), mengolah teks dan angka, mengubah satu tipe data ke tipe lain, dan membedakan mengganti variabel dengan mengubah isinya langsung.</p>
     </div>
   )},
   {ref: 'S3', kind: 'Materi inti - bagian 2', title: 'Method string: rapikan dan format', body: () => (

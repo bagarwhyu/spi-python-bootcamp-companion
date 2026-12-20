@@ -4,7 +4,7 @@
 // serentak dengan InterpreterReader (lihat lineMap di registry di bawah).
 import React from 'react';
 import {Easing, useCurrentFrame} from 'remotion';
-import {AnimProps, Arrow, Box, Burst, C, Caption, FONT, Frame, Lock, MONO, OpChip, clamp01, mix, p, pBack, pIn, pLin, pOut} from './kit';
+import {AnimProps, Arrow, Box, Burst, C, Caption, FONT, Frame, Lock, MONO, OpChip, SETUP_BOX_H, SETUP_BOX_W, SETUP_BOX_X, SETUP_BOX_Y, clamp01, gatedDim, mix, p, pBack, pIn, pLin, pOut} from './kit';
 
 const PI = Math.PI;
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -33,8 +33,8 @@ export const ThreeControls: React.FC<AnimProps> = ({embedded}) => {
         {[0, 1, 2].map((i) => (
           <div key={i} style={{position: 'absolute', left: 30 + i * 160, top: 40, width: 100, height: 72, borderRadius: 8, background: C.pale2, border: `2px solid ${C.blue}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: MONO, fontSize: 24, color: C.navy, fontWeight: 700}}>baris {i + 1}</div>
         ))}
-        <Arrow x1={160} y1={76} x2={210} y2={76} t={arrowT} />
-        <Arrow x1={320} y1={76} x2={370} y2={76} t={pOut(f, 10, 34)} />
+        <Arrow x1={136} y1={76} x2={186} y2={76} t={arrowT} />
+        <Arrow x1={296} y1={76} x2={344} y2={76} t={pOut(f, 10, 34)} />
         <div style={{position: 'absolute', left: 0, top: 150, width: 520, textAlign: 'center', fontWeight: 800, fontSize: 36, color: C.navy}}>Sequence</div>
         <div style={{position: 'absolute', left: 0, top: 200, width: 520, textAlign: 'center', fontSize: 26, color: C.muted}}>pernyataan berjalan berurutan</div>
       </div>
@@ -55,7 +55,7 @@ export const ThreeControls: React.FC<AnimProps> = ({embedded}) => {
         <svg width={480} height={230} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
           <path pathLength={1} d="M160,85 C40,85 40,220 240,220 C440,220 440,85 320,85" fill="none" stroke={C.blue} strokeWidth={6} strokeLinecap="round"
             strokeDasharray={1} strokeDashoffset={1 - Math.min(1, loopT)} />
-          <g transform={`translate(320 85) rotate(${-20 + spin * 0})`} opacity={loopT > 0.85 ? 1 : 0}><polygon points="0,0 -18,-10 -18,10" fill={C.blue} /></g>
+          <g transform={`translate(320 85) rotate(90)`} opacity={loopT > 0.85 ? 1 : 0}><polygon points="0,0 -18,-10 -18,10" fill={C.blue} /></g>
         </svg>
         <div style={{position: 'absolute', left: 0, top: 230, width: 480, textAlign: 'center', fontWeight: 800, fontSize: 36, color: C.navy}}>Iterasi</div>
         <div style={{position: 'absolute', left: 0, top: 280, width: 480, textAlign: 'center', fontSize: 26, color: C.muted}}>mengulang sebuah blok</div>
@@ -63,7 +63,7 @@ export const ThreeControls: React.FC<AnimProps> = ({embedded}) => {
       <Caption t={1} y={820}>
         {f > TC_STEPS[1] ? 'Panah melingkar balik ke blok yang sama — itulah iterasi (for, while)'
           : f > TC_STEPS[0] ? 'Belah ketupat bercabang — hanya satu jalur yang berjalan (if/elif/else)'
-          : 'Panah lurus: Python mengeksekusi baris berurutan dari atas; flowchart hanya representasi'}
+          : 'Panah lurus: Python mengeksekusi baris berurutan dari atas'}
       </Caption>
     </Frame>
   );
@@ -83,16 +83,16 @@ export const IfElse: React.FC<AnimProps> = ({embedded}) => {
   return (
     <Frame label="Lab kode · S4" title="Bandingkan dan bercabang" embedded={embedded}>
       <OpChip w={900}>{op}</OpChip>
-      <Box x={760} y={60} w={400} h={110} tone="pale" style={{opacity: t0, fontFamily: MONO, fontSize: 40}}>score = 75</Box>
+      <Box x={SETUP_BOX_X} y={SETUP_BOX_Y} w={SETUP_BOX_W} h={SETUP_BOX_H} tone="pale" style={{opacity: t0, fontFamily: MONO, fontSize: 36}}>score = 75</Box>
       <svg width={540} height={210} style={{position: 'absolute', left: 690, top: 220, overflow: 'visible'}}>
         <polygon points="270,10 470,100 270,190 70,100" fill={C.pale2} stroke={C.blue} strokeWidth={4} opacity={diaT} />
-        <text x={270} y={96} textAnchor="middle" fontSize={26} fontWeight={700} fill={C.navy}>score &gt;= 75 ?</text>
+        <text x={270} y={96} textAnchor="middle" fontSize={26} fontWeight={700} fill={C.navy} opacity={diaT}>score &gt;= 75 ?</text>
         <text x={270} y={128} textAnchor="middle" fontSize={24} fontWeight={700} fill={evalT > 0.5 ? C.ok : C.muted} opacity={evalT}>{evalT > 0.5 ? 'True' : ''}</text>
       </svg>
       <Arrow x1={960} y1={410} x2={700} y2={560} t={passT} color={C.ok} width={8} glow={passT} />
       <Arrow x1={960} y1={410} x2={1220} y2={560} t={evalT > 0 ? 0.55 : 0} color={C.muted} dashed opacity={1 - dimT * 0.55} />
       <Box x={480} y={570} w={440} h={120} tone="ok" style={{opacity: passT, fontFamily: MONO, fontSize: 38, boxShadow: passT > 0.1 ? GLOW(passT, '44,106,67') : 'none'}}>print("Pass")</Box>
-      <Box x={1000} y={570} w={440} h={120} tone="muted" style={{opacity: 0.55 - dimT * 0.3, fontFamily: MONO, fontSize: 36}}>print("Retry") — tidak jalan</Box>
+      <Box x={1000} y={570} w={440} h={120} tone="muted" style={{opacity: gatedDim(evalT, 1) * (0.55 - dimT * 0.3), fontFamily: MONO, fontSize: 36}}>print("Retry") — tidak jalan</Box>
       <Box x={760} y={740} w={400} h={110} tone="navy" style={{opacity: printT, fontFamily: MONO, fontSize: 38}}>print("Done")</Box>
       <Arrow x1={700} y1={690} x2={960} y2={760} t={doneT} />
       <Arrow x1={1220} y1={690} x2={960} y2={760} t={doneT * 0.4} dashed color={C.muted} />
@@ -124,7 +124,7 @@ export const IfElifElse: React.FC<AnimProps> = ({embedded}) => {
   return (
     <Frame label="Lab kode · S5" title="Tangga keputusan elif" embedded={embedded}>
       <OpChip w={960}>{op}</OpChip>
-      <Box x={1480} y={40} w={360} h={100} tone="pale" style={{opacity: scoreT, fontFamily: MONO, fontSize: 36}}>score = 85</Box>
+      <Box x={SETUP_BOX_X} y={SETUP_BOX_Y} w={SETUP_BOX_W} h={SETUP_BOX_H} tone="pale" style={{opacity: scoreT, fontFamily: MONO, fontSize: 36}}>score = 85</Box>
       {LAD_Y.map((y, i) => {
         const tst = testAt(i);
         const isWinner = i === 1;
@@ -134,7 +134,7 @@ export const IfElifElse: React.FC<AnimProps> = ({embedded}) => {
         return (
           <React.Fragment key={i}>
             <Box x={160} y={y} w={520} h={120} tone={isWinner && winT > 0.1 ? 'ok' : 'pale'}
-              style={{opacity: Math.max(tst, i <= 1 ? 1 : tst) * (1 - dim * 0.55), fontFamily: MONO, fontSize: 34,
+              style={{opacity: 1 - dim * 0.55, fontFamily: MONO, fontSize: 34,
                 boxShadow: isWinner && winT > 0.3 ? GLOW(winT, '44,106,67') : 'none'}}>{i < 3 ? LAD_LABEL[i] : 'else: (tidak pernah dicek)'}</Box>
             {checked && i < 3 && (
               <div style={{position: 'absolute', left: 710, top: y + 35, fontFamily: MONO, fontWeight: 800, fontSize: 32, color: resultTrue ? C.ok : C.bad, opacity: Math.min(1, (tst) * 2)}}>{resultTrue ? '→ True' : '→ False'}</div>
@@ -182,7 +182,7 @@ export const NumberLineGrades: React.FC<AnimProps> = ({embedded}) => {
           <div key={i} style={{position: 'absolute', left: nlX(lo), top: 52, width: nlX(hi) - nlX(lo), height: 46, background: col, opacity: 0.22 * zonesT, borderRadius: 4}} />
         ))}
         {bounds.map((b, i) => (
-          <div key={b} style={{position: 'absolute', left: nlX(b) - 2, top: 40, width: 4, height: 70, background: boundAt(i) > 0.05 ? C.navy : '#B9C6DA', opacity: Math.max(0.5, boundAt(i))}} />
+          <div key={b} style={{position: 'absolute', left: nlX(b) - 2, top: 40, width: 4, height: 70, background: boundAt(i) > 0.05 ? C.navy : '#B9C6DA', opacity: boundAt(i)}} />
         ))}
         {bounds.map((b, i) => (
           <Tag key={b} x={nlX(b) - 50} y={10} w={100} size={26} opacity={boundAt(i)} color={C.navy}>{b}</Tag>
@@ -198,11 +198,11 @@ export const NumberLineGrades: React.FC<AnimProps> = ({embedded}) => {
         )}
       </div>
       <Caption t={1} y={760}>
-        {activeB === 3 ? 'Sama seperti S5: elif score>=90 diuji PERTAMA — kalau tidak, ambang 90 akan tertimpa oleh elif di bawahnya'
+        {activeB === 3 ? 'Sama seperti halaman 5: elif score>=90 diuji PERTAMA — kalau tidak, ambang 90 akan tertimpa oleh elif di bawahnya'
           : activeB === 2 ? '75-79 dan 80-89 sama-sama Pass, tapi nilai hurufnya beda — dua aturan terpisah, jangan dicampur'
           : activeB === 1 ? '70-74 dan 75-79 sama-sama nilai C, tapi status lulusnya beda: hanya >=75 yang Pass'
           : activeB === 0 ? 'Di bawah 70: nilai D dan status Retry'
-          : 'Lima zona skor; batasnya persis angka yang diuji tiap elif di S5 (70, 75, 80, 90)'}
+          : 'Lima zona skor; batasnya persis angka yang diuji tiap elif di halaman 5 (70, 75, 80, 90)'}
       </Caption>
     </Frame>
   );
@@ -219,6 +219,7 @@ export const InputDemo: React.FC<AnimProps> = ({embedded}) => {
   const boxT = pOut(f, 0, 20);
   const branchT = p(f, 90, 118);
   const printT = p(f, 140, 165);
+  const condT = p(f, 70, 90);
   const op = f > IN_STEPS[2] ? 'print(name, "Pass")' : f > IN_STEPS[1] ? 'score = int(input(...))  → 75' : f > IN_STEPS[0] ? 'name = input(...)  → "Andi"' : 'menunggu input pengguna';
   return (
     <Frame label="Lab kode · S7" title="Mengetik input, lalu bercabang" embedded={embedded}>
@@ -235,14 +236,14 @@ export const InputDemo: React.FC<AnimProps> = ({embedded}) => {
           {scoreChars.slice(0, Math.max(0, typedScore)).join('')}<span style={{opacity: f % 30 < 15 && typedScore < scoreChars.length && f > 50 ? 1 : 0}}>|</span>
         </div>
       </div>
-      <svg width={540} height={210} style={{position: 'absolute', left: 690, top: 260, overflow: 'visible'}}>
-        <polygon points="270,10 470,100 270,190 70,100" fill={C.pale2} stroke={C.blue} strokeWidth={4} opacity={p(f, 70, 90)} />
+      <svg width={540} height={210} style={{position: 'absolute', left: 690, top: 260, overflow: 'visible', opacity: condT}}>
+        <polygon points="270,10 470,100 270,190 70,100" fill={C.pale2} stroke={C.blue} strokeWidth={4} />
         <text x={270} y={100} textAnchor="middle" fontSize={26} fontWeight={700} fill={C.navy}>score &gt;= 75 ?</text>
       </svg>
       <Arrow x1={960} y1={450} x2={700} y2={600} t={branchT} color={C.ok} width={8} glow={branchT} />
       <Arrow x1={960} y1={450} x2={1220} y2={600} t={Math.min(branchT, 0.9) * 0.5} dashed color={C.muted} />
       <Box x={480} y={610} w={440} h={120} tone="ok" style={{opacity: branchT, fontFamily: MONO, fontSize: 36, boxShadow: branchT > 0.1 ? GLOW(branchT, '44,106,67') : 'none'}}>print(name,"Pass")</Box>
-      <Box x={1000} y={610} w={440} h={120} tone="muted" style={{opacity: 0.5, fontFamily: MONO, fontSize: 34}}>print(name,"Retry")</Box>
+      <Box x={1000} y={610} w={440} h={120} tone="muted" style={{opacity: gatedDim(condT, 0.5), fontFamily: MONO, fontSize: 34}}>print(name,"Retry")</Box>
       <Caption t={1} y={800}>
         {f > IN_STEPS[2] ? 'Output: Andi Pass. Contoh ini menganggap pengguna selalu mengetik bilangan bulat yang valid'
           : f > IN_STEPS[1] ? 'int(input(...)) mengonversi teks "75" menjadi angka 75 agar bisa dibandingkan'
@@ -437,11 +438,11 @@ export const Accumulate: React.FC<AnimProps> = ({embedded}) => {
         <text x={310} y={118} textAnchor="middle" fontSize={24} fontWeight={700} fill={C.navy}>len(scores) &gt; 0 ?</text>
       </svg>
       <Arrow x1={960} y1={560} x2={850} y2={690} t={guardT} color={C.ok} width={7} glow={guardT} />
-      <Arrow x1={960} y1={560} x2={1120} y2={690} t={Math.min(guardT, 0.9) * 0.4} dashed color={C.muted} />
-      <Box x={620} y={700} w={520} h={130} tone="ok" style={{opacity: avgT, fontFamily: MONO, fontSize: 34, boxShadow: avgT > 0.1 ? GLOW(avgT, '44,106,67') : 'none'}}>round(total/len(scores),2) → 76.67</Box>
-      <Box x={1180} y={700} w={420} h={130} tone="muted" style={{opacity: 0.45, fontFamily: MONO, fontSize: 32}}>print("No scores")</Box>
+      <Arrow x1={960} y1={560} x2={1340} y2={690} t={Math.min(guardT, 0.9) * 0.4} dashed color={C.muted} />
+      <Box x={620} y={700} w={460} h={130} autoWidth tone="ok" style={{opacity: avgT, fontFamily: MONO, fontSize: 34, boxShadow: avgT > 0.1 ? GLOW(avgT, '44,106,67') : 'none'}}>round(total/len(scores),2) → 76.67</Box>
+      <Box x={1340} y={700} w={370} h={130} tone="muted" style={{opacity: gatedDim(guardT, 0.45), fontFamily: MONO, fontSize: 32}}>print("No scores")</Box>
       <Caption t={1} y={870}>
-        {f > AC_STEPS[4] ? 'Output: 76.67. Pengaman len(scores) > 0 mencegah ZeroDivisionError saat list kosong'
+        {f > AC_STEPS[4] ? 'Output: 76.67.'
           : f > AC_STEPS[3] ? 'len(scores) > 0 bernilai True (ada 3 skor), jadi rata-rata boleh dihitung'
           : n > 0 ? `total += score pada iterasi ke-${n}: ${fromTotal} + ${AC_SCORES[n - 1]} = ${toTotal}`
           : 'total dimulai 0; tanpa pengaman, list kosong akan membagi dengan nol'}
@@ -513,12 +514,6 @@ export const WhileMenu: React.FC<AnimProps> = ({embedded}) => {
         {phase >= 2 && <div style={{opacity: pOut(f, 150, 170), fontFamily: MONO, fontSize: 30, color: C.muted}}>choice sekarang "0" → while choice != "0" bernilai False</div>}
         {phase >= 3 && <div style={{opacity: pOut(f, 210, 230), fontFamily: MONO, fontSize: 36, background: C.pale2, color: C.navy, border: `2px solid ${C.navy}`, borderRadius: 8, padding: '14px 24px'}}>Goodbye  (di LUAR loop, selalu dicetak)</div>}
       </div>
-      <div style={{position: 'absolute', left: 1460, top: 70, width: 340, opacity: setupT}}>
-        <svg width={340} height={280} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-          <path pathLength={1} d="M170,30 C40,30 40,230 170,230 C300,230 300,30 230,30" fill="none" stroke={C.blue} strokeWidth={6} strokeLinecap="round" strokeDasharray={1} strokeDashoffset={1 - clamp01(phase >= 0 && phase < 2 ? 0.7 : phase >= 2 ? 1 : 0)} />
-        </svg>
-        <div style={{position: 'absolute', left: 0, top: 290, width: 340, textAlign: 'center', fontSize: 22, color: C.muted}}>jumlah iterasi tidak diketahui di awal</div>
-      </div>
       <Caption t={1} y={840}>
         {phase === 3 ? 'Goodbye dicetak sekali, di luar loop — tidak peduli berapa kali menu berulang sebelumnya'
           : phase === 2 ? 'choice == "0": loop berhenti karena kondisi while sekarang False'
@@ -531,53 +526,86 @@ export const WhileMenu: React.FC<AnimProps> = ({embedded}) => {
 };
 
 /* ============================================================ 12. break & continue (S15) — paling penting */
-const BC_X0 = 160, BC_W = 1600;
-const bcX = (v: number) => BC_X0 + ((v - 1) / 5) * BC_W;
-const BC_STEPS = [24, 60, 100, 140, 175, 210, 250];
+const bcX = (v: number, total: number) => 160 + ((v - 1) / (total - 1)) * 1600;
+const BC_STEPS = [20, 55, 90, 125, 160, 195, 230, 265, 305];
 export const BreakContinue: React.FC<AnimProps> = ({embedded}) => {
   const f = useCurrentFrame();
+  const S = BC_STEPS;
   const lineT = pOut(f, 0, 20);
-  // nomor yang sedang diuji sepanjang 1..6
-  const n = f >= BC_STEPS[6] ? 6 : f > BC_STEPS[5] ? 5 : f > BC_STEPS[4] ? 4 : f > BC_STEPS[3] ? 3 : f > BC_STEPS[2] ? 2 : f > BC_STEPS[1] ? 1 : 0;
-  const skipT = n === 3 ? pBack(f, 100, 140, 1.6) : 1;
-  const breakT = n === 6 ? p(f, BC_STEPS[5], BC_STEPS[6]) : 1;
-  const printed = [1, 2, 4, 5];
-  const printedUpTo = (v: number) => {
-    const order: Record<number, number> = {1: BC_STEPS[0], 2: BC_STEPS[1], 4: BC_STEPS[3], 5: BC_STEPS[4]};
+  const step = f >= S[8] ? 9 : f > S[7] ? 8 : f > S[6] ? 7 : f > S[5] ? 6 : f > S[4] ? 5 : f > S[3] ? 4 : f > S[2] ? 3 : f > S[1] ? 2 : f > S[0] ? 1 : 0;
+  const round2On = step >= 6;
+  // Loop 1 (continue): angka yang sedang diuji sepanjang 1..4
+  const n1 = step >= 5 ? 4 : step === 4 ? 3 : step === 3 ? 2 : step === 2 ? 1 : 0;
+  const skipT = step === 4 ? pBack(f, S[2], S[3], 1.6) : 1;
+  const printed1UpTo = (v: number) => {
+    const order: Record<number, number> = {1: S[1], 2: S[2], 4: S[4]};
     return f > (order[v] ?? 999999);
   };
-  const op = n === 6 ? 'if number == 6: break' : n === 3 ? 'if number == 3: continue' : n > 0 ? `print(number) → ${n}` : 'for number in range(1, 7):';
+  // Loop 2 (break): angka yang sedang diuji sepanjang 1..3
+  const n2 = step >= 9 ? 3 : step === 8 ? 2 : step === 7 ? 1 : 0;
+  const breakT = step === 9 ? p(f, S[7], S[8]) : 1;
+  const printed2UpTo = (v: number) => {
+    const order: Record<number, number> = {1: S[6], 2: S[7]};
+    return f > (order[v] ?? 999999);
+  };
+  const op = !round2On
+    ? (n1 === 3 ? 'if number == 3: continue' : n1 > 0 ? `print(number) → ${n1}` : 'for number in range(1, 5):  # loop 1')
+    : (n2 === 3 ? 'if number == 3: break' : n2 > 0 ? `print(number) → ${n2}` : 'for number in range(1, 5):  # loop 2');
   return (
     <Frame label="Lab kode · S15" title="continue melompat, break berhenti" embedded={embedded}>
-      <OpChip w={1100}>{op}</OpChip>
-      <div style={{position: 'absolute', left: 0, top: 160, width: 1920, height: 160, opacity: lineT}}>
-        <div style={{position: 'absolute', left: BC_X0, top: 70, width: BC_W, height: 8, background: C.pale, borderRadius: 4}} />
-        {[1, 2, 3, 4, 5, 6].map((v) => {
-          const isSkip = v === 3; const isBreak = v === 6;
-          const active = n === v;
-          const already = n > v || (n === v && v !== 3 && v !== 6);
-          const col = isSkip && n >= 3 ? C.bad : isBreak && n >= 6 ? '#6B2B2B' : printedUpTo(v) ? C.ok : C.navy;
+      <OpChip w={1200}>{op}</OpChip>
+      <div style={{position: 'absolute', left: 0, top: 90, width: 1920, textAlign: 'center', fontFamily: MONO, fontWeight: 800, fontSize: 28, color: C.navy, opacity: lineT}}>Loop 1 · continue</div>
+      <div style={{position: 'absolute', left: 0, top: 130, width: 1920, height: 150, opacity: lineT}}>
+        <div style={{position: 'absolute', left: 160, top: 70, width: 1600, height: 8, background: C.pale, borderRadius: 4}} />
+        {[1, 2, 3, 4].map((v) => {
+          const isSkip = v === 3;
+          const x = bcX(v, 4);
+          const col = isSkip && n1 >= 3 ? C.bad : printed1UpTo(v) ? C.ok : C.navy;
           return (
             <React.Fragment key={v}>
-              <div style={{position: 'absolute', left: bcX(v) - 7, top: 55, width: 14, height: 38, background: col, borderRadius: 3, opacity: active ? 1 : 0.85,
-                transform: isSkip && n === 3 ? `translateY(${mix(skipT, 0, -60)}px) scale(${1 - skipT * 0.3})` : isBreak && n === 6 ? `scale(${1 - breakT * 0.5})` : 'none'}} />
-              <Tag x={bcX(v) - 46} y={100} w={92} size={30} color={col} opacity={isSkip && n === 3 ? 1 - skipT : isBreak && n === 6 ? 1 - breakT * 0.6 : 1}>{v}</Tag>
+              <div style={{position: 'absolute', left: x - 7, top: 55, width: 14, height: 38, background: col, borderRadius: 3, opacity: n1 === v ? 1 : 0.85,
+                transform: isSkip && n1 === 3 ? `translateY(${mix(skipT, 0, -50)}px) scale(${1 - skipT * 0.3})` : 'none'}} />
+              <Tag x={x - 46} y={100} w={92} size={30} color={col} opacity={isSkip && n1 === 3 ? 1 - skipT : 1}>{v}</Tag>
             </React.Fragment>
           );
         })}
       </div>
-      <div style={{position: 'absolute', left: 0, top: 420, width: 1920, display: 'flex', justifyContent: 'center', gap: 20}}>
-        {printed.map((v) => (
-          <div key={v} style={{width: 110, height: 110, borderRadius: 10, border: `3px solid ${printedUpTo(v) ? C.ok : C.pale}`, background: printedUpTo(v) ? C.okBg : '#fff',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: MONO, fontSize: 44, fontWeight: 800, color: printedUpTo(v) ? C.ok : '#CBD5E3'}}>{printedUpTo(v) ? v : ''}</div>
+      <div style={{position: 'absolute', left: 0, top: 290, width: 1920, display: 'flex', justifyContent: 'center', gap: 18, opacity: lineT}}>
+        {[1, 2, 4].map((v) => (
+          <div key={v} style={{width: 86, height: 86, borderRadius: 10, border: `3px solid ${printed1UpTo(v) ? C.ok : C.pale}`, background: printed1UpTo(v) ? C.okBg : '#fff',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: MONO, fontSize: 36, fontWeight: 800, color: printed1UpTo(v) ? C.ok : '#CBD5E3'}}>{printed1UpTo(v) ? v : ''}</div>
         ))}
       </div>
-      <div style={{position: 'absolute', left: 0, top: 600, width: 1920, textAlign: 'center', fontFamily: MONO, fontSize: 26, color: C.muted, opacity: n >= 2 ? 1 : 0}}>Output tercetak: 1, 2, 4, 5</div>
-      <Caption t={1} y={850}>
-        {n === 6 ? 'break menghentikan SELURUH loop seketika — tidak ada "lanjut ke angka berikutnya", loop langsung selesai'
-          : n === 3 ? 'continue hanya melompati SISA iterasi angka ini (print tidak dijalankan) lalu loop LANJUT ke angka 4'
-          : n === 5 ? 'Angka 5 dicetak normal — belum menyentuh number == 6'
-          : n > 0 ? `Angka ${n} tidak memicu continue atau break, jadi print(number) berjalan normal`
+      <div style={{position: 'absolute', left: 0, top: 410, width: 1920, textAlign: 'center', fontFamily: MONO, fontWeight: 800, fontSize: 28, color: round2On ? C.navy : '#CBD5E3'}}>Loop 2 · break</div>
+      <div style={{position: 'absolute', left: 0, top: 450, width: 1920, height: 150, opacity: round2On ? 1 : 0.28}}>
+        <div style={{position: 'absolute', left: 160, top: 70, width: 1600, height: 8, background: C.pale, borderRadius: 4}} />
+        {[1, 2, 3].map((v) => {
+          const isBreak = v === 3;
+          const x = bcX(v, 3);
+          const col = isBreak && n2 >= 3 ? '#6B2B2B' : printed2UpTo(v) ? C.ok : C.navy;
+          return (
+            <React.Fragment key={v}>
+              <div style={{position: 'absolute', left: x - 7, top: 55, width: 14, height: 38, background: col, borderRadius: 3, opacity: n2 === v ? 1 : 0.85,
+                transform: isBreak && n2 === 3 ? `scale(${1 - breakT * 0.5})` : 'none'}} />
+              <Tag x={x - 46} y={100} w={92} size={30} color={col} opacity={isBreak && n2 === 3 ? 1 - breakT * 0.6 : 1}>{v}</Tag>
+            </React.Fragment>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', left: 0, top: 610, width: 1920, display: 'flex', justifyContent: 'center', gap: 18, opacity: round2On ? 1 : 0}}>
+        {[1, 2].map((v) => (
+          <div key={v} style={{width: 86, height: 86, borderRadius: 10, border: `3px solid ${printed2UpTo(v) ? C.ok : C.pale}`, background: printed2UpTo(v) ? C.okBg : '#fff',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: MONO, fontSize: 36, fontWeight: 800, color: printed2UpTo(v) ? C.ok : '#CBD5E3'}}>{printed2UpTo(v) ? v : ''}</div>
+        ))}
+      </div>
+      <div style={{position: 'absolute', left: 0, top: 735, width: 1920, textAlign: 'center', fontFamily: MONO, fontSize: 24, color: C.muted}}>Output: 1, 2, 4  ·  lalu  1, 2</div>
+      <Caption t={1} y={840}>
+        {step >= 9 ? 'break menghentikan SELURUH loop seketika — angka 3 TIDAK PERNAH dicetak di loop kedua, loop langsung selesai'
+          : step === 8 ? 'Angka 2 dicetak normal pada loop kedua — belum menyentuh number == 3'
+          : step === 7 ? 'Loop kedua dimulai lagi dari number = 1 (loop yang terpisah dari loop pertama)'
+          : step === 6 ? 'Loop pertama selesai (output 1, 2, 4) — sekarang bandingkan dengan break'
+          : step === 4 ? 'continue hanya melompati SISA iterasi angka ini (print tidak dijalankan), lalu loop LANJUT ke angka 4'
+          : step >= 2 ? `Angka ${n1} tidak memicu continue, jadi print(number) berjalan normal`
           : 'Jangan tertukar: continue = lewati satu putaran ini saja; break = keluar dari loop sepenuhnya'}
       </Caption>
     </Frame>
@@ -602,5 +630,5 @@ export const ANIMS: AnimMeta[] = [
   meta('accumulate', 'Akumulasi + jaga kosong', Accumulate, AC_STEPS, ['setup', '+85', '+70', '+75', 'cek kosong', 'rata-rata'], [1, 1, 2, 4, 5, 6, 6, 6]),
   meta('whileBasic', 'while dasar', WhileBasic, WB_STEPS, ['attempt=1', 'attempt 1', 'attempt 2', 'attempt 3', 'attempt 4 False'], [1, 2, 3, 5]),
   meta('whileMenu', 'while loop menu', WhileMenu, WM_STEPS, ['mulai', 'ketik 1', 'Hello!', 'ketik 0, keluar', 'Goodbye'], [1, 1, 2, 2, 3, 3, 3, 5]),
-  meta('breakContinue', 'break & continue', BreakContinue, BC_STEPS, ['mulai', '1', '2', 'continue 3', '4', '5', 'break 6'], [1, 3, 4, 6, 7, 7]),
+  meta('breakContinue', 'break & continue', BreakContinue, BC_STEPS, ['mulai continue', '1', '2', 'skip 3', '4', 'mulai break', '1', '2', 'berhenti di 3'], [1, 3, 4, 5, 6, 8, 9, 9]),
 ];

@@ -96,7 +96,7 @@ async def main():
         assert s['read'] == 5 and info['line'] == 5 and info['completed'] == 4, (s, info)
 
         # S17 lab Colab (23 baris, tanpa animasi): panel harus scroll dan mata tetap terlihat
-        await page.evaluate('window.__kelas.goto(15)')
+        await page.evaluate('window.__kelas.goto(16)')
         await settle(page, 400)
         s = await page.evaluate(STATE)
         assert s['rows'] == 23, s
@@ -114,10 +114,10 @@ async def main():
         panel = await page.evaluate("(()=>{const b=document.querySelector('.breakdown');return [b.scrollHeight,b.clientHeight,b.scrollTop]})()")
         assert panel[0] > panel[1] and panel[2] > 0, ('S17 panel tidak scroll', panel)
 
-        # S15 break/continue (6 baris + anim 7 langkah): lineMap [1,3,4,6,7,7] melompat lebih dari 1 langkah per baris
-        await page.evaluate('window.__kelas.goto(13)')
+        # S15 break/continue (8 baris + anim 9 langkah): lineMap [1,3,4,5,6,8,9,9] melompat lebih dari 1 langkah per baris
+        await page.evaluate('window.__kelas.goto(14)')
         await settle(page, 400)
-        want = [(1, 1), (2, 3), (3, 4), (4, 6), (5, 7), (6, 7)]
+        want = [(1, 1), (2, 3), (3, 4), (4, 5), (5, 6), (6, 8), (7, 9), (8, 9)]
         for i, (rd, st) in enumerate(want, 1):
             await press(page)
             info = await wait_idle(page)

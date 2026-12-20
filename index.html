@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPI Python Bootcamp — Companion</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", monospace;
+    --accent: #3C7BD6;
+    --ink: #08264D;
+    --ink-soft: #56617A;
+    --ink-faint: #7A8CA5;
+    --bg: #F3F5F8;
+    --bg-soft: #EEF4FC;
+    --line: #D6E0EC;
+    --white: #ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 20px 80px;
+  }
+  header{
+    max-width: 760px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  h1{
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.15;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+  header p{
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.6;
+  }
+  main{
+    width: 100%;
+    max-width: 1040px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .card{
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 2px rgba(8,38,77,0.04);
+    transition: box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+  }
+  .card:hover{
+    box-shadow: 0 8px 24px rgba(8,38,77,0.10);
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+  .card .num{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: .06em;
+    margin-bottom: 10px;
+  }
+  .card h2{
+    font-size: 19px;
+    margin: 0 0 10px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .card .desc{
+    font-size: 14px;
+    color: var(--ink-faint);
+    margin: 0 0 20px;
+    line-height: 1.55;
+    flex-grow: 1;
+  }
+  .links{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 9px 16px;
+    border-radius: 9px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .btn-primary{
+    background: var(--accent);
+    color: var(--white);
+  }
+  .btn-primary:hover{
+    background: var(--ink);
+  }
+  .btn-secondary{
+    background: var(--bg-soft);
+    color: var(--ink-soft);
+  }
+  .btn-secondary:hover{
+    background: var(--line);
+    color: var(--ink);
+  }
+  .btn-disabled{
+    background: var(--bg-soft);
+    color: var(--ink-faint);
+    opacity: .55;
+    cursor: default;
+    pointer-events: none;
+  }
+  footer{
+    margin-top: 56px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">SPI Python Bootcamp</div>
+  <h1>SPI Python Bootcamp — Companion</h1>
+  <p>Materi interaktif dan latihan untuk tiap pertemuan. Pilih pertemuan di bawah untuk membuka kelas atau latihan.</p>
+</header>
+
+<main>
+  <div class="card">
+    <div class="num">PERTEMUAN 01</div>
+    <h2>Computational Thinking &amp; Dasar Python</h2>
+    <p class="desc">Pengantar berpikir komputasional, variabel, tipe dasar, dan alur program pertama di Python.</p>
+    <div class="links">
+      <a class="btn btn-primary" href="./pertemuan-01/kelas.html">Materi</a>
+      <a class="btn btn-secondary" href="./pertemuan-01/latihan.html">Latihan</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="num">PERTEMUAN 02</div>
+    <h2>Tipe Data &amp; Manipulasi Data</h2>
+    <p class="desc">Eksplorasi struktur data Python dan teknik manipulasi data untuk kasus nyata.</p>
+    <div class="links">
+      <a class="btn btn-primary" href="./pertemuan-02/kelas.html">Materi</a>
+      <a class="btn btn-disabled" aria-disabled="true">Latihan (belum tersedia)</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="num">PERTEMUAN 03</div>
+    <h2>Kontrol Alur: Keputusan &amp; Loop</h2>
+    <p class="desc">Percabangan, perulangan, dan pola kontrol alur untuk menyusun logika program.</p>
+    <div class="links">
+      <a class="btn btn-primary" href="./pertemuan-03/kelas.html">Materi</a>
+      <a class="btn btn-disabled" aria-disabled="true">Latihan (belum tersedia)</a>
+    </div>
+  </div>
+</main>
+
+<footer>static site · tanpa build step · siap deploy sekali-jalan</footer>
+</body>
+</html>
