@@ -65,7 +65,7 @@ export const LiveDemo: React.FC<{id: string; code: string}> = ({id, code}) => {
   };
   return (
     <div className="demo" data-demo={id}>
-      <div className="demo-h">Kode Python · demo mentor</div>
+      <div className="demo-h">Kode Python</div>
       <div className="code-surface">
         <pre ref={overlayRef} className="code-ov" aria-hidden="true"><CodeHighlightBlock code={src} /></pre>
         <textarea

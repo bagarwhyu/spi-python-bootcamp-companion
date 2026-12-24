@@ -47,7 +47,7 @@ export const Dekomposisi: React.FC<AnimProps> = ({embedded}) => {
       <Box x={doneX} y={DK_Y + DK_H / 2 - 60} w={200} h={120} tone={endT > 0.5 ? 'ok' : 'pale'} dataName="done" lit={endT >= 1}
         style={{opacity: endT, borderRadius: 60, fontSize: 36, transform: `scale(${mix(endT, 0.8, 1) + glow * 0.06})`,
           boxShadow: glow > 0 ? GLOW(glow, '44,106,67') : 'none'}}>Selesai</Box>
-      <Caption t={p(f, 106, 124)} y={650}>Setiap tugas bisa dikerjakan dan diuji sendiri, lalu disambung jadi satu alur. Tugas mana yang bisa diuji lebih dulu?</Caption>
+      <Caption t={p(f, 106, 124)}>Setiap tugas bisa dikerjakan dan diuji sendiri, lalu disambung jadi satu alur. Tugas mana yang bisa diuji lebih dulu?</Caption>
     </Frame>
   );
 };
@@ -129,7 +129,7 @@ export const Pola: React.FC<AnimProps> = ({embedded}) => {
       })}
       <Burst cx={960} cy={320} t={pLin(f, 122, 148)} n={16} dist={240} color={C.blue} size={16} />
       <Burst cx={ZX + ZW / 2} cy={LINE_Y} t={pLin(f, 124, 148)} n={12} dist={120} color={C.navy} size={12} />
-      <Caption t={p(f, 124, 146)} y={640}>Satu aturan bersama berlaku untuk ketiga siswa. Nanti, sebuah loop mengulang aturan itu secara otomatis.</Caption>
+      <Caption t={p(f, 124, 146)}>Satu aturan bersama berlaku untuk ketiga siswa. Nanti, sebuah loop mengulang aturan itu secara otomatis.</Caption>
     </Frame>
   );
 };
@@ -211,7 +211,7 @@ export const Abstraksi: React.FC<AnimProps> = ({embedded}) => {
           </>
         );
       })()}
-      <Caption t={p(f, 4, 14)} y={790}>
+      <Caption t={p(f, 4, 14)}>
         {f > ABS_STEPS[2] ? 'Abstraksi bergantung pada tujuan: jika tujuannya menghitung kehadiran, kehadiran menjadi relevan.'
           : f > ABS_STEPS[1] ? 'Yang tidak relevan larut. Yang tersisa: model sederhana yang cukup untuk memutuskan lulus atau ulang.'
           : f > ABS_STEPS[0] ? 'Detail lain (warna, sepatu, usia, alamat) tidak membantu keputusan: diabaikan.'
@@ -372,7 +372,7 @@ export const Variabel: React.FC<AnimProps> = ({embedded}) => {
       {ghost(g1, '85', 230)}
       {ghost(g2, '75', 300)}
       <Screen x={1200} y={170} w={600} h={300} lines={[{text: 'Score: 85', t: p(f, 84, 94)}, {text: 'Score: 75', t: p(f, 160, 168)}]} />
-      <Caption t={p(f, 150, 168)} y={560}>print membaca isi kotak saat baris itu dijalankan. Kotak score sekarang berisi 75.</Caption>
+      <Caption t={p(f, 150, 168)}>print membaca isi kotak saat baris itu dijalankan. Kotak score sekarang berisi 75.</Caption>
     </Frame>
   );
 };
@@ -482,7 +482,7 @@ export const Print85: React.FC<AnimProps> = ({embedded}) => {
     <Frame label="Latihan · S19" title='print("85") versus print(85)' embedded={embedded}>
       {col(160, 'print("85")', '85', 'str', '"85"', C.blue, 'rgba(214,224,236,0.96)', <QuoteIcon />, 'teks', outL, lensLt, lensLin, tlineL, '"85"', stp === 0)}
       {col(1000, 'print(85)', '85', 'int', '85', C.ok, 'rgba(230,242,234,0.97)', <NumIcon />, 'angka', outR, lensRt, lensRin, tlineR, '85', stp === 1)}
-      <Caption t={same} y={540}>Tampilan di layar sama, tetapi nilainya bertipe berbeda: teks (str) dan bilangan bulat (int).</Caption>
+      <Caption t={same}>Tampilan di layar sama, tetapi nilainya bertipe berbeda: teks (str) dan bilangan bulat (int).</Caption>
       {exprR > 0 && (
         <>
           <div style={{opacity: exprR, transform: `translateY(${(1 - exprR) * 20}px)`}}>{exprBox(1000, '85 + 15')}</div>
@@ -500,7 +500,7 @@ export const Print85: React.FC<AnimProps> = ({embedded}) => {
           )}
         </>
       )}
-      <Caption t={pOut(f, 204, 214)} y={812}>Teks "85" dan angka 15 tidak otomatis nyambung: Python menolak, sedangkan 85 + 15 menghasilkan 100.</Caption>
+      <Caption t={pOut(f, 204, 214)}>Teks "85" dan angka 15 tidak otomatis nyambung: Python menolak, sedangkan 85 + 15 menghasilkan 100.</Caption>
     </Frame>
   );
 };
@@ -573,7 +573,7 @@ export const Komentar: React.FC<AnimProps> = ({embedded}) => {
         {text: 'Welcome to Python.', t: p(f, 202, 212)},
         {text: 'Let us learn together.', t: p(f, 208, 218)},
       ]} />
-      <Caption t={p(f, 206, 222)} y={800}>Baris # tidak dijalankan. Tanda kutip tiga membuat string, dan tanda kutipnya tidak ikut tampil.</Caption>
+      <Caption t={p(f, 206, 222)}>Baris # tidak dijalankan. Tanda kutip tiga membuat string, dan tanda kutipnya tidak ikut tampil.</Caption>
     </Frame>
   );
 };

@@ -139,6 +139,15 @@ async def main():
         await pg.click(".bar .btn:not(.primary)"); await pg.wait_for_timeout(200)
         check("tombol Sebelumnya di footer", await page(pg) == 2)
 
+        # label "demo mentor" tidak boleh ada di mana pun pada seluruh deck
+        no_demo_mentor = True
+        for i in range(total):
+            await pg.evaluate(f"window.__kelas.goto({i})"); await pg.wait_for_timeout(60)
+            txt = (await pg.inner_text(".canvas, .cover")).lower()
+            if "demo mentor" in txt:
+                no_demo_mentor = False
+        check("tidak ada label 'demo mentor' di seluruh deck", no_demo_mentor)
+
         # overflow + panggung muat di 1920 dan 1280
         for w, h in ((1920, 1080), (1280, 720), (1280, 800)):
             await pg.set_viewport_size({"width": w, "height": h}); await pg.wait_for_timeout(200)

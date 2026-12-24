@@ -339,31 +339,29 @@ const App: React.FC = () => {
     <div className={`viewport${fit.portrait ? ' portrait' : ''}`}>
       <div className="stage-area" style={{height: fit.areaH}}>
         <div className="stage" ref={root} style={{transform: `translate(-50%, -50%) scale(${fit.scale})`}}>
-          <main className="canvas">
-            {p.cover ? (
-              <section className="cover">
-                <img className="cover-logo" src={LOGO_WHITE} alt="" />
-                <p className="cover-kicker">SPI Python Bootcamp</p>
+          {p.cover ? (
+            <section className="cover">
+              <img className="cover-logo" src={LOGO_WHITE} alt="" />
+              <p className="cover-kicker">Holiday New Year Bootcamp</p>
+              <h1>{p.title}</h1>
+              <p className="cover-meta">Data Types &amp; Data Manipulation</p>
+              <p className="cover-hint">{'\u2192'} berikutnya - {'\u2190'} sebelumnya</p>
+            </section>
+          ) : (
+            <main className="canvas">
+              <header className="head">
+                <p className="kind">{p.kind}</p>
                 <h1>{p.title}</h1>
-                <p className="cover-meta">Data Types &amp; Data Manipulation</p>
-                <p className="cover-hint">{'\u2192'} berikutnya - {'\u2190'} sebelumnya</p>
-              </section>
-            ) : (
-              <>
-                <header className="head">
-                  <p className="kind">{p.kind}</p>
-                  <h1>{p.title}</h1>
-                </header>
-                {/* key={page}: setiap slide mulai dengan state breakdown sendiri (tidak terbawa dari slide sebelumnya) */}
-                <ReaderCtx.Provider value={readerCtx}>
-                  <div className="body" key={page}>{p.body(ctx)}</div>
-                </ReaderCtx.Provider>
-              </>
-            )}
-          </main>
+              </header>
+              {/* key={page}: setiap slide mulai dengan state breakdown sendiri (tidak terbawa dari slide sebelumnya) */}
+              <ReaderCtx.Provider value={readerCtx}>
+                <div className="body" key={page}>{p.body(ctx)}</div>
+              </ReaderCtx.Provider>
+            </main>
+          )}
           <footer className="bar">
             <img src={LOGO_WHITE} alt="" />
-            <span className="bt">SPI Python Bootcamp</span>
+            <span className="bt">Holiday New Year Bootcamp</span>
             <span className="meta">{p.ref} - {String(page + 1).padStart(2, '0')}/{PAGES.length}</span>
             <nav className="nav">
               <button className="btn" onClick={prev} disabled={page === 0}>Sebelumnya</button>

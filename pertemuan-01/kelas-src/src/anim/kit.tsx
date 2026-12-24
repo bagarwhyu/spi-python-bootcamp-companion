@@ -83,12 +83,12 @@ export const Box: React.FC<{
   );
 };
 
-export const Caption: React.FC<{t: number; children: React.ReactNode; y?: number}> = ({t, children, y = 860}) => (
+export const Caption: React.FC<{t: number; children: React.ReactNode; bottom?: number}> = ({t, children, bottom = 24}) => (
   <div
     style={{
-      position: 'absolute', left: 160, right: 160, top: y, opacity: t, transform: `translateY(${mix(t, 16, 0)}px)`,
-      background: C.pale2, border: `2px solid ${C.pale}`, borderRadius: 4, padding: '20px 32px',
-      fontSize: 36, fontWeight: 600, color: C.navy, textAlign: 'center',
+      position: 'absolute', left: 160, right: 160, bottom, opacity: t, transform: `translateY(${mix(t, 16, 0)}px)`,
+      background: C.pale2, border: `2px solid ${C.pale}`, borderRadius: 4, padding: '16px 28px',
+      fontSize: 28, lineHeight: 1.25, fontWeight: 600, color: C.navy, textAlign: 'center',
     }}
   >
     {children}
